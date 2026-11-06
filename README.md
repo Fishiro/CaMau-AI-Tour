@@ -15,6 +15,7 @@ Trình duyệt ──► Vercel (public/index.html, vercel.json rewrite /api/*)
                         data/local_data_normalize.csv  (453 cơ sở đã chuẩn hóa)
                         data/knowledge.json            (960 đoạn tri thức RAG)
                         data/reference_knowledge.csv   (150 mục hỏi-đáp chuẩn có nguồn)
+                        data/web_knowledge.csv         (16 mục từ cổng thông tin tỉnh Cà Mau: sáp nhập Bạc Liêu, Cà Mau ECO, cua, di tích)
 ```
 
 - **Không chạy model local** (không Ollama/Qwen, không GPU), server chỉ là API mỏng nên chạy được trên Render free.
@@ -50,6 +51,7 @@ data/
   local_data_normalize.csv   dữ liệu địa phương chuẩn hóa (cột: id, loai_hinh_chuan, xa_phuong, ten_co_so, dia_chi, sdt, mo_ta...)
   knowledge.json             tri thức RAG đã cắt đoạn (≤2000 ký tự/đoạn), sinh từ rag_data_input/
   reference_knowledge.csv    tri thức chuẩn đã kiểm chứng (cột: id, nhom, cau_hoi, thong_tin, nguon_url), được ưu tiên nhẹ khi tra cứu
+  web_knowledge.csv          tri thức từ trang chính thống (cột: id, chu_de, tieu_de, noi_dung, nguon_url, ngay_dang), cũng được ưu tiên nhẹ
 rag_data_input/    dữ liệu nguồn (CSV/XLSX: ẩm thực, lễ hội, phong tục Khmer, tin tức...) — giữ để cập nhật tri thức
 public/            frontend tĩnh (index.html, ảnh)
 vercel.json        rewrite /api/chat, /api/feedback, /api/health sang Render

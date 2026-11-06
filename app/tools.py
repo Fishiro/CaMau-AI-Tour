@@ -39,7 +39,7 @@ def _load_chunks() -> list[dict]:
     data = json.loads(path.read_text(encoding="utf-8"))
     texts = list(data.values()) if isinstance(data, dict) else list(data)
     chunks = [{"text": t, "_n": norm(t)} for t in texts]
-    # Tri thức chuẩn đã kiểm chứng (hỏi - đáp có nguồn): ưu tiên khi trùng điểm.
+    # Tri thức chuẩn đã kiểm chứng (hỏi-đáp có nguồn) và tri thức từ cổng thông tin chính thống: ưu tiên nhẹ khi tra cứu.
     ref = DATA_DIR / "reference_knowledge.csv"
     if ref.exists():
         with open(ref, encoding="utf-8-sig", newline="") as f:
@@ -47,6 +47,12 @@ def _load_chunks() -> list[dict]:
                 text = f"{r['cau_hoi']} {r['thong_tin']}"
                 if r.get("nguon_url"):
                     text += f" (Nguồn: {r['nguon_url']})"
+                chunks.append({"text": text, "_n": norm(text), "ref": True})
+    web = DATA_DIR / "web_knowledge.csv"
+    if web.exists():
+        with open(web, encoding="utf-8-sig", newline="") as f:
+            for r in csv.DictReader(f):
+                text = f"{r['tieu_de']}. {r['noi_dung']} (Nguồn: {r['nguon_url']}" + (f", đăng {r['ngay_dang']}" if r.get("ngay_dang") else "") + ")"
                 chunks.append({"text": text, "_n": norm(text), "ref": True})
     return chunks
 
@@ -153,8 +159,8 @@ TOOL_DECLARATIONS = [
     },
     {
         "name": "search_knowledge",
-        "description": "Tìm trong kho bài viết/tư liệu về văn hóa, lễ hội, phong tục, ẩm thực, lịch sử Cà Mau. "
-        "Dùng cho câu hỏi kiến thức, không phải tìm một cơ sở cụ thể.",
+        "description": "Tìm trong kho bài viết/tư liệu: tin tức, số liệu, sự kiện, lễ hội, phong tục, ẩm thực, lịch sử, di tích, giới thiệu chi tiết khu du lịch (vd Cà Mau-ECO), "
+        "hành chính và sáp nhập Bạc Liêu - Cà Mau. Dùng cho câu hỏi kiến thức và khi search_places không có kết quả phù hợp.",
         "parameters": {
             "type": "object",
             "properties": {"query": {"type": "string"}, "limit": {"type": "integer"}},
