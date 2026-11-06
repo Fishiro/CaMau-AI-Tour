@@ -135,9 +135,9 @@ Service tên `ca-mau-ai-backend`, health check `/api/health`, start `uvicorn app
 Gói free: spin-down sau 15 phút không có request (gọi đầu tiên chậm ~1 phút) và filesystem tạm thời, nên file feedback
 mất khi redeploy/restart.
 
-**Vercel (frontend):** import repo, thư mục gốc phục vụ `public/`. `vercel.json` rewrite `/api/*` sang
-`https://ca-mau-ai-backend.onrender.com`. Frontend hiện gọi `https://api.huongdanvienaocamau.io.vn`, domain này cần trỏ
-về service Render và có trong `CORS_ORIGINS`.
+**Vercel (frontend):** import repo, thư mục gốc phục vụ `public/`. Frontend gọi cùng origin (`API_BASE = ""`) và `vercel.json`
+rewrite `/api/chat|health|feedback|config` sang `https://ca-mau-ai-backend.onrender.com`, nên không cần subdomain `api.` và không cần CORS.
+DNS chỉ giữ `@` và `www` (CNAME về Vercel). `CORS_ORIGINS` vẫn nên đặt đủ origin cho trường hợp gọi trực tiếp Render.
 
 ## Cập nhật tri thức
 

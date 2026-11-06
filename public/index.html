@@ -484,7 +484,7 @@
             // ==========================================
             // BẢO MẬT: reCAPTCHA v3 (vô hình). Site key lấy từ backend (/api/config); trống = đang tắt.
             // ==========================================
-            const API_BASE = "https://api.huongdanvienaocamau.io.vn";
+            const API_BASE = ""; // cùng origin: Vercel rewrite /api/* sang Render (xem vercel.json)
             let recaptchaPromise = null;
             function loadRecaptcha() {
                 if (recaptchaPromise) return recaptchaPromise;
