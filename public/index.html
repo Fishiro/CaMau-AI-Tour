@@ -15,6 +15,11 @@
             body { font-family: "Plus Jakarta Sans", sans-serif; background-color: #f8fafc; color: #0f172a; }
             h1, h2, h3, h4, .font-space { font-family: "Space Grotesk", sans-serif; }
 
+            /* reCAPTCHA v3: ẩn huy hiệu nổi, thay bằng dòng ghi chú ở chân khung chat (đúng yêu cầu của Google) */
+            .grecaptcha-badge { visibility: hidden !important; }
+            .rc-note a { text-decoration: underline; text-underline-offset: 2px; transition: color .2s; }
+            .rc-note a:hover { color: #0d9488; }
+
             ::-webkit-scrollbar { width: 6px; }
             ::-webkit-scrollbar-track { background: transparent; }
             ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
@@ -184,6 +189,7 @@
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transform rotate-90" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" /></svg>
                             </button>
                         </form>
+                        <p class="rc-note max-w-4xl mx-auto mt-2 text-center text-[11px] leading-snug text-slate-400" data-i18n="rcNote"></p>
                     </div>
                 </section>
             </main>
@@ -304,7 +310,8 @@
                     errorRate: "⏳ Bạn hỏi hơi nhanh, vui lòng đợi một chút rồi thử lại nhé.", errorCaptcha: "🔒 Xác minh bảo mật thất bại. Vui lòng tải lại trang rồi thử lại.",
                     fbTitle: "Đánh giá câu trả lời", fbDesc: "Ý kiến của bạn sẽ giúp AI của chúng tôi phục vụ du khách tốt hơn.",
                     fbConsent: "Tôi đồng ý gửi dữ liệu ẩn danh (gồm câu hỏi và câu trả lời này) về máy chủ để cải thiện dự án.",
-                    fbCancel: "Hủy bỏ", fbSubmit: "Gửi Đánh Giá", fbThanks: "Cảm ơn bạn đã đánh giá!"
+                    fbCancel: "Hủy bỏ", fbSubmit: "Gửi Đánh Giá", fbThanks: "Cảm ơn bạn đã đánh giá!",
+                    rcNote: 'Được bảo vệ bởi reCAPTCHA · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Quyền riêng tư</a> &amp; <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Điều khoản</a> của Google'
                 },
                 en: {
                     headerTitle: "Ca Mau AI Explorer", btnInfo: "About Us", btnSponsor: "Sponsor Us", adTag: "Sponsored",
@@ -319,7 +326,8 @@
                     errorRate: "⏳ You are asking too fast. Please wait a moment and try again.", errorCaptcha: "🔒 Security verification failed. Please reload the page and try again.",
                     fbTitle: "Rate this response", fbDesc: "Your feedback helps our AI serve tourists better.",
                     fbConsent: "I consent to sending anonymous data (this Q&A) to the server to improve the project.",
-                    fbCancel: "Cancel", fbSubmit: "Submit Feedback", fbThanks: "Thank you for your feedback!"
+                    fbCancel: "Cancel", fbSubmit: "Submit Feedback", fbThanks: "Thank you for your feedback!",
+                    rcNote: 'Protected by reCAPTCHA · Google <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy</a> &amp; <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Terms</a> apply'
                 }
             };
 
