@@ -38,7 +38,17 @@ def _load_chunks() -> list[dict]:
         return []
     data = json.loads(path.read_text(encoding="utf-8"))
     texts = list(data.values()) if isinstance(data, dict) else list(data)
-    return [{"text": t, "_n": norm(t)} for t in texts]
+    chunks = [{"text": t, "_n": norm(t)} for t in texts]
+    # Tri thức chuẩn đã kiểm chứng (hỏi - đáp có nguồn): ưu tiên khi trùng điểm.
+    ref = DATA_DIR / "reference_knowledge.csv"
+    if ref.exists():
+        with open(ref, encoding="utf-8-sig", newline="") as f:
+            for r in csv.DictReader(f):
+                text = f"{r['cau_hoi']} {r['thong_tin']}"
+                if r.get("nguon_url"):
+                    text += f" (Nguồn: {r['nguon_url']})"
+                chunks.append({"text": text, "_n": norm(text), "ref": True})
+    return chunks
 
 
 PLACES = _load_places()
@@ -104,7 +114,7 @@ def tool_search_knowledge(query: str, limit: int = 4) -> dict:
     for c in CHUNKS:
         s = sum(c["_n"].count(t) > 0 for t in tokens)
         if s:
-            scored.append((s / len(tokens), c["text"]))
+            scored.append((s / len(tokens) + (0.05 if c.get("ref") else 0), c["text"]))
     scored.sort(key=lambda x: -x[0])
     return {"ket_qua": [t[:1200] for _, t in scored[:limit]]}
 

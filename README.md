@@ -14,6 +14,7 @@ Trình duyệt ──► Vercel (public/index.html, vercel.json rewrite /api/*)
                     └── công cụ truy vấn ◄─────┘  (model tự gọi function calling)
                         data/local_data_normalize.csv  (453 cơ sở đã chuẩn hóa)
                         data/knowledge.json            (960 đoạn tri thức RAG)
+                        data/reference_knowledge.csv   (150 mục hỏi-đáp chuẩn có nguồn)
 ```
 
 - **Không chạy model local** (không Ollama/Qwen, không GPU), server chỉ là API mỏng nên chạy được trên Render free.
@@ -48,6 +49,7 @@ app/
 data/
   local_data_normalize.csv   dữ liệu địa phương chuẩn hóa (cột: id, loai_hinh_chuan, xa_phuong, ten_co_so, dia_chi, sdt, mo_ta...)
   knowledge.json             tri thức RAG đã cắt đoạn (≤2000 ký tự/đoạn), sinh từ rag_data_input/
+  reference_knowledge.csv    tri thức chuẩn đã kiểm chứng (cột: id, nhom, cau_hoi, thong_tin, nguon_url), được ưu tiên nhẹ khi tra cứu
 rag_data_input/    dữ liệu nguồn (CSV/XLSX: ẩm thực, lễ hội, phong tục Khmer, tin tức...) — giữ để cập nhật tri thức
 public/            frontend tĩnh (index.html, ảnh)
 vercel.json        rewrite /api/chat, /api/feedback, /api/health sang Render
@@ -101,4 +103,4 @@ về service Render và có trong `CORS_ORIGINS`.
 ## Cập nhật tri thức
 
 Thêm/sửa dòng trong `data/local_data_normalize.csv` (giữ nguyên tên cột) hoặc đoạn trong `data/knowledge.json`
-(object `{"0": "đoạn văn", ...}`), commit và push; Render tự deploy. Không cần dựng lại vector.
+(object `{"0": "đoạn văn", ...}`), hoặc thêm dòng vào `data/reference_knowledge.csv` (thông tin chuẩn kèm URL nguồn), commit và push; Render tự deploy. Không cần dựng lại vector.
