@@ -53,6 +53,10 @@ MAX_MESSAGE_CHARS = _int("MAX_MESSAGE_CHARS", 500)
 # reCAPTCHA v3: để trống RECAPTCHA_SECRET_KEY = tắt kiểm tra (chỉ nên tắt khi test).
 RECAPTCHA_SECRET_KEY = os.getenv("RECAPTCHA_SECRET_KEY", "").strip()
 RECAPTCHA_SITE_KEY = os.getenv("RECAPTCHA_SITE_KEY", "").strip()  # công khai; frontend lấy qua /api/config
+# Chỉ bắt buộc reCAPTCHA khi có ĐỦ cả secret và site key; thiếu một trong hai thì tắt để không khóa nhầm toàn bộ người dùng.
+RECAPTCHA_ENABLED = bool(RECAPTCHA_SECRET_KEY and RECAPTCHA_SITE_KEY)
+if RECAPTCHA_SECRET_KEY and not RECAPTCHA_SITE_KEY:
+    print("[cảnh báo] Có RECAPTCHA_SECRET_KEY nhưng thiếu RECAPTCHA_SITE_KEY: reCAPTCHA đang TẮT.")
 CAPTCHA_BAN_THRESHOLD = _int("CAPTCHA_BAN_THRESHOLD", 5)   # số lần thất bại liên tiếp...
 CAPTCHA_BAN_WINDOW = _int("CAPTCHA_BAN_WINDOW", 300)       # ...trong ngần này giây thì chặn IP tạm thời
 RECAPTCHA_MIN_SCORE = float(os.getenv("RECAPTCHA_MIN_SCORE", "0.5") or 0.5)

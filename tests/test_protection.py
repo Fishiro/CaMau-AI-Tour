@@ -30,6 +30,7 @@ def reset():
     security.captcha_bans = security.CaptchaBans(config.CAPTCHA_BAN_THRESHOLD, config.CAPTCHA_BAN_WINDOW)
     security.answer_cache = security.TTLCache(config.CACHE_TTL, config.CACHE_MAX)
     config.RECAPTCHA_SECRET_KEY = ""
+    config.RECAPTCHA_SITE_KEY = "site"
 
 
 main.gemini_generate = fake_gemini
@@ -135,6 +136,14 @@ def test_public_config_exposes_site_key_only_when_enabled():
     config.RECAPTCHA_SECRET_KEY = "secret"
     assert client.get("/api/config").json() == {"recaptcha_site_key": "site-key-123"}
     assert "secret" not in client.get("/api/config").text.replace("site-key", "")
+
+
+def test_secret_without_site_key_does_not_lock_everyone_out():
+    reset()
+    config.RECAPTCHA_SECRET_KEY = "secret"
+    config.RECAPTCHA_SITE_KEY = ""
+    r = client.post("/api/chat", json={"message": "không token"}, headers=H)
+    assert r.status_code == 200, r.status_code
 
 
 def test_recaptcha_score_and_action_logic():

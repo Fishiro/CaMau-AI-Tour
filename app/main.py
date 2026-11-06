@@ -80,7 +80,7 @@ def too_many(retry_after: int, message: str) -> HTTPException:
 
 
 async def require_recaptcha(token: str | None, action: str, ip: str) -> None:
-    if not config.RECAPTCHA_SECRET_KEY:  # chưa cấu hình → bỏ qua (chỉ nên xảy ra khi test/local)
+    if not (config.RECAPTCHA_SECRET_KEY and config.RECAPTCHA_SITE_KEY):  # chưa cấu hình đủ → bỏ qua
         return
     ban = security.captcha_bans.banned_for(ip)
     if ban:
