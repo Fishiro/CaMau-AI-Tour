@@ -63,9 +63,10 @@ requirements.txt   fastapi, uvicorn, httpx
 |---|---|
 | `POST /api/chat` | Body `{"message": "...", "language": "vi", "history": [{"role":"user\|assistant","text":"..."}]}` → `{"response": "...", "tools_used": [...]}` |
 | `POST /api/feedback` | Ghi đánh giá (chỉ khi `consent_given=true`) vào `ai_telemetry_insights.jsonl` |
-| `GET /api/health` | Trạng thái, model, số key (tổng/chết/đang nghỉ), số cơ sở và đoạn tri thức |
+| `GET /api/health` (cũng nhận `HEAD`) | Chỉ trả `{"status":"ok"}`, dùng cho UptimeRobot / Render health check |
+| `GET /api/config` | Trả `recaptcha_site_key` (công khai) để frontend bật reCAPTCHA; trống nếu đang tắt |
 
-Lỗi: `503` khi Gemini quá tải, `502` khi dịch vụ AI lỗi khác.
+Lỗi: `429` hỏi quá nhanh (kèm `Retry-After`), `403` reCAPTCHA thất bại, `413` body quá lớn, `422` dữ liệu sai, `503` Gemini quá tải hoặc hết trần ngày, `502` dịch vụ AI lỗi khác.
 
 ## Biến môi trường
 
@@ -78,6 +79,42 @@ Lỗi: `503` khi Gemini quá tải, `502` khi dịch vụ AI lỗi khác.
 | `CORS_ORIGINS` | Các origin được gọi API, phân tách bằng dấu phẩy |
 | `CORS_ORIGIN_REGEX` | Regex origin bổ sung (vd preview Vercel của đúng project) |
 | `TELEMETRY_PATH` | Đường dẫn file feedback |
+| `RECAPTCHA_SITE_KEY` / `RECAPTCHA_SECRET_KEY` | Cặp khóa reCAPTCHA v3. Thiếu secret = tắt xác minh |
+| `RECAPTCHA_MIN_SCORE` | Điểm tối thiểu 0–1 (mặc định 0.5) |
+| `RECAPTCHA_HOSTNAMES` | (tuỳ chọn) chỉ nhận token tạo ở các hostname này, phân tách bằng dấu phẩy |
+| `RATE_CHAT_PER_MIN` / `RATE_CHAT_PER_HOUR` | Giới hạn chat mỗi IP (mặc định 6 / 40) |
+| `RATE_FEEDBACK_PER_HOUR` | Giới hạn đánh giá mỗi IP (mặc định 10) |
+| `GLOBAL_CHAT_PER_DAY` | Trần tổng lượt gọi AI mỗi ngày UTC (mặc định 1500) |
+| `MAX_CONCURRENT_CHATS` | Số request gọi Gemini cùng lúc (mặc định 4); quá thì chờ tối đa `QUEUE_WAIT_SECONDS` (15) |
+| `CACHE_TTL` / `CACHE_MAX` | Cache câu hỏi lặp không kèm lịch sử (600 giây / 500 mục) |
+| `MAX_MESSAGE_CHARS` / `MAX_BODY_BYTES` | Giới hạn độ dài câu hỏi (500) và kích thước body (16384) |
+| `CAPTCHA_BAN_THRESHOLD` / `CAPTCHA_BAN_WINDOW` | Chặn tạm IP thất bại captcha ≥5 lần trong 300 giây |
+| `DOCS_ENABLED` | `true` để bật `/docs`; mặc định tắt |
+
+## Bảo mật và chống lạm dụng
+
+Nhiều lớp độc lập (lớp này vượt được thì lớp sau vẫn chặn), thực hiện trong `app/security.py` và `app/main.py`:
+
+1. **CORS whitelist** (`CORS_ORIGINS`, `CORS_ORIGIN_REGEX`), chỉ domain frontend được gọi từ trình duyệt.
+2. **Giới hạn theo IP**: 6 câu/phút và 40 câu/giờ mỗi IP; IP lấy từ `CF-Connecting-IP` hoặc `X-Forwarded-For`.
+3. **reCAPTCHA v3 vô hình** (action `chat` và `feedback`, điểm ≥ 0.5). Google lỗi tạm thời thì cho qua (fail-open); IP thất bại ≥5 lần trong 5 phút bị chặn tạm.
+4. **Cache** câu hỏi lặp: không tốn key Gemini, không tính vào trần ngày.
+5. **Trần toàn hệ thống** `GLOBAL_CHAT_PER_DAY` và **hàng đợi** `MAX_CONCURRENT_CHATS` để không cạn quota key hay quá tải CPU của gói free.
+6. **Giới hạn đầu vào**: câu hỏi ≤500 ký tự, lịch sử ≤6 lượt, body ≤16 KB, feedback ≤1000 ký tự và file feedback ≤5 MB.
+7. **Header bảo mật** (nosniff, DENY frame, HSTS, no-store), tắt `/docs`, health check không lộ model/số key, lỗi nội bộ không trả traceback.
+8. **Frontend**: nội dung markdown của AI được lọc bằng DOMPurify, thư viện ghim phiên bản có SRI, `vercel.json` thêm header bảo mật, `.vercelignore` chỉ để lại frontend.
+
+Thiết lập reCAPTCHA: tạo khóa **v3** tại <https://www.google.com/recaptcha/admin>, thêm đủ domain (`huongdanvienaocamau.io.vn`, `www.huongdanvienaocamau.io.vn`, `huongdandulich-camau-website.vercel.app`, và `localhost` khi test),
+rồi đặt `RECAPTCHA_SITE_KEY` + `RECAPTCHA_SECRET_KEY` trên Render. Frontend tự lấy site key qua `/api/config`, không cần sửa HTML.
+Chưa đặt secret thì xác minh bị tắt, các lớp còn lại vẫn hoạt động.
+
+Kiểm thử: `python tests/test_protection.py` (mock Gemini và Google, không tốn quota).
+
+## Giờ chạy Render free (750 giờ/tháng)
+
+- Một service chạy 24/7 tốn 24×31 = 744 giờ, vừa đủ 750 giờ **nếu workspace chỉ có một service free**. Thêm service free thứ hai sẽ vượt hạn mức và bị tạm ngưng.
+- UptimeRobot ping mỗi 5 phút khiến service không bao giờ ngủ. Muốn tiết kiệm giờ, tăng chu kỳ hoặc dùng cửa sổ bảo trì ban đêm để service được ngủ (lần gọi đầu sau khi ngủ mất khoảng 1 phút).
+- Frontend chỉ kiểm tra trạng thái khi mở trang rồi mỗi 5 phút khi tab đang hiển thị, không còn ping 30 giây một lần trên mỗi tab.
 
 ## Chạy local
 

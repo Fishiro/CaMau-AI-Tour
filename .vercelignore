@@ -1,0 +1,11 @@
+# Vercel chỉ phục vụ frontend (public/ + vercel.json); backend chạy ở Render.
+app/
+data/
+tests/
+rag_data_input/
+requirements.txt
+render.yaml
+.python-version
+.env.example
+README.md
+*.docx

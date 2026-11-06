@@ -19,3 +19,19 @@ services:
         sync: false
       - key: CORS_ORIGIN_REGEX
         value: ""
+      # reCAPTCHA v3: nhập tay trên dashboard (secret không commit). Trống = tắt xác minh.
+      - key: RECAPTCHA_SITE_KEY
+        sync: false
+      - key: RECAPTCHA_SECRET_KEY
+        sync: false
+      - key: RECAPTCHA_MIN_SCORE
+        value: "0.5"
+      # Giới hạn tải (giá trị mặc định, chỉnh nếu cần)
+      - key: RATE_CHAT_PER_MIN
+        value: "6"
+      - key: RATE_CHAT_PER_HOUR
+        value: "40"
+      - key: GLOBAL_CHAT_PER_DAY
+        value: "1500"
+      - key: MAX_CONCURRENT_CHATS
+        value: "4"

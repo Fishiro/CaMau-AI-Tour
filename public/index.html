@@ -5,7 +5,8 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>Hướng Dẫn Viên Ảo Du Lịch Cà Mau</title>
         <script src="https://cdn.tailwindcss.com"></script>
-        <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js" integrity="sha384-/TQbtLCAerC3jgaim+N78RZSDYV7ryeoBCVqTuzRrFec2akfBkHS7ACQ3PQhvMVi" crossorigin="anonymous"></script>
+        <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js" integrity="sha384-+VfUPEb0PdtChMwmBcBmykRMDd+v6D/oFmB3rZM/puCMDYcIvF968OimRh4KQY9a" crossorigin="anonymous"></script>
         <link rel="icon" type="image/x-icon" href="resource/icon/crab.ico" />
         <style>
             @import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap");
@@ -300,6 +301,7 @@
                     mdID: "Mã SV:", mdPhone: "Zalo/ĐT:", mdDesc: "Dự án hoàn toàn phi lợi nhuận. Rất mong nhận được sự tài trợ để duy trì API và máy chủ phục vụ du lịch tỉnh nhà.",
                     mdClose: "Đóng thông báo", chatGreeting: "Dạ em chào anh/chị ạ! Em là Trợ lý AI Du lịch Cà Mau. Anh/chị cần hỏi thông tin gì về du lịch Cà Mau không?",
                     errorConn: "⚠️ Lỗi kết nối! Hệ thống đang gặp sự cố mạng.", errorBusy: "Xin lỗi, máy chủ đang bận: ",
+                    errorRate: "⏳ Bạn hỏi hơi nhanh, vui lòng đợi một chút rồi thử lại nhé.", errorCaptcha: "🔒 Xác minh bảo mật thất bại. Vui lòng tải lại trang rồi thử lại.",
                     fbTitle: "Đánh giá câu trả lời", fbDesc: "Ý kiến của bạn sẽ giúp AI của chúng tôi phục vụ du khách tốt hơn.",
                     fbConsent: "Tôi đồng ý gửi dữ liệu ẩn danh (gồm câu hỏi và câu trả lời này) về máy chủ để cải thiện dự án.",
                     fbCancel: "Hủy bỏ", fbSubmit: "Gửi Đánh Giá", fbThanks: "Cảm ơn bạn đã đánh giá!"
@@ -314,6 +316,7 @@
                     mdID: "Student ID:", mdPhone: "Phone/Zalo:", mdDesc: "This is a 100% non-profit project. We welcome sponsorships to maintain the API and servers serving local tourism.",
                     mdClose: "Close", chatGreeting: "Hello! I'm your Ca Mau AI Assistant. Do you have any questions about your trip to Mui Ca Mau?",
                     errorConn: "⚠️ Connection error! Please try again later.", errorBusy: "Sorry, the server is busy: ",
+                    errorRate: "⏳ You are asking too fast. Please wait a moment and try again.", errorCaptcha: "🔒 Security verification failed. Please reload the page and try again.",
                     fbTitle: "Rate this response", fbDesc: "Your feedback helps our AI serve tourists better.",
                     fbConsent: "I consent to sending anonymous data (this Q&A) to the server to improve the project.",
                     fbCancel: "Cancel", fbSubmit: "Submit Feedback", fbThanks: "Thank you for your feedback!"
@@ -430,7 +433,7 @@
             // Bổ sung userMsgText để lưu trữ feedback
             function appendMessage(sender, text, userMsgText = null) {
                 const isUser = sender === "user";
-                const formattedText = isUser ? escapeHTML(text) : marked.parse(text);
+                const formattedText = isUser ? escapeHTML(text) : DOMPurify.sanitize(marked.parse(text));
                 const msgId = isUser ? null : generateId();
 
                 if (!isUser && userMsgText) {
@@ -478,6 +481,44 @@
 
             function hideTypingIndicator() { const indicator = document.getElementById("typing-indicator"); if (indicator) indicator.remove(); }
 
+            // ==========================================
+            // BẢO MẬT: reCAPTCHA v3 (vô hình). Site key lấy từ backend (/api/config); trống = đang tắt.
+            // ==========================================
+            const API_BASE = "https://api.huongdanvienaocamau.io.vn";
+            let recaptchaPromise = null;
+            function loadRecaptcha() {
+                if (recaptchaPromise) return recaptchaPromise;
+                recaptchaPromise = (async () => {
+                    try {
+                        const cfg = await (await fetch(API_BASE + "/api/config")).json();
+                        const siteKey = cfg && cfg.recaptcha_site_key;
+                        if (!siteKey) return null;
+                        await new Promise((resolve, reject) => {
+                            const el = document.createElement("script");
+                            el.src = "https://www.google.com/recaptcha/api.js?render=" + encodeURIComponent(siteKey);
+                            el.async = true; el.onload = resolve; el.onerror = reject;
+                            document.head.appendChild(el);
+                        });
+                        await new Promise((resolve) => grecaptcha.ready(resolve));
+                        return siteKey;
+                    } catch (e) { recaptchaPromise = null; return null; }
+                })();
+                return recaptchaPromise;
+            }
+            async function getCaptchaToken(action) {
+                const siteKey = await loadRecaptcha();
+                if (!siteKey) return null;
+                try { return await grecaptcha.execute(siteKey, { action }); } catch (e) { return null; }
+            }
+            function apiErrorMessage(status, data) {
+                const t = i18n[currentLang];
+                if (status === 429) return t.errorRate;
+                if (status === 403) return t.errorCaptcha;
+                const detail = data && typeof data.detail === "string" ? data.detail : "";
+                return t.errorBusy + detail;
+            }
+            window.addEventListener("load", () => setTimeout(loadRecaptcha, 1500));
+
             let isSending = false;
             chatForm.addEventListener("submit", async (e) => {
                 e.preventDefault();
@@ -492,18 +533,19 @@
                 appendMessage("user", message); userInput.value = ""; showTypingIndicator();
 
                 try {
-                    const apiUrl = "https://api.huongdanvienaocamau.io.vn/api/chat";
-                    
+                    const apiUrl = API_BASE + "/api/chat";
+                    const recaptchaToken = await getCaptchaToken("chat");
+
                     const response = await fetch(apiUrl, {
                         method: "POST",
                         headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify({ message: message, language: currentLang })
+                        body: JSON.stringify({ message: message, language: currentLang, recaptcha_token: recaptchaToken })
                     });
                     const data = await response.json(); hideTypingIndicator();
                     if (response.ok) { 
                         appendMessage("ai", data.response, lastUserMessage); // Gửi kèm lastUserMessage
                     } 
-                    else { appendMessage("ai", i18n[currentLang].errorBusy + (data.error || "")); }
+                    else { appendMessage("ai", apiErrorMessage(response.status, data)); }
                 } catch (error) {
                     hideTypingIndicator(); appendMessage("ai", i18n[currentLang].errorConn);
                 } finally {
@@ -549,7 +591,8 @@
                 btnSubmit.innerHTML = "Đang gửi...";
 
                 try {
-                    const apiUrl = "https://api.huongdanvienaocamau.io.vn/api/feedback";
+                    const apiUrl = API_BASE + "/api/feedback";
+                    const recaptchaToken = await getCaptchaToken("feedback");
                     await fetch(apiUrl, {
                         method: "POST",
                         headers: { "Content-Type": "application/json" },
@@ -558,7 +601,8 @@
                             ai_response: chatData.ai,
                             is_like: isLike,
                             feedback_text: feedbackText,
-                            consent_given: consentGiven
+                            consent_given: consentGiven,
+                            recaptcha_token: recaptchaToken
                         })
                     });
 
@@ -581,7 +625,7 @@
             const statusDot = document.getElementById("status-dot"); const statusText = document.getElementById("status-text");
             async function checkServerStatus() {
                 try {
-                    const healthUrl = "https://api.huongdanvienaocamau.io.vn/api/health";
+                    const healthUrl = API_BASE + "/api/health";
                     
                     const controller = new AbortController();
                     const timeoutId = setTimeout(() => controller.abort(), 5000);
@@ -599,7 +643,12 @@
                 }
             }
 
-            checkServerStatus(); setInterval(checkServerStatus, 30000);
+            // Kiểm tra khi mở trang, rồi mỗi 5 phút nếu tab đang hiển thị (tránh giữ server free luôn thức vì nhiều tab ping liên tục)
+            let lastStatusCheck = 0;
+            function checkServerStatusThrottled() { const now = Date.now(); if (now - lastStatusCheck < 60000) return; lastStatusCheck = now; checkServerStatus(); }
+            checkServerStatusThrottled();
+            setInterval(() => { if (!document.hidden) checkServerStatusThrottled(); }, 300000);
+            document.addEventListener("visibilitychange", () => { if (!document.hidden) checkServerStatusThrottled(); });
         </script>
     </body>
 </html>
