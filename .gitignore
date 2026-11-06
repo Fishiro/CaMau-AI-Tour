@@ -1,0 +1,17 @@
+# Secrets
+.env
+.env.*
+!.env.example
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+# Local only
+*.log
+ai_telemetry_insights.jsonl
+# Model local cũ (Ollama/FAISS) — không còn dùng
+RAG/camau.faiss
+rag_data_input/
+RAG/
+scripts/legacy/
