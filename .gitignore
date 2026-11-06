@@ -4,11 +4,11 @@
 !.env.example
 # Python
 venv/
+test_env/
 .venv/
 __pycache__/
 *.pyc
+.DS_Store
 # Local only
 *.log
 ai_telemetry_insights.jsonl
-rag_data_input/
-RAG/

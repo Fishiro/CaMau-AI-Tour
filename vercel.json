@@ -1,0 +1,21 @@
+{
+    "version": 2,
+    "rewrites": [
+        {
+            "source": "/api/chat",
+            "destination": "https://ca-mau-ai-backend.onrender.com/api/chat"
+        },
+        {
+            "source": "/api/health",
+            "destination": "https://ca-mau-ai-backend.onrender.com/api/health"
+        },
+        {
+            "source": "/api/feedback",
+            "destination": "https://ca-mau-ai-backend.onrender.com/api/feedback"
+        },
+        {
+            "source": "/(.*)",
+            "destination": "/public/$1"
+        }
+    ]
+}

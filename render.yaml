@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: camau-ai-backend
+    name: ca-mau-ai-backend
     runtime: python
     plan: free
     region: singapore
