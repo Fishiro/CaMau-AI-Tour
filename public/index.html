@@ -8,12 +8,25 @@
         <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js" integrity="sha384-/TQbtLCAerC3jgaim+N78RZSDYV7ryeoBCVqTuzRrFec2akfBkHS7ACQ3PQhvMVi" crossorigin="anonymous"></script>
         <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js" integrity="sha384-+VfUPEb0PdtChMwmBcBmykRMDd+v6D/oFmB3rZM/puCMDYcIvF968OimRh4KQY9a" crossorigin="anonymous"></script>
         <link rel="icon" type="image/x-icon" href="resource/icon/crab.ico" />
+        <link rel="apple-touch-icon" href="resource/icon/crab_icon.png" />
         <style>
             @import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap");
 
             html { font-size: 104%; scroll-behavior: smooth; }
             :root { --forest: #14532d; --forest-2: #166534; --water: #0f766e; --ivory: #f7f4ec; --warm: #d97706; }
             body { font-family: "Plus Jakarta Sans", sans-serif; background-color: var(--ivory); color: #0f172a; }
+            /* Nút chỉ có biểu tượng: vùng bấm 40px, chú giải hiện khi rê chuột hoặc focus bằng bàn phím */
+            .icon-btn { height: 40px; min-width: 40px; padding: 0 10px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; border-radius: 10px; color: #334155; transition: background-color .2s, color .2s; }
+            .icon-btn:hover { background-color: #f1f5f9; color: #0f172a; }
+            @media (max-width: 639px) { .icon-btn { height: 36px; min-width: 36px; padding: 0 8px; } }
+            .icon-btn-warm { color: #b45309; background-color: #fffbeb; }
+            .icon-btn-warm:hover { background-color: #fef3c7; color: #92400e; }
+            [data-tip] { position: relative; }
+            [data-tip]:hover::after, [data-tip]:focus-visible::after {
+                content: attr(data-tip); position: absolute; top: calc(100% + 6px); right: 0; z-index: 60; pointer-events: none;
+                background: #0f172a; color: #fff; font-size: 12px; font-weight: 600; line-height: 1.2; padding: 5px 8px; border-radius: 6px; white-space: nowrap;
+            }
+            @media (hover: none) { [data-tip]:hover::after { display: none; } }
             /* Viền focus rõ khi điều khiển bằng bàn phím */
             :focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; border-radius: 6px; }
             /* Cột tài trợ: không hiện thanh cuộn (số thẻ vừa khung, phần dư được xoay vòng) */
@@ -127,21 +140,26 @@
 
         <!-- GIAO DIỆN CHÍNH -->
         <div class="flex flex-col h-[100dvh] w-full relative z-30">
-            <header class="bg-white/80 backdrop-blur-md border-b border-slate-200/80 py-2.5 md:py-3 px-3 md:px-5 z-50 flex-none shadow-sm">
-                <div class="max-w-5xl w-full mx-auto flex justify-between items-center gap-4">
-                    <h1 class="min-w-0 text-lg md:text-2xl font-bold flex items-center gap-2 text-slate-900 tracking-tight font-space">
-                        <span class="text-[1.2em]">🦀</span>
-                        <span class="truncate" data-i18n="headerTitle">Cà Mau AI Tour Guide</span>
-                    </h1>
-                    <nav class="flex items-center gap-2 md:gap-3 flex-none">
-                        <button id="info-btn" class="btn-secondary hover-subtle flex items-center gap-2 px-3 md:px-4 py-2 rounded-lg text-sm font-semibold" aria-label="Thông tin" data-i18n-aria="btnInfo">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                            <span class="hidden sm:inline" data-i18n="btnInfo">Thông tin</span>
+            <!-- Thanh trên cùng duy nhất: gộp header trang và thanh tiêu đề khung chat -->
+            <header class="bg-white/85 backdrop-blur-md border-b border-slate-200/80 px-3 md:px-5 py-2 z-50 flex-none shadow-sm">
+                <div class="max-w-[1600px] mx-auto flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-2 md:gap-3 min-w-0">
+                        <div class="relative flex-none">
+                            <img src="resource/icon/crab_icon.png" alt="" width="44" height="44" class="w-9 h-9 md:w-11 md:h-11 rounded-full bg-white border border-sky-100 shadow-sm object-contain p-0.5" />
+                            <span id="status-dot" class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-white rounded-full transition-colors duration-500" aria-hidden="true"></span>
+                        </div>
+                        <div class="min-w-0">
+                            <h1 class="font-space font-bold text-slate-900 text-[15px] md:text-xl leading-tight truncate" data-i18n="headerTitle">Cà Mau AI Tour Guide</h1>
+                            <p class="text-xs text-slate-500 truncate"><span data-i18n="aiTitle">Hướng dẫn viên ảo Cà Mau</span> · <span id="status-text" data-i18n="aiStatus" class="text-teal-600 font-semibold transition-colors duration-500" role="status">Đang online</span></p>
+                        </div>
+                    </div>
+                    <nav class="flex items-center gap-0.5 md:gap-1.5 flex-none">
+                        <button type="button" id="lang-btn" class="icon-btn" aria-label="Chuyển sang tiếng Anh" data-tip="Chuyển sang tiếng Anh" data-i18n-aria="langText">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span id="lang-code" class="hidden sm:inline text-xs font-bold">VI</span>
                         </button>
-                        <button type="button" onclick="openWelcomeAd()" class="btn-sponsor hover-subtle flex items-center gap-2 px-3 md:px-4 py-2 rounded-lg text-sm font-bold transition-colors" aria-label="Nhà tài trợ" data-i18n-aria="btnSponsor">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" /></svg>
-                            <span class="hidden sm:inline" data-i18n="btnSponsor">Nhà Tài Trợ</span>
-                        </button>
+                        <button type="button" id="reset-btn" class="icon-btn" aria-label="Trò chuyện mới" data-tip="Trò chuyện mới" data-i18n-aria="btnReset"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/></svg></button>
+                        <button type="button" id="info-btn" class="icon-btn" aria-label="Thông tin dự án" data-tip="Thông tin dự án" data-i18n-aria="btnInfo"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button>
+                        <button type="button" onclick="openWelcomeAd()" class="icon-btn icon-btn-warm" aria-label="Nhà tài trợ" data-tip="Nhà tài trợ" data-i18n-aria="btnSponsor"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></button>
                     </nav>
                 </div>
             </header>
@@ -166,31 +184,6 @@
             <aside id="rail-left" class="hidden 2xl:flex flex-col w-[240px] flex-none py-5" aria-label="Tài trợ" data-i18n-aria="adTag"><div class="rail-list relative flex-1 min-h-0 overflow-hidden flex flex-col gap-3"></div></aside>
             <main class="flex-1 min-w-0 max-w-5xl py-3 md:py-5 flex flex-col overflow-hidden min-h-0">
                 <section class="bg-white border border-slate-200 flex-1 rounded-xl shadow-sm overflow-hidden flex flex-col relative h-full min-h-0">
-                    <div class="bg-white border-b border-slate-100 px-3 md:px-5 py-2.5 md:py-3 flex items-center justify-between z-20 flex-none gap-3">
-                        <div class="flex items-center gap-3 min-w-0">
-                            <div class="relative">
-                                <div class="w-9 h-9 md:w-10 md:h-10 flex items-center justify-center text-lg bg-emerald-50 text-emerald-800 border border-emerald-100 rounded-full" aria-hidden="true">🦀</div>
-                                <div id="status-dot" class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-white rounded-full transition-colors duration-500"></div>
-                            </div>
-                            <div class="min-w-0">
-                                <h2 data-i18n="aiTitle" class="font-bold text-slate-900 text-sm md:text-base font-space truncate">Hướng dẫn viên ảo Cà Mau</h2>
-                                <p data-i18n="aiStatus" id="status-text" class="text-xs text-teal-600 font-semibold transition-colors duration-500">Đang online</p>
-                            </div>
-                        </div>
-
-                        <div class="flex items-center gap-2 flex-none">
-                            <button id="lang-btn" class="btn-secondary hover-subtle flex items-center gap-1.5 px-3 py-2 text-sm font-bold rounded-lg" title="Ngôn ngữ/Change language" aria-label="Ngôn ngữ / Change language">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                                <span class="hidden sm:inline" data-i18n="langText">Ngôn ngữ</span>
-                                <span class="sm:hidden" id="lang-short">VI/EN</span>
-                            </button>
-                            <button id="reset-btn" class="btn-secondary hover-subtle flex items-center gap-1.5 px-3 py-2 text-sm font-bold rounded-lg text-red-500 hover:text-red-600" aria-label="Làm mới" data-i18n-aria="btnReset">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
-                                <span class="hidden md:inline" data-i18n="btnReset">Làm mới</span>
-                            </button>
-                        </div>
-                    </div>
-
                     <div class="relative flex-1 overflow-hidden flex flex-col min-h-0 bg-slate-50/50">
                         <div id="bg-slider" class="absolute inset-0 z-0 bg-cover bg-center transition-opacity duration-1000 ease-in-out" style="background-image: url(&quot;resource/muicamau1.jpg&quot;);"></div>
                         <div id="chat-box" class="relative z-10 flex-1 p-4 md:p-5 overflow-y-auto space-y-6 scroll-smooth"></div>
@@ -199,7 +192,7 @@
                     <div class="p-3 bg-white border-t border-slate-100 z-20 flex-none">
                         <div class="no-scrollbar max-w-4xl mx-auto mb-2 flex gap-2 overflow-x-auto" role="group" aria-label="Gợi ý câu hỏi">
                             <button type="button" class="quick-chip flex-none text-xs font-semibold px-3 py-1.5 rounded-full border border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 transition-colors" data-i18n="chipItinerary" data-prompt-key="chipItineraryPrompt">🗺️ Lên lịch trình</button>
-                            <button type="button" class="quick-chip flex-none text-xs font-semibold px-3 py-1.5 rounded-full border border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100 transition-colors" data-i18n="chipFood" data-prompt-key="chipFoodPrompt">🦀 Tìm món ngon</button>
+                            <button type="button" class="quick-chip flex-none text-xs font-semibold px-3 py-1.5 rounded-full border border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100 transition-colors" data-i18n="chipFood" data-prompt-key="chipFoodPrompt">🍲 Tìm món ngon</button>
                             <button type="button" class="quick-chip flex-none text-xs font-semibold px-3 py-1.5 rounded-full border border-teal-200 bg-teal-50 text-teal-800 hover:bg-teal-100 transition-colors" data-i18n="chipNature" data-prompt-key="chipNaturePrompt">🌿 Rừng & thiên nhiên</button>
                             <button type="button" class="quick-chip flex-none text-xs font-semibold px-3 py-1.5 rounded-full border border-sky-200 bg-sky-50 text-sky-800 hover:bg-sky-100 transition-colors" data-i18n="chipStay" data-prompt-key="chipStayPrompt">🏨 Tìm chỗ ở</button>
                         </div>
@@ -224,7 +217,7 @@
             <footer class="hidden md:block bg-white border-t border-slate-200 py-3 px-5 z-50 flex-none text-xs text-slate-500">
                 <div class="max-w-5xl mx-auto flex flex-col md:flex-row justify-between items-center gap-3">
                     <div class="flex items-center gap-2 font-bold text-slate-900 font-space">
-                        <span class="text-sm">🦀</span>
+                        <img src="resource/icon/crab_icon.png" alt="" class="w-5 h-5 object-contain" />
                         <span data-i18n="ftTitle1">Cà Mau AI Tour Guide</span>
                     </div>
                     <div class="flex flex-wrap justify-center gap-x-4 gap-y-2">
@@ -332,9 +325,9 @@
 
             const i18n = {
                 vi: {
-                    headerTitle: "Cà Mau AI Tour Guide", btnInfo: "Thông tin", btnSponsor: "Nhà Tài Trợ", adTag: "Tài trợ",
+                    headerTitle: "Cà Mau AI Tour Guide", btnInfo: "Thông tin dự án", btnSponsor: "Nhà tài trợ", adTag: "Tài trợ",
                     aiTitle: "Hướng dẫn viên ảo Cà Mau", aiStatus: "Đang online", aiStatusOffline: "Mất kết nối",
-                    langText: "Ngôn ngữ/Change language", btnReset: "Làm mới", inputPlaceholder: "Ví dụ: Đi Đất Mũi 1 ngày nên ăn gì, ở đâu?",
+                    langText: "Chuyển sang tiếng Anh", btnReset: "Trò chuyện mới", inputPlaceholder: "Ví dụ: Đi Đất Mũi 1 ngày nên ăn gì, ở đâu?",
                     ftTitle1: "Cà Mau AI Tour Guide", ftLink1: "Trang chủ CMCC", ftLink2: "Tuyển sinh", adPlace: "Đặt Quảng Cáo",
                     ftLink3: "Liên hệ dự án", ftCopyright: "&copy; 2026 Nguyễn Dư Quí.", mdTitle: "Dự Án Phi Lợi Nhuận",
                     mdSubtitle: "Cà Mau AI Tour Guide", mdDev: "Nhà phát triển:", mdDevName: "Nguyễn Dư Quí",
@@ -346,7 +339,7 @@
                     fbConsent: "Tôi đồng ý gửi dữ liệu ẩn danh (gồm câu hỏi và câu trả lời này) về máy chủ để cải thiện dự án.",
                     fbCancel: "Hủy bỏ", fbSubmit: "Gửi Đánh Giá", fbThanks: "Cảm ơn bạn đã đánh giá!",
                     chipItinerary: "🗺️ Lên lịch trình", chipItineraryPrompt: "Lên lịch trình du lịch Cà Mau 2 ngày 1 đêm, gợi ý điểm tham quan, nhà hàng và khách sạn.",
-                    chipFood: "🦀 Tìm món ngon", chipFoodPrompt: "Ở Cà Mau có món đặc sản nào ngon và nên ăn ở đâu?",
+                    chipFood: "🍲 Tìm món ngon", chipFoodPrompt: "Ở Cà Mau có món đặc sản nào ngon và nên ăn ở đâu?",
                     chipNature: "🌿 Rừng & thiên nhiên", chipNaturePrompt: "Gợi ý các điểm khám phá rừng ngập mặn, rừng tràm và thiên nhiên ở Cà Mau.",
                     chipStay: "🏨 Tìm chỗ ở", chipStayPrompt: "Gợi ý chỗ ở tại Cà Mau cho khách du lịch.",
                     heroTitle: "Khám phá Cà Mau, nơi đất mũi", heroSub: "Rừng ngập mặn, sông nước và bãi bồi cuối trời Nam",
@@ -358,9 +351,9 @@
                     rcNote: 'Được bảo vệ bởi reCAPTCHA · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Quyền riêng tư</a> &amp; <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Điều khoản</a> của Google'
                 },
                 en: {
-                    headerTitle: "Ca Mau AI Tour Guide", btnInfo: "About Us", btnSponsor: "Sponsor Us", adTag: "Sponsored",
+                    headerTitle: "Ca Mau AI Tour Guide", btnInfo: "About the project", btnSponsor: "Sponsors", adTag: "Sponsored",
                     aiTitle: "Ca Mau virtual guide", aiStatus: "Online", aiStatusOffline: "Offline",
-                    langText: "Ngôn ngữ/Change language", btnReset: "Reset", inputPlaceholder: "e.g. A day trip to Dat Mui: what to eat, where to stay?",
+                    langText: "Switch to Vietnamese", btnReset: "New chat", inputPlaceholder: "e.g. A day trip to Dat Mui: what to eat, where to stay?",
                     ftTitle1: "Ca Mau AI Tour Guide", ftLink1: "CMCC Homepage", ftLink2: "Admissions", adPlace: "Advertise here",
                     ftLink3: "Contact Us", ftCopyright: "&copy; 2026 Nguyen Du Qui.", mdTitle: "Non-profit Project",
                     mdSubtitle: "Ca Mau AI Tour Guide", mdDev: "Developer:", mdDevName: "Nguyễn Dư Quí",
@@ -372,7 +365,7 @@
                     fbConsent: "I consent to sending anonymous data (this Q&A) to the server to improve the project.",
                     fbCancel: "Cancel", fbSubmit: "Submit Feedback", fbThanks: "Thank you for your feedback!",
                     chipItinerary: "🗺️ Plan a trip", chipItineraryPrompt: "Plan a 2-day, 1-night trip in Ca Mau with attractions, restaurants and a hotel.",
-                    chipFood: "🦀 Local food", chipFoodPrompt: "What are Ca Mau's must-try specialties and where can I eat them?",
+                    chipFood: "🍲 Local food", chipFoodPrompt: "What are Ca Mau's must-try specialties and where can I eat them?",
                     chipNature: "🌿 Forests & nature", chipNaturePrompt: "Suggest places to explore mangrove forests, melaleuca forests and nature in Ca Mau.",
                     chipStay: "🏨 Places to stay", chipStayPrompt: "Suggest places to stay in Ca Mau for tourists.",
                     heroTitle: "Discover Ca Mau, the southern tip", heroSub: "Mangroves, rivers and mudflats at the end of Vietnam",
@@ -398,7 +391,11 @@
                 });
                 document.getElementById("user-input").placeholder = i18n[currentLang].inputPlaceholder;
                 document.documentElement.lang = currentLang;
-                document.querySelectorAll("[data-i18n-aria]").forEach((el) => { const v = i18n[currentLang][el.getAttribute("data-i18n-aria")]; if (v) el.setAttribute("aria-label", v); });
+                document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+                    const v = i18n[currentLang][el.getAttribute("data-i18n-aria")]; if (!v) return;
+                    el.setAttribute("aria-label", v); if (el.hasAttribute("data-tip")) el.setAttribute("data-tip", v);
+                });
+                document.getElementById("lang-code").textContent = currentLang.toUpperCase();
                 renderSponsors();
             }
 
@@ -732,8 +729,8 @@
                 messageDiv.className = `flex gap-4 ${isUser ? "flex-row-reverse" : ""} animate-[fadeIn_0.3s_ease-out]`;
                 
                 let innerHTML = `
-                <div class="w-10 h-10 flex-shrink-0 ${itinerary ? "hidden sm:flex" : "flex"} items-center justify-center text-sm font-bold rounded-full ${isUser ? "bg-slate-200 text-slate-800" : "bg-teal-50 text-teal-700 border border-teal-100"}">
-                    ${isUser ? "U" : "🤖"}
+                <div class="w-10 h-10 flex-shrink-0 ${itinerary ? "hidden sm:flex" : "flex"} items-center justify-center rounded-full ${isUser ? "bg-slate-200 text-slate-700" : "bg-white border border-sky-100 shadow-sm"}" aria-hidden="true">
+                    ${isUser ? `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>` : `<img src="resource/icon/crab_icon.png" alt="" class="w-full h-full object-contain p-1" />`}
                 </div>
                 <div class="flex flex-col gap-1 ${itinerary ? "flex-1 min-w-0 max-w-full md:max-w-[90%]" : "max-w-[85%]"}">
                     ${text ? `<div class="px-5 py-3.5 rounded-2xl text-base leading-relaxed ${isUser ? "chat-bubble-user rounded-tr-sm" : "chat-bubble-ai rounded-tl-sm markdown-body"}">
@@ -763,7 +760,7 @@
             function showTypingIndicator() {
                 const indicatorDiv = document.createElement("div"); indicatorDiv.id = "typing-indicator"; indicatorDiv.className = "flex gap-4 animate-[fadeIn_0.3s_ease-out]";
                 indicatorDiv.innerHTML = `
-                <div class="w-10 h-10 flex-shrink-0 flex items-center justify-center text-sm font-bold rounded-full bg-teal-50 text-teal-700 border border-teal-100">🤖</div>
+                <div class="w-10 h-10 flex-shrink-0 flex items-center justify-center rounded-full bg-white border border-sky-100 shadow-sm" aria-hidden="true"><img src="resource/icon/crab_icon.png" alt="" class="w-full h-full object-contain p-1" /></div>
                 <div class="chat-bubble-ai px-5 py-4 rounded-2xl rounded-tl-sm flex items-center gap-1.5 typing-indicator"><span></span><span></span><span></span></div>`;
                 chatBox.appendChild(indicatorDiv); chatBox.scrollTop = chatBox.scrollHeight;
             }
