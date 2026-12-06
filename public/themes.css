@@ -11,6 +11,9 @@
 #decor .leaf { position: absolute; transform-origin: 50% 100%; will-change: transform;
     transition: transform .8s cubic-bezier(.2, .8, .2, 1);
     filter: drop-shadow(0 10px 8px rgba(0, 0, 0, .35)) drop-shadow(0 2px 2px rgba(0, 0, 0, .25)); }
+/* Xuất hiện: cành mọc ra từ cuống, nhỏ rồi lớn dần và hiện dần (các cành lần lượt nhau) */
+#decor .leaf .grow { width: 100%; height: 100%; transform-origin: inherit; animation: leaf-grow 1.1s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes leaf-grow { from { transform: scale(.15); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 #decor .leaf img { width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none;
     /* Lắc lư nhẹ như gió thổi, quanh cùng điểm cuống với lớp ngoài; biên độ/nhịp/pha đặt riêng từng cành trong themes.js */
     transform-origin: inherit; animation: leaf-sway var(--sway-dur, 5s) ease-in-out var(--sway-delay, 0s) infinite alternate; }
@@ -18,7 +21,7 @@
     from { transform: rotate(calc(var(--sway-amp, 1.6deg) * -1)); }
     to { transform: rotate(var(--sway-amp, 1.6deg)); }
 }
-@media (prefers-reduced-motion: reduce) { #decor .leaf { transition: none; } #decor .leaf img { animation: none; } }
+@media (prefers-reduced-motion: reduce) { #decor .leaf { transition: none; } #decor .leaf img, #decor .leaf .grow { animation: none; } }
 
 /* =================== Nền chung: rừng tràm đêm =================== */
 /* Ảnh rừng ngập mặn làm nền phía sau, không phủ lớp tối (các khối đều có nền riêng nên chữ vẫn rõ) */
@@ -34,7 +37,7 @@ html[data-theme] .app-header .icon-btn { color: #e8e2d0; }
 html[data-theme] .app-header .icon-btn:hover { background: rgba(255, 255, 255, .08); }
 html[data-theme] .app-header .icon-btn-warm { background: rgba(212, 166, 74, .16); color: #f3cf7a; }
 html[data-theme] .chat-input { background: #f4eedd; border-top: 1px solid #e2d6b8; }
-/* Khung chat trong suốt hoàn toàn (thấy rõ ảnh rừng phía sau); bong bóng tin nhắn, nút gợi ý, ô nhập đều có nền riêng nên chữ vẫn rõ */
+/* Khung chat trong suốt hoàn toàn, không nền, không bóng đổ (ảnh rừng đủ tối nên thấy rõ phía sau); bong bóng tin nhắn, nút gợi ý, ô nhập đều có nền riêng nên chữ vẫn rõ */
 html[data-theme="c"] .chat-body { background: transparent; }
 html[data-theme="c"] .chat-input { background: transparent; }
 html[data-theme] .chat-bubble-ai { background: #fffdf6; border-color: #e8dcc0; }
@@ -64,8 +67,7 @@ html[data-theme="c"] .app-header .icon-btn-warm { background: rgba(180, 120, 40,
 html[data-theme="c"] .app-footer { background: linear-gradient(rgba(31, 77, 54, .22), rgba(31, 77, 54, .3)), url("resource/decor/vo-tram-1024.webp") center/720px;
     border-top: 2px solid rgba(160, 120, 60, .45); color: #5b4a33; }
 html[data-theme="c"] .app-footer .text-slate-900, html[data-theme="c"] .app-footer a, html[data-theme="c"] .app-footer button { color: #2a2014; }
-html[data-theme="c"] .chat-panel { background: transparent; border: 1px solid rgba(212, 166, 74, .7); border-radius: 20px;
-    box-shadow: 0 30px 70px -24px rgba(0, 0, 0, .7); }
+html[data-theme="c"] .chat-panel { background: transparent; border-radius: 20px; box-shadow: none; }
 html[data-theme="c"] #rail-right { margin: 20px 0; padding: 12px; border-radius: 18px;
     background: linear-gradient(rgba(31, 77, 54, .28), rgba(24, 60, 42, .38)), url("resource/decor/vo-tram-1024.webp") center/720px;
     box-shadow: 0 18px 40px -20px rgba(0, 0, 0, .7); }

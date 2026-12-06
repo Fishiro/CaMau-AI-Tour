@@ -46,9 +46,12 @@
                 el.className = "leaf";
                 // Lật gương quanh chính điểm cuống (scaleX(-1)) thì cành quay sang trái, cuống vẫn đứng yên
                 el.style.transformOrigin = `${b.ox * 100}% ${b.oy * 100}%`;
-                el.innerHTML = `<img src="${b.src}-${width > 340 ? 960 : 560}.webp" alt="" draggable="false" />`;
-                // Gió thổi: mỗi cành một biên độ, nhịp và pha riêng để không lắc đồng loạt (lớp ảnh trong; lớp ngoài dành cho vén lá)
-                const sway = el.firstElementChild.style;
+                // 3 lớp: .leaf (góc đặt + vén lá) > .grow (hiệu ứng mọc ra lúc xuất hiện) > img (lắc lư theo gió)
+                el.innerHTML = `<div class="grow" style="animation-delay:${leaves.length * 140}ms"><img src="${b.src}-${width > 340 ? 960 : 560}.webp" alt="" draggable="false" /></div>`;
+                // Lần đặt đầu tiên không chạy chuyển tiếp: tránh cảnh cành quay và lật ngược từ trạng thái chưa xoay sang góc cuối
+                el.style.transition = "none";
+                // Gió thổi: mỗi cành một biên độ, nhịp và pha riêng để không lắc đồng loạt
+                const sway = el.querySelector("img").style;
                 sway.setProperty("--sway-amp", (1.2 + Math.random() * 1.2).toFixed(2) + "deg");
                 sway.setProperty("--sway-dur", (3.8 + Math.random() * 2.4).toFixed(2) + "s");
                 sway.setProperty("--sway-delay", (-Math.random() * 6).toFixed(2) + "s");
@@ -59,6 +62,8 @@
         // Gắn vào cùng khung với thanh trên cùng/footer (khung này có ngữ cảnh xếp lớp riêng) để hai thanh che được cuống cành
         (document.querySelector(".app-header")?.parentElement || document.body).appendChild(layer);
         place();
+        // Đã đứng đúng góc: bật lại chuyển tiếp cho hiệu ứng vén lá
+        requestAnimationFrame(() => requestAnimationFrame(() => leaves.forEach((l) => (l.el.style.transition = ""))));
     }
 
     function anchor([sel, frac, off], horizontal) {
