@@ -59,7 +59,8 @@
                 leaves.push({ el, cluster, b, angle, width, flip, side: Math.sign(angle - mid) || (flip ? -1 : 1), cur: 0 });
             });
         });
-        document.body.appendChild(layer);
+        // Gắn vào cùng khung với thanh trên cùng/footer (khung này có ngữ cảnh xếp lớp riêng) để hai thanh che được cuống cành
+        (document.querySelector(".app-header")?.parentElement || document.body).appendChild(layer);
         place();
     }
 

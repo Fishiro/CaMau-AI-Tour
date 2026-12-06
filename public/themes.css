@@ -5,7 +5,8 @@
    ============================================================ */
 
 /* ---------- Cành trang trí: lớp phủ không chặn bấm; mỗi cành xoay quanh cuống ---------- */
-/* z-index 45: trên khung chat và cột tài trợ (z-10) nhưng dưới thanh trên cùng và footer (z-50) để giấu cuống cành dưới hai thanh này */
+/* Lớp cành nằm cùng khung với thanh trên cùng và footer (themes.js gắn vào đó): z-45 trên khung chat và cột tài trợ (z-10),
+   dưới hai thanh (z-60, nền đặc) nên cuống cành luôn bị che kín */
 #decor { position: fixed; inset: 0; pointer-events: none; z-index: 45; overflow: hidden; }
 #decor .leaf { position: absolute; transform-origin: 50% 100%; will-change: transform;
     transition: transform .8s cubic-bezier(.2, .8, .2, 1);
@@ -36,7 +37,9 @@ html[data-theme] body { color: #e8e2d0; background:
 html[data-theme] h1, html[data-theme] h2, html[data-theme] h3, html[data-theme] .font-space { font-family: "Be Vietnam Pro", "Plus Jakarta Sans", sans-serif; letter-spacing: -.01em; }
 html[data-theme] #bg-slider { opacity: 0 !important; }
 html[data-theme] .chat-body { background: transparent; }
-html[data-theme] .app-header { background: rgba(9, 26, 19, .8); border-bottom: 1px solid rgba(212, 166, 74, .35); box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
+/* Hai thanh nằm trên cùng (trên lớp cành) và có nền đặc để không nhìn xuyên thấy cuống cành */
+html[data-theme] .app-header, html[data-theme] .app-footer { position: relative; z-index: 60; backdrop-filter: none; }
+html[data-theme] .app-header { background: #0a1d15; border-bottom: 1px solid rgba(212, 166, 74, .35); box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
 html[data-theme] .app-header h1 { color: #f3e3b5; }
 html[data-theme] .app-header p { color: rgba(232, 226, 208, .7); }
 html[data-theme] .app-header .icon-btn { color: #e8e2d0; }
@@ -46,7 +49,7 @@ html[data-theme] .chat-input { background: #f4eedd; border-top: 1px solid #e2d6b
 html[data-theme] .chat-bubble-ai { background: #fffdf6; border-color: #e8dcc0; }
 html[data-theme] .chat-bubble-user { background: #1f4d36; }
 html[data-theme] .btn-primary { background: #1f4d36; border-color: #b8913f; }
-html[data-theme] .app-footer { background: rgba(9, 26, 19, .88); border-top: 1px solid rgba(212, 166, 74, .35); color: rgba(232, 226, 208, .7); }
+html[data-theme] .app-footer { background: #0a1d15; border-top: 1px solid rgba(212, 166, 74, .35); color: rgba(232, 226, 208, .7); }
 html[data-theme] .app-footer .text-slate-900, html[data-theme] .app-footer a, html[data-theme] .app-footer button { color: #f3e3b5; }
 html[data-theme] .rail-list > button { background: rgba(255, 255, 255, .04); border-color: rgba(212, 166, 74, .35); }
 html[data-theme] .rail-list > button .text-slate-800 { color: #f3e3b5; }
