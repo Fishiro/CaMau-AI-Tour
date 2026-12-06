@@ -22,9 +22,16 @@
 #design-switcher button[aria-pressed="true"] { background: #fbbf24; color: #1c1917; }
 
 /* =================== Nền chung: rừng tràm đêm =================== */
+/* Ảnh rừng ngập mặn làm nền phía sau, phủ gradient xanh rừng tối để chữ và các khối giao diện luôn dễ đọc */
 html[data-theme] body { color: #e8e2d0; background:
-    radial-gradient(1200px 600px at 50% -10%, rgba(212, 166, 74, .16), transparent 60%),
-    radial-gradient(900px 500px at 100% 100%, rgba(34, 197, 94, .10), transparent 60%), #0d2219; }
+    radial-gradient(1200px 600px at 50% -10%, rgba(212, 166, 74, .14), transparent 60%),
+    linear-gradient(180deg, rgba(6, 20, 14, .55) 0%, rgba(6, 20, 14, .42) 45%, rgba(6, 20, 14, .72) 100%),
+    url("resource/decor/bg-rung-ngap-man-1672.webp") center / cover no-repeat fixed, #0d2219; }
+@media (max-width: 960px) {
+    html[data-theme] body { background:
+        linear-gradient(180deg, rgba(6, 20, 14, .6), rgba(6, 20, 14, .75)),
+        url("resource/decor/bg-rung-ngap-man-960.webp") center / cover no-repeat, #0d2219; }
+}
 html[data-theme] h1, html[data-theme] h2, html[data-theme] h3, html[data-theme] .font-space { font-family: "Be Vietnam Pro", "Plus Jakarta Sans", sans-serif; letter-spacing: -.01em; }
 html[data-theme] #bg-slider { opacity: 0 !important; }
 html[data-theme] .chat-body { background: transparent; }
