@@ -3,7 +3,7 @@
     <head>
         <meta charset="UTF-8" /> 
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Hướng Dẫn Viên Ảo Du Lịch Cà Mau</title>
+        <title>Cà Mau AI Tour Guide · Hướng dẫn viên ảo du lịch Cà Mau</title>
         <script src="https://cdn.tailwindcss.com"></script>
         <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js" integrity="sha384-/TQbtLCAerC3jgaim+N78RZSDYV7ryeoBCVqTuzRrFec2akfBkHS7ACQ3PQhvMVi" crossorigin="anonymous"></script>
         <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js" integrity="sha384-+VfUPEb0PdtChMwmBcBmykRMDd+v6D/oFmB3rZM/puCMDYcIvF968OimRh4KQY9a" crossorigin="anonymous"></script>
@@ -12,7 +12,13 @@
             @import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap");
 
             html { font-size: 104%; scroll-behavior: smooth; }
-            body { font-family: "Plus Jakarta Sans", sans-serif; background-color: #f8fafc; color: #0f172a; }
+            :root { --forest: #14532d; --forest-2: #166534; --water: #0f766e; --ivory: #f7f4ec; --warm: #d97706; }
+            body { font-family: "Plus Jakarta Sans", sans-serif; background-color: var(--ivory); color: #0f172a; }
+            /* Viền focus rõ khi điều khiển bằng bàn phím */
+            :focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; border-radius: 6px; }
+            /* Cột tài trợ: không hiện thanh cuộn (số thẻ vừa khung, phần dư được xoay vòng) */
+            .rail-list, .no-scrollbar { scrollbar-width: none; }
+            .rail-list::-webkit-scrollbar, .no-scrollbar::-webkit-scrollbar { display: none; }
             h1, h2, h3, h4, .font-space { font-family: "Space Grotesk", sans-serif; }
 
             /* reCAPTCHA v3: ẩn huy hiệu nổi, thay bằng dòng ghi chú ở chân khung chat (đúng yêu cầu của Google) */
@@ -46,17 +52,18 @@
             .hover-subtle { transition: all 0.4s cubic-bezier(0.25, 0.1, 0.25, 1); }
             .hover-subtle:hover { transform: translateY(-1px); box-shadow: 0 6px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04); }
 
-            .btn-primary { background-color: #0f172a; color: #ffffff; border: 1px solid #0f172a; }
-            .btn-primary:hover { background-color: #1e293b; border-color: #1e293b; }
+            .btn-primary { background-color: var(--forest); color: #ffffff; border: 1px solid var(--forest); }
+            .btn-primary:hover { background-color: var(--forest-2); border-color: var(--forest-2); }
             .btn-secondary { background-color: #ffffff; color: #475569; border: 1px solid #e2e8f0; box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); }
             .btn-secondary:hover { color: #0f172a; border-color: #cbd5e1; }
             .btn-sponsor { background-color: #fefce8; color: #ca8a04; border: 1px solid #fef08a; }
             .btn-sponsor:hover { background-color: #fef08a; color: #a16207; }
 
             .chat-bubble-ai { background-color: #ffffff; border: 1px solid #e2e8f0; color: #334155; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02); }
-            .chat-bubble-user { background-color: #0f172a; color: #ffffff; box-shadow: 0 2px 4px rgba(15, 23, 42, 0.1); }
+            .chat-bubble-user { background-color: var(--forest); color: #ffffff; box-shadow: 0 2px 4px rgba(20, 83, 45, 0.15); }
 
-            #bg-slider { opacity: 0.15; filter: blur(2px) grayscale(40%); }
+            /* Nền hội thoại giữ đơn giản để chữ dễ đọc; ảnh địa phương dùng ở thẻ chào đầu phiên */
+            #bg-slider { opacity: 0.07; filter: blur(3px); }
             
             /* CSS Nút Feedback */
             .feedback-btn { color: #94a3b8; transition: all 0.2s; }
@@ -83,11 +90,11 @@
     </head>
     <body class="w-screen overflow-x-hidden overflow-y-auto">
         <!-- POPUP QUẢNG CÁO KHI MỚI VÀO TRANG -->
-        <div id="welcome-ad-modal" class="fixed inset-0 z-[150] flex items-end md:items-center justify-center opacity-0 pointer-events-none transition-all duration-500 p-0 md:p-4">
+        <div id="welcome-ad-modal" class="fixed inset-0 z-[150] flex items-end md:items-center justify-center opacity-0 pointer-events-none transition-all duration-500 p-0 md:p-4" role="dialog" aria-modal="true" aria-labelledby="welcome-ad-title" aria-hidden="true" inert>
             <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm cursor-pointer" onclick="closeWelcomeAd()"></div>
             <div class="bg-white rounded-t-2xl md:rounded-2xl shadow-2xl z-10 w-full md:w-[95vw] max-w-4xl md:h-[85vh] max-h-[78dvh] md:max-h-[92vh] transform translate-y-full md:translate-y-0 md:scale-95 transition-all duration-500 relative flex flex-col md:flex-row overflow-y-auto md:overflow-hidden" id="welcome-ad-content">
-                <button onclick="closeWelcomeAd()" class="absolute top-3 right-3 bg-black/20 hover:bg-black/40 text-white md:text-slate-500 md:bg-slate-100 md:hover:bg-slate-200 rounded-full p-2 z-50 transition-colors backdrop-blur-md">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                <button onclick="closeWelcomeAd()" class="absolute top-3 right-3 bg-black/20 hover:bg-black/40 text-white md:text-slate-500 md:bg-slate-100 md:hover:bg-slate-200 rounded-full p-2 z-50 transition-colors backdrop-blur-md" aria-label="Đóng" data-i18n-aria="ariaClose">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                 </button>
                 <!-- Poster tuyển sinh dạng dọc (2:3): cột ảnh rộng theo chiều cao, không còn khoảng trống hai bên -->
                 <div class="relative w-full md:w-auto md:h-full bg-slate-100 flex items-center justify-center flex-none p-2 md:p-4">
@@ -98,7 +105,7 @@
                         <span class="text-[10px] bg-yellow-500 text-yellow-950 px-2 py-0.5 rounded font-bold uppercase tracking-wider mb-3 inline-block">Tài trợ nổi bật</span>
                         <div class="flex items-center gap-3 mb-4">
                             <img src="resource/icon/logo-cmco-circle.png" alt="Logo Trường Cao đẳng Cà Mau" class="w-12 h-12 md:w-14 md:h-14 rounded-full bg-white flex-none" />
-                            <h3 class="text-2xl md:text-3xl font-bold font-space leading-tight text-slate-900">Trường Cao đẳng Cà Mau</h3>
+                            <h3 id="welcome-ad-title" class="text-2xl md:text-3xl font-bold font-space leading-tight text-slate-900">Trường Cao đẳng Cà Mau</h3>
                         </div>
                         <p class="text-slate-600 mb-6 text-sm md:text-base leading-relaxed text-justify">Tuyển Sinh 2026 với nhiều ưu đãi học phí. Cam kết giới thiệu việc làm sau khi tốt nghiệp. Môi trường học tập năng động và sáng tạo.</p>
                         <div class="bg-slate-50 rounded-xl p-4 md:p-5 border border-slate-100 mb-6">
@@ -112,7 +119,7 @@
                     </div>
                     <div class="flex flex-col gap-3 mt-6">
                         <a href="https://cmco.edu.vn/pages/dang-ky-xet-tuyen.html" target="_blank" rel="noopener" class="w-full btn-primary hover-subtle py-3 md:py-3.5 rounded-xl font-bold text-sm md:text-base text-center flex items-center justify-center shadow-lg shadow-slate-900/20">Xem chi tiết</a>
-                        <button onclick="closeWelcomeAd()" class="w-full btn-secondary hover-subtle py-3 md:py-3.5 rounded-xl font-bold text-sm md:text-base">Bỏ qua</button>
+                        <button onclick="closeWelcomeAd()" class="w-full btn-secondary hover-subtle py-3 md:py-3.5 rounded-xl font-bold text-sm md:text-base">Đóng</button>
                     </div>
                 </div>
             </div>
@@ -120,18 +127,18 @@
 
         <!-- GIAO DIỆN CHÍNH -->
         <div class="flex flex-col h-[100dvh] w-full relative z-30">
-            <header class="bg-white/80 backdrop-blur-md border-b border-slate-200/80 py-3 px-5 z-50 flex-none shadow-sm">
+            <header class="bg-white/80 backdrop-blur-md border-b border-slate-200/80 py-2.5 md:py-3 px-3 md:px-5 z-50 flex-none shadow-sm">
                 <div class="max-w-5xl w-full mx-auto flex justify-between items-center gap-4">
-                    <h1 class="text-xl md:text-2xl font-bold flex items-center gap-2 text-slate-900 tracking-tight font-space">
+                    <h1 class="min-w-0 text-lg md:text-2xl font-bold flex items-center gap-2 text-slate-900 tracking-tight font-space">
                         <span class="text-[1.2em]">🦀</span>
-                        <span data-i18n="headerTitle">Cà Mau AI Tour Guide</span>
+                        <span class="truncate" data-i18n="headerTitle">Cà Mau AI Tour Guide</span>
                     </h1>
-                    <nav class="flex items-center gap-3">
-                        <button id="info-btn" class="btn-secondary hover-subtle flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold">
+                    <nav class="flex items-center gap-2 md:gap-3 flex-none">
+                        <button id="info-btn" class="btn-secondary hover-subtle flex items-center gap-2 px-3 md:px-4 py-2 rounded-lg text-sm font-semibold" aria-label="Thông tin" data-i18n-aria="btnInfo">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                             <span class="hidden sm:inline" data-i18n="btnInfo">Thông tin</span>
                         </button>
-                        <button type="button" onclick="openModal()" class="btn-sponsor hover-subtle flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-bold transition-colors">
+                        <button type="button" onclick="openWelcomeAd()" class="btn-sponsor hover-subtle flex items-center gap-2 px-3 md:px-4 py-2 rounded-lg text-sm font-bold transition-colors" aria-label="Nhà tài trợ" data-i18n-aria="btnSponsor">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" /></svg>
                             <span class="hidden sm:inline" data-i18n="btnSponsor">Nhà Tài Trợ</span>
                         </button>
@@ -155,29 +162,29 @@
             </div>
 
             <!-- Lưới: [banner trái ≥1536px] [khung chat] [banner phải ≥1024px]; banner nằm trong lưới nên không bao giờ đè lên chat -->
-            <div class="flex-1 min-h-0 w-full flex justify-center gap-5 px-3 md:px-5 relative z-10">
-            <aside id="rail-left" class="hidden 2xl:flex flex-col gap-4 w-[260px] flex-none overflow-y-auto py-5 pr-1" aria-label="Tài trợ"></aside>
+            <div class="flex-1 min-h-0 w-full flex justify-center gap-6 px-3 md:px-5 relative z-10">
+            <aside id="rail-left" class="hidden 2xl:flex flex-col w-[240px] flex-none py-5" aria-label="Tài trợ" data-i18n-aria="adTag"><div class="rail-list relative flex-1 min-h-0 overflow-hidden flex flex-col gap-3"></div></aside>
             <main class="flex-1 min-w-0 max-w-5xl py-3 md:py-5 flex flex-col overflow-hidden min-h-0">
                 <section class="bg-white border border-slate-200 flex-1 rounded-xl shadow-sm overflow-hidden flex flex-col relative h-full min-h-0">
-                    <div class="bg-white border-b border-slate-100 px-5 py-3 flex items-center justify-between z-20 flex-none flex-wrap gap-3">
-                        <div class="flex items-center gap-3">
+                    <div class="bg-white border-b border-slate-100 px-3 md:px-5 py-2.5 md:py-3 flex items-center justify-between z-20 flex-none gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
                             <div class="relative">
-                                <div class="w-10 h-10 flex items-center justify-center text-lg bg-teal-50 text-teal-700 border border-teal-100 rounded-full">🤖</div>
+                                <div class="w-9 h-9 md:w-10 md:h-10 flex items-center justify-center text-lg bg-emerald-50 text-emerald-800 border border-emerald-100 rounded-full" aria-hidden="true">🦀</div>
                                 <div id="status-dot" class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-white rounded-full transition-colors duration-500"></div>
                             </div>
-                            <div>
-                                <h2 data-i18n="aiTitle" class="font-bold text-slate-900 text-base font-space">Hướng dẫn viên ảo du lịch Cà Mau</h2>
+                            <div class="min-w-0">
+                                <h2 data-i18n="aiTitle" class="font-bold text-slate-900 text-sm md:text-base font-space truncate">Hướng dẫn viên ảo Cà Mau</h2>
                                 <p data-i18n="aiStatus" id="status-text" class="text-xs text-teal-600 font-semibold transition-colors duration-500">Đang online</p>
                             </div>
                         </div>
 
-                        <div class="flex items-center gap-2">
-                            <button id="lang-btn" class="btn-secondary hover-subtle flex items-center gap-1.5 px-3 py-2 text-sm font-bold rounded-lg" title="Ngôn ngữ/Change language">
+                        <div class="flex items-center gap-2 flex-none">
+                            <button id="lang-btn" class="btn-secondary hover-subtle flex items-center gap-1.5 px-3 py-2 text-sm font-bold rounded-lg" title="Ngôn ngữ/Change language" aria-label="Ngôn ngữ / Change language">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                                 <span class="hidden sm:inline" data-i18n="langText">Ngôn ngữ</span>
                                 <span class="sm:hidden" id="lang-short">VI/EN</span>
                             </button>
-                            <button id="reset-btn" class="btn-secondary hover-subtle flex items-center gap-1.5 px-3 py-2 text-sm font-bold rounded-lg text-red-500 hover:text-red-600">
+                            <button id="reset-btn" class="btn-secondary hover-subtle flex items-center gap-1.5 px-3 py-2 text-sm font-bold rounded-lg text-red-500 hover:text-red-600" aria-label="Làm mới" data-i18n-aria="btnReset">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
                                 <span class="hidden md:inline" data-i18n="btnReset">Làm mới</span>
                             </button>
@@ -190,12 +197,15 @@
                     </div>
 
                     <div class="p-3 bg-white border-t border-slate-100 z-20 flex-none">
-                        <div class="max-w-4xl mx-auto mb-2 flex gap-2 overflow-x-auto">
-                            <button type="button" class="quick-chip flex-none text-xs font-semibold px-3 py-1.5 rounded-full border border-teal-200 bg-teal-50 text-teal-700 hover:bg-teal-100 transition-colors" data-i18n="chipItinerary" data-prompt-key="chipItineraryPrompt">🗺️ Lên lịch trình 2 ngày 1 đêm</button>
+                        <div class="no-scrollbar max-w-4xl mx-auto mb-2 flex gap-2 overflow-x-auto" role="group" aria-label="Gợi ý câu hỏi">
+                            <button type="button" class="quick-chip flex-none text-xs font-semibold px-3 py-1.5 rounded-full border border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 transition-colors" data-i18n="chipItinerary" data-prompt-key="chipItineraryPrompt">🗺️ Lên lịch trình</button>
+                            <button type="button" class="quick-chip flex-none text-xs font-semibold px-3 py-1.5 rounded-full border border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100 transition-colors" data-i18n="chipFood" data-prompt-key="chipFoodPrompt">🦀 Tìm món ngon</button>
+                            <button type="button" class="quick-chip flex-none text-xs font-semibold px-3 py-1.5 rounded-full border border-teal-200 bg-teal-50 text-teal-800 hover:bg-teal-100 transition-colors" data-i18n="chipNature" data-prompt-key="chipNaturePrompt">🌿 Rừng & thiên nhiên</button>
+                            <button type="button" class="quick-chip flex-none text-xs font-semibold px-3 py-1.5 rounded-full border border-sky-200 bg-sky-50 text-sky-800 hover:bg-sky-100 transition-colors" data-i18n="chipStay" data-prompt-key="chipStayPrompt">🏨 Tìm chỗ ở</button>
                         </div>
                         <form id="chat-form" class="flex gap-3 max-w-4xl mx-auto relative">
-                            <input type="text" id="user-input" class="flex-1 bg-slate-50 border border-slate-200 pl-4 pr-12 py-2.5 focus:outline-none focus:ring-2 focus:ring-slate-900/10 focus:border-slate-400 text-slate-900 text-base rounded-xl transition-all" autocomplete="off" required />
-                            <button type="submit" class="btn-primary hover-subtle absolute right-1.5 top-1.5 bottom-1.5 w-10 flex items-center justify-center rounded-lg">
+                            <input type="text" id="user-input" aria-label="Câu hỏi của bạn" class="flex-1 bg-slate-50 border border-slate-200 pl-4 pr-12 py-2.5 focus:outline-none focus:ring-2 focus:ring-slate-900/10 focus:border-slate-400 text-slate-900 text-base rounded-xl transition-all" autocomplete="off" required />
+                            <button type="submit" class="btn-primary hover-subtle absolute right-1.5 top-1.5 bottom-1.5 w-10 flex items-center justify-center rounded-lg" aria-label="Gửi" data-i18n-aria="ariaSend">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transform rotate-90" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" /></svg>
                             </button>
                         </form>
@@ -203,10 +213,15 @@
                     </div>
                 </section>
             </main>
-            <aside id="rail-right" class="hidden lg:flex flex-col gap-4 w-[240px] xl:w-[260px] flex-none overflow-y-auto py-5 pr-1" aria-label="Tài trợ"></aside>
+            <aside id="rail-right" class="hidden lg:flex flex-col gap-3 w-[220px] xl:w-[240px] flex-none py-5" aria-label="Tài trợ" data-i18n-aria="adTag">
+                <div class="rail-list relative flex-1 min-h-0 overflow-hidden flex flex-col gap-3"></div>
+                <button type="button" onclick="openModal()" class="flex-none flex items-center justify-center gap-1.5 text-xs font-semibold text-emerald-800 border border-dashed border-emerald-300 rounded-lg py-2 hover:bg-emerald-50 transition-colors">
+                    <span aria-hidden="true">＋</span><span data-i18n="adPlace">Đặt Quảng Cáo</span>
+                </button>
+            </aside>
             </div>
 
-            <footer class="bg-white border-t border-slate-200 py-3 px-5 z-50 flex-none text-xs text-slate-500">
+            <footer class="hidden md:block bg-white border-t border-slate-200 py-3 px-5 z-50 flex-none text-xs text-slate-500">
                 <div class="max-w-5xl mx-auto flex flex-col md:flex-row justify-between items-center gap-3">
                     <div class="flex items-center gap-2 font-bold text-slate-900 font-space">
                         <span class="text-sm">🦀</span>
@@ -228,7 +243,7 @@
         <div id="sponsor-modal" class="fixed inset-0 z-[180] flex items-center justify-center hidden opacity-0 transition-opacity duration-300 p-3 md:p-6" role="dialog" aria-modal="true" aria-labelledby="sponsor-title">
             <div class="absolute inset-0 bg-slate-950/85 backdrop-blur-sm cursor-pointer" onclick="closeSponsor()"></div>
             <div id="sponsor-content" class="relative z-10 w-full max-w-3xl max-h-full overflow-y-auto bg-white rounded-2xl shadow-2xl transform scale-95 transition-all duration-300">
-                <button onclick="closeSponsor()" class="absolute top-3 right-3 z-20 bg-black/50 hover:bg-black/70 text-white rounded-full p-2 transition-colors backdrop-blur-md" aria-label="Đóng">
+                <button onclick="closeSponsor()" class="absolute top-3 right-3 z-20 bg-black/50 hover:bg-black/70 text-white rounded-full p-2 transition-colors backdrop-blur-md" aria-label="Đóng" data-i18n-aria="ariaClose">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                 </button>
                 <div class="bg-slate-900 flex items-center justify-center">
@@ -248,18 +263,23 @@
         </div>
 
         <!-- MODAL THÔNG TIN DỰ ÁN -->
-        <div id="info-modal" class="fixed inset-0 z-[100] flex items-center justify-center hidden opacity-0 transition-opacity duration-300 p-4">
+        <div id="info-modal" class="fixed inset-0 z-[100] flex items-center justify-center hidden opacity-0 transition-opacity duration-300 p-4" role="dialog" aria-modal="true" aria-labelledby="info-modal-title">
             <div class="absolute inset-0 bg-slate-900/40 backdrop-blur-sm cursor-pointer" id="modal-backdrop"></div>
             <div class="bg-white rounded-2xl shadow-xl z-10 max-w-md w-full transform scale-95 transition-all duration-300 relative flex flex-col max-h-[85vh]" id="modal-content">
                 <div class="p-6 md:p-8 overflow-y-auto flex-1 custom-scrollbar">
                     <div class="mb-6 border-b border-slate-100 pb-4">
-                        <h3 class="text-2xl font-bold text-slate-900 font-space" data-i18n="mdTitle">Dự Án Phi Lợi Nhuận</h3>
+                        <h3 id="info-modal-title" class="text-2xl font-bold text-slate-900 font-space" data-i18n="mdTitle">Dự Án Phi Lợi Nhuận</h3>
                         <p class="text-teal-600 font-medium mt-1" data-i18n="mdSubtitle">Cà Mau AI Tour Guide</p>
                     </div>
                     <div class="space-y-4 text-slate-600 bg-slate-50 p-5 rounded-xl border border-slate-100 text-sm">
                         <p><strong class="text-slate-900" data-i18n="mdDev">Nhà phát triển:</strong> <span data-i18n="mdDevName">Nguyễn Dư Quí</span></p>
                         <p><strong class="text-slate-900" data-i18n="mdID">Mã SV:</strong> CK2402A33</p>
                         <p><strong class="text-slate-900">Email:</strong> <a href="mailto:contact@itsduqui.io.vn" class="text-teal-600 font-semibold hover:underline">contact@itsduqui.io.vn</a></p>
+                    </div>
+                    <div class="md:hidden flex flex-wrap gap-x-4 gap-y-2 mt-5 text-sm">
+                        <a href="https://cmco.edu.vn/" target="_blank" rel="noopener" class="text-emerald-800 font-semibold hover:underline" data-i18n="ftLink1">Trang chủ CMCC</a>
+                        <a href="https://cmco.edu.vn/pages/dang-ky-xet-tuyen.html" target="_blank" rel="noopener" class="text-emerald-800 font-semibold hover:underline" data-i18n="ftLink2">Tuyển sinh</a>
+                        <span class="text-slate-400" data-i18n="ftCopyright">&copy; 2026 Nguyễn Dư Quí.</span>
                     </div>
                     <p class="text-slate-500 text-sm mt-6 leading-relaxed text-justify" data-i18n="mdDesc">Dự án hoàn toàn phi lợi nhuận. Rất mong nhận được sự tài trợ để duy trì API và máy chủ phục vụ du lịch tỉnh nhà.</p>
                     <button id="close-modal-btn" class="btn-primary hover-subtle w-full mt-8 px-4 py-3 rounded-xl font-bold flex-none" data-i18n="mdClose">Đóng thông báo</button>
@@ -268,11 +288,11 @@
         </div>
 
         <!-- MODAL ĐÁNH GIÁ (FEEDBACK) MỚI -->
-        <div id="feedback-modal" class="fixed inset-0 z-[200] flex items-center justify-center hidden opacity-0 transition-opacity duration-300 p-4">
+        <div id="feedback-modal" class="fixed inset-0 z-[200] flex items-center justify-center hidden opacity-0 transition-opacity duration-300 p-4" role="dialog" aria-modal="true" aria-labelledby="feedback-title">
             <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm cursor-pointer" onclick="closeFeedbackModal()"></div>
             <div class="bg-white rounded-2xl shadow-2xl z-10 w-full max-w-lg transform scale-95 transition-all duration-300 relative flex flex-col overflow-hidden" id="feedback-content">
                 <div class="p-6">
-                    <h3 class="text-xl font-bold text-slate-900 font-space mb-2" data-i18n="fbTitle">Đánh giá câu trả lời</h3>
+                    <h3 id="feedback-title" class="text-xl font-bold text-slate-900 font-space mb-2" data-i18n="fbTitle">Đánh giá câu trả lời</h3>
                     <p class="text-sm text-slate-500 mb-4" data-i18n="fbDesc">Ý kiến của bạn sẽ giúp AI của chúng tôi phục vụ du khách tốt hơn.</p>
                     
                     <textarea id="feedback-text" rows="4" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent resize-none mb-4" placeholder="Nhập góp ý của bạn (không bắt buộc)..."></textarea>
@@ -297,57 +317,68 @@
         <div id="print-area"></div>
 
         <script>
+            // Focus: khi mở popup chuyển focus vào nút đầu tiên, khi đóng trả focus về nút đã mở nó
+            let lastFocus = null;
+            function rememberFocus() { lastFocus = document.activeElement; }
+            function restoreFocus() { if (lastFocus && document.body.contains(lastFocus)) lastFocus.focus(); lastFocus = null; }
+            function focusFirst(root) { setTimeout(() => { const el = root.querySelector("button, a[href], input, textarea"); if (el) el.focus(); }, 50); }
+
             const welcomeAdModal = document.getElementById("welcome-ad-modal");
             const welcomeAdContent = document.getElementById("welcome-ad-content");
-            function openWelcomeAd() { welcomeAdModal.classList.remove("opacity-0", "pointer-events-none"); welcomeAdContent.classList.remove("translate-y-full", "md:scale-95"); welcomeAdContent.classList.add("md:scale-100"); }
-            function closeWelcomeAd() { welcomeAdModal.classList.add("opacity-0", "pointer-events-none"); welcomeAdContent.classList.remove("md:scale-100"); welcomeAdContent.classList.add("translate-y-full", "md:scale-95"); }
-            // Popup chào chỉ hiện mỗi ngày 1 lần (lưu theo trình duyệt; bộ nhớ bị chặn thì vẫn hiện như cũ)
-            function welcomeShownToday() {
-                const today = new Date().toDateString();
-                try { if (localStorage.getItem("welcomeAdDate") === today) return true; localStorage.setItem("welcomeAdDate", today); } catch (e) {}
-                return false;
-            }
-            window.addEventListener("DOMContentLoaded", () => { if (!welcomeShownToday()) setTimeout(() => openWelcomeAd(), 1000); });
+            // Popup giới thiệu nhà tài trợ: không tự mở, chỉ mở khi khách bấm "Nhà tài trợ" trên header
+            function openWelcomeAd() { rememberFocus(); welcomeAdModal.classList.remove("opacity-0", "pointer-events-none"); welcomeAdModal.removeAttribute("aria-hidden"); welcomeAdModal.inert = false; welcomeAdContent.classList.remove("translate-y-full", "md:scale-95"); welcomeAdContent.classList.add("md:scale-100"); focusFirst(welcomeAdModal); }
+            function closeWelcomeAd() { welcomeAdModal.classList.add("opacity-0", "pointer-events-none"); welcomeAdModal.setAttribute("aria-hidden", "true"); welcomeAdModal.inert = true; welcomeAdContent.classList.remove("md:scale-100"); welcomeAdContent.classList.add("translate-y-full", "md:scale-95"); restoreFocus(); }
+
 
             const i18n = {
                 vi: {
                     headerTitle: "Cà Mau AI Tour Guide", btnInfo: "Thông tin", btnSponsor: "Nhà Tài Trợ", adTag: "Tài trợ",
-                    aiTitle: "Trợ Lý Ảo AI Du Lịch Cà Mau", aiStatus: "Đang online", aiStatusOffline: "Mất kết nối",
-                    langText: "Ngôn ngữ/Change language", btnReset: "Làm mới", inputPlaceholder: "Hỏi tôi về Cà Mau...",
+                    aiTitle: "Hướng dẫn viên ảo Cà Mau", aiStatus: "Đang online", aiStatusOffline: "Mất kết nối",
+                    langText: "Ngôn ngữ/Change language", btnReset: "Làm mới", inputPlaceholder: "Ví dụ: Đi Đất Mũi 1 ngày nên ăn gì, ở đâu?",
                     ftTitle1: "Cà Mau AI Tour Guide", ftLink1: "Trang chủ CMCC", ftLink2: "Tuyển sinh", adPlace: "Đặt Quảng Cáo",
                     ftLink3: "Liên hệ dự án", ftCopyright: "&copy; 2026 Nguyễn Dư Quí.", mdTitle: "Dự Án Phi Lợi Nhuận",
                     mdSubtitle: "Cà Mau AI Tour Guide", mdDev: "Nhà phát triển:", mdDevName: "Nguyễn Dư Quí",
                     mdID: "Mã SV:", mdDesc: "Dự án hoàn toàn phi lợi nhuận. Rất mong nhận được sự tài trợ để duy trì API và máy chủ phục vụ du lịch tỉnh nhà.",
-                    mdClose: "Đóng thông báo", chatGreeting: "Dạ em chào anh/chị ạ! Em là Trợ lý AI Du lịch Cà Mau. Anh/chị cần hỏi thông tin gì về du lịch Cà Mau, hay muốn em lên lịch trình tour chi tiết (điểm tham quan, nhà hàng, khách sạn) ạ?",
+                    mdClose: "Đóng thông báo", chatGreeting: "Dạ em chào anh/chị! Em là hướng dẫn viên ảo của Cà Mau. Em có thể lên lịch trình chi tiết, gợi ý món ngon, điểm tham quan và chỗ ở. Anh/chị chọn một gợi ý bên dưới hoặc hỏi em bất cứ điều gì nhé.",
                     errorConn: "⚠️ Lỗi kết nối! Hệ thống đang gặp sự cố mạng.", errorBusy: "Xin lỗi, máy chủ đang bận: ",
                     errorRate: "⏳ Bạn hỏi hơi nhanh, vui lòng đợi một chút rồi thử lại nhé.", errorCaptcha: "🔒 Xác minh bảo mật thất bại. Vui lòng tải lại trang rồi thử lại.",
                     fbTitle: "Đánh giá câu trả lời", fbDesc: "Ý kiến của bạn sẽ giúp AI của chúng tôi phục vụ du khách tốt hơn.",
                     fbConsent: "Tôi đồng ý gửi dữ liệu ẩn danh (gồm câu hỏi và câu trả lời này) về máy chủ để cải thiện dự án.",
                     fbCancel: "Hủy bỏ", fbSubmit: "Gửi Đánh Giá", fbThanks: "Cảm ơn bạn đã đánh giá!",
-                    chipItinerary: "🗺️ Lên lịch trình 2 ngày 1 đêm", chipItineraryPrompt: "Lên lịch trình du lịch Cà Mau 2 ngày 1 đêm, gợi ý điểm tham quan, nhà hàng và khách sạn.",
+                    chipItinerary: "🗺️ Lên lịch trình", chipItineraryPrompt: "Lên lịch trình du lịch Cà Mau 2 ngày 1 đêm, gợi ý điểm tham quan, nhà hàng và khách sạn.",
+                    chipFood: "🦀 Tìm món ngon", chipFoodPrompt: "Ở Cà Mau có món đặc sản nào ngon và nên ăn ở đâu?",
+                    chipNature: "🌿 Rừng & thiên nhiên", chipNaturePrompt: "Gợi ý các điểm khám phá rừng ngập mặn, rừng tràm và thiên nhiên ở Cà Mau.",
+                    chipStay: "🏨 Tìm chỗ ở", chipStayPrompt: "Gợi ý chỗ ở tại Cà Mau cho khách du lịch.",
+                    heroTitle: "Khám phá Cà Mau, nơi đất mũi", heroSub: "Rừng ngập mặn, sông nước và bãi bồi cuối trời Nam",
+                    ariaClose: "Đóng", ariaSend: "Gửi", itSourceData: "Dữ liệu địa phương", itSourceAI: "Gợi ý AI", itArea: "Khu vực",
                     itDays: "ngày", itDay: "Ngày", itNotes: "Lưu ý", itCopy: "Sao chép", itCopied: "Đã sao chép", itPrint: "In / Lưu PDF", itMap: "Chỉ đường",
-                    itDisclaimer: "Thông tin từ dữ liệu địa phương; vui lòng liên hệ cơ sở để xác nhận giá và giờ mở cửa.",
+                    itDisclaimer: "✓ Dữ liệu địa phương: tên, địa chỉ, SĐT lấy từ cơ sở dữ liệu của dự án. ✨ Gợi ý AI: chưa có trong dữ liệu, nên kiểm tra lại. Vui lòng liên hệ cơ sở để xác nhận giá và giờ mở cửa.",
                     itBuoi: { sang: "Sáng", trua: "Trưa", chieu: "Chiều", toi: "Tối" },
                     itLoai: { tham_quan: "Tham quan", an_uong: "Ăn uống", luu_tru: "Lưu trú", di_chuyen: "Di chuyển" },
                     rcNote: 'Được bảo vệ bởi reCAPTCHA · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Quyền riêng tư</a> &amp; <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Điều khoản</a> của Google'
                 },
                 en: {
-                    headerTitle: "Ca Mau AI Explorer", btnInfo: "About Us", btnSponsor: "Sponsor Us", adTag: "Sponsored",
-                    aiTitle: "Ca Mau AI Assistant", aiStatus: "Online", aiStatusOffline: "Offline",
-                    langText: "Ngôn ngữ/Change language", btnReset: "Reset", inputPlaceholder: "Ask me about Ca Mau...",
-                    ftTitle1: "Ca Mau AI Explorer", ftLink1: "CMCC Homepage", ftLink2: "Admissions", adPlace: "Advertise here",
+                    headerTitle: "Ca Mau AI Tour Guide", btnInfo: "About Us", btnSponsor: "Sponsor Us", adTag: "Sponsored",
+                    aiTitle: "Ca Mau virtual guide", aiStatus: "Online", aiStatusOffline: "Offline",
+                    langText: "Ngôn ngữ/Change language", btnReset: "Reset", inputPlaceholder: "e.g. A day trip to Dat Mui: what to eat, where to stay?",
+                    ftTitle1: "Ca Mau AI Tour Guide", ftLink1: "CMCC Homepage", ftLink2: "Admissions", adPlace: "Advertise here",
                     ftLink3: "Contact Us", ftCopyright: "&copy; 2026 Nguyen Du Qui.", mdTitle: "Non-profit Project",
-                    mdSubtitle: "Ca Mau AI Explorer", mdDev: "Developer:", mdDevName: "Nguyễn Dư Quí",
+                    mdSubtitle: "Ca Mau AI Tour Guide", mdDev: "Developer:", mdDevName: "Nguyễn Dư Quí",
                     mdID: "Student ID:", mdDesc: "This is a 100% non-profit project. We welcome sponsorships to maintain the API and servers serving local tourism.",
-                    mdClose: "Close", chatGreeting: "Hello! I'm your Ca Mau AI Assistant. Ask me anything about Ca Mau, or let me plan a detailed itinerary with attractions, restaurants and hotels for you.",
+                    mdClose: "Close", chatGreeting: "Hello! I'm Ca Mau's virtual guide. I can plan a detailed itinerary and suggest local food, attractions and places to stay. Pick a suggestion below or ask me anything.",
                     errorConn: "⚠️ Connection error! Please try again later.", errorBusy: "Sorry, the server is busy: ",
                     errorRate: "⏳ You are asking too fast. Please wait a moment and try again.", errorCaptcha: "🔒 Security verification failed. Please reload the page and try again.",
                     fbTitle: "Rate this response", fbDesc: "Your feedback helps our AI serve tourists better.",
                     fbConsent: "I consent to sending anonymous data (this Q&A) to the server to improve the project.",
                     fbCancel: "Cancel", fbSubmit: "Submit Feedback", fbThanks: "Thank you for your feedback!",
-                    chipItinerary: "🗺️ Plan a 2-day trip", chipItineraryPrompt: "Plan a 2-day, 1-night trip in Ca Mau with attractions, restaurants and a hotel.",
+                    chipItinerary: "🗺️ Plan a trip", chipItineraryPrompt: "Plan a 2-day, 1-night trip in Ca Mau with attractions, restaurants and a hotel.",
+                    chipFood: "🦀 Local food", chipFoodPrompt: "What are Ca Mau's must-try specialties and where can I eat them?",
+                    chipNature: "🌿 Forests & nature", chipNaturePrompt: "Suggest places to explore mangrove forests, melaleuca forests and nature in Ca Mau.",
+                    chipStay: "🏨 Places to stay", chipStayPrompt: "Suggest places to stay in Ca Mau for tourists.",
+                    heroTitle: "Discover Ca Mau, the southern tip", heroSub: "Mangroves, rivers and mudflats at the end of Vietnam",
+                    ariaClose: "Close", ariaSend: "Send", itSourceData: "Local data", itSourceAI: "AI suggestion", itArea: "Area",
                     itDays: "days", itDay: "Day", itNotes: "Notes", itCopy: "Copy", itCopied: "Copied", itPrint: "Print / Save PDF", itMap: "Directions",
-                    itDisclaimer: "Based on local data; please contact each venue to confirm prices and opening hours.",
+                    itDisclaimer: "✓ Local data: name, address and phone come from the project's database. ✨ AI suggestion: not in our data, please double-check. Contact each venue to confirm prices and opening hours.",
                     itBuoi: { sang: "Morning", trua: "Noon", chieu: "Afternoon", toi: "Evening" },
                     itLoai: { tham_quan: "Sightseeing", an_uong: "Food", luu_tru: "Stay", di_chuyen: "Transfer" },
                     rcNote: 'Protected by reCAPTCHA · Google <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy</a> &amp; <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Terms</a> apply'
@@ -366,6 +397,8 @@
                     if (i18n[currentLang][key]) el.innerHTML = i18n[currentLang][key];
                 });
                 document.getElementById("user-input").placeholder = i18n[currentLang].inputPlaceholder;
+                document.documentElement.lang = currentLang;
+                document.querySelectorAll("[data-i18n-aria]").forEach((el) => { const v = i18n[currentLang][el.getAttribute("data-i18n-aria")]; if (v) el.setAttribute("aria-label", v); });
                 renderSponsors();
             }
 
@@ -375,12 +408,14 @@
             const modalBackdrop = document.getElementById("modal-backdrop");
             const modalContent = document.getElementById("modal-content");
             function openModal() {
+                rememberFocus(); focusFirst(infoModal);
                 infoModal.classList.remove("hidden");
                 setTimeout(() => { infoModal.classList.remove("opacity-0"); modalContent.classList.remove("scale-95"); modalContent.classList.add("scale-100"); }, 10);
             }
             function closeModal() {
                 infoModal.classList.add("opacity-0"); modalContent.classList.remove("scale-100"); modalContent.classList.add("scale-95");
                 setTimeout(() => infoModal.classList.add("hidden"), 300);
+                restoreFocus();
             }
             if (infoBtn) infoBtn.addEventListener("click", openModal);
             if (closeModalBtn) closeModalBtn.addEventListener("click", closeModal);
@@ -398,36 +433,58 @@
             // (banner thuộc cột trái được ẩn khỏi cột phải từ 2xl). Dưới 1024px: dải mỏng + thẻ trong luồng chat.
             const adTitleOf = (data) => ((data[currentLang] || {}).title || "").replace(/^#/, "");
 
-            function sponsorCardHTML(data, index, extraClass = "") {
-                const t = i18n[currentLang]; const langData = data[currentLang] || {}; const title = adTitleOf(data);
+            // Thẻ tỉ lệ cố định (dọc 3:4, ngang 4:3) để biết trước chiều cao, nhờ đó tính được số thẻ vừa khung mà không cần thanh cuộn
+            function sponsorCardHTML(data, index) {
+                const t = i18n[currentLang]; const title = adTitleOf(data);
                 return `
-                <button type="button" data-sponsor="${index}" class="group w-full text-left bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden hover-subtle cursor-zoom-in flex-none ${extraClass}">
+                <button type="button" data-sponsor="${index}" class="group w-full text-left bg-white/90 rounded-xl border border-slate-200 overflow-hidden hover:border-slate-300 hover:shadow-md transition-all cursor-zoom-in flex-none fade-transition">
                     <div class="relative bg-slate-100">
-                        <img src="${escapeHTML(data.img)}" alt="${escapeHTML(title)}" loading="lazy" class="w-full ${data.portrait ? "h-auto max-h-[55vh] object-contain" : "aspect-[4/3] object-cover"} opacity-95 group-hover:opacity-100 transition-opacity" />
-                        <span class="absolute top-2 left-2 text-[10px] font-bold uppercase tracking-wider bg-white/90 text-slate-600 px-2 py-0.5 rounded shadow-sm">${escapeHTML(t.adTag)}</span>
+                        <img src="${escapeHTML(data.img)}" alt="${escapeHTML(title)}" class="w-full ${data.portrait ? "aspect-[3/4] object-cover object-top" : "aspect-[4/3] object-cover"} opacity-90 group-hover:opacity-100 transition-opacity" />
+                        <span class="absolute top-2 left-2 text-[10px] font-bold uppercase tracking-wider bg-white/90 text-slate-600 px-1.5 py-0.5 rounded">${escapeHTML(t.adTag)}</span>
                     </div>
-                    <div class="p-3 flex items-center gap-2.5">
-                        ${data.logo ? `<img src="${escapeHTML(data.logo)}" alt="" loading="lazy" class="w-8 h-8 rounded-full bg-white flex-none" />` : ""}
-                        <div class="min-w-0">
-                            <div class="font-bold text-sm text-slate-900 font-space leading-tight truncate">${escapeHTML(title)}</div>
-                            <div class="text-xs text-slate-500 mt-0.5 line-clamp-2">${escapeHTML(langData.desc || "")}</div>
-                        </div>
+                    <div class="px-2.5 py-2 flex items-center gap-2">
+                        ${data.logo ? `<img src="${escapeHTML(data.logo)}" alt="" class="w-6 h-6 rounded-full bg-white flex-none" />` : ""}
+                        <div class="min-w-0 font-semibold text-xs text-slate-800 truncate">${escapeHTML(title)}</div>
                     </div>
                 </button>`;
             }
 
+            const railOffset = { left: 0, right: 0 };
+            const is2xl = () => window.matchMedia("(min-width: 1536px)").matches;
+            function railItems(side) {
+                const all = adsData.map((_, i) => i);
+                if (side === "left") return all.filter((i) => adsData[i].rail === "left");
+                return is2xl() ? all.filter((i) => adsData[i].rail !== "left") : all; // 1024–1535px: cột phải chứa đủ
+            }
+            function renderRail(side) {
+                const list = document.querySelector(`#rail-${side} .rail-list`);
+                if (!list || !list.offsetParent) return 0; // cột đang ẩn ở cỡ màn hình này
+                const items = railItems(side); const n = items.length;
+                const order = items.map((_, k) => items[(k + railOffset[side]) % n]);
+                list.innerHTML = order.map((i) => sponsorCardHTML(adsData[i], i)).join("");
+                // Ẩn thẻ không vừa khung (từ thẻ tràn đầu tiên trở đi); luôn giữ ít nhất 1 thẻ
+                let overflow = false;
+                Array.from(list.children).forEach((el, k) => {
+                    if (!overflow && k > 0 && el.offsetTop + el.offsetHeight > list.clientHeight) overflow = true;
+                    el.classList.toggle("hidden", overflow);
+                });
+                return n - list.querySelectorAll(":scope > :not(.hidden)").length; // số thẻ còn chờ xoay vòng
+            }
+            let railTimer;
             function renderSponsors() {
-                const placeCard = `
-                <button type="button" onclick="openModal()" class="flex-none bg-white/80 backdrop-blur rounded-xl border border-dashed border-teal-300 p-4 text-center hover:bg-teal-50 transition-colors shadow-sm group">
-                    <div class="w-8 h-8 mx-auto bg-teal-100 text-teal-600 rounded-full flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" /></svg>
-                    </div>
-                    <p class="text-xs font-bold text-teal-700 leading-tight">${escapeHTML(i18n[currentLang].adPlace)}</p>
-                </button>`;
-                document.getElementById("rail-left").innerHTML = adsData.map((d, i) => (d.rail === "left" ? sponsorCardHTML(d, i) : "")).join("");
-                document.getElementById("rail-right").innerHTML = adsData.map((d, i) => sponsorCardHTML(d, i, d.rail === "left" ? "2xl:hidden" : "")).join("") + placeCard;
+                const hiddenCount = renderRail("left") + renderRail("right");
+                clearInterval(railTimer);
+                if (hiddenCount > 0) railTimer = setInterval(rotateRails, 9000);
                 showStripItem(stripIndex);
             }
+            function rotateRails() {
+                document.querySelectorAll(".rail-list > button").forEach((el) => (el.style.opacity = 0));
+                setTimeout(() => {
+                    ["left", "right"].forEach((side) => { const n = railItems(side).length; if (n) railOffset[side] = (railOffset[side] + 1) % n; renderRail(side); });
+                }, 400);
+            }
+            let railResizeTimer;
+            window.addEventListener("resize", () => { clearTimeout(railResizeTimer); railResizeTimer = setTimeout(renderSponsors, 200); });
 
             // Dải tài trợ mobile: tự chuyển banner mỗi 6 giây, tạm dừng khi popup mở
             const sponsorStrip = document.getElementById("sponsor-strip"); const stripItem = document.getElementById("strip-item");
@@ -455,6 +512,19 @@
                 });
             }
 
+            function appendWelcomeHero() {
+                const t = i18n[currentLang]; const el = document.createElement("div");
+                el.className = "relative overflow-hidden rounded-2xl h-32 md:h-40 shadow-sm";
+                el.innerHTML = `
+                <img src="resource/muicamau2.jpg" alt="" class="absolute inset-0 w-full h-full object-cover" />
+                <div class="absolute inset-0 bg-gradient-to-r from-emerald-950/80 via-emerald-900/50 to-transparent"></div>
+                <div class="relative h-full flex flex-col justify-end p-4 md:p-5 text-white">
+                    <div class="font-space font-bold text-lg md:text-2xl leading-tight">${escapeHTML(t.heroTitle)}</div>
+                    <div class="text-xs md:text-sm opacity-90 mt-1">${escapeHTML(t.heroSub)}</div>
+                </div>`;
+                chatBox.appendChild(el);
+            }
+
             // Thẻ tài trợ trong luồng chat (chỉ < 1024px), đặt ngay sau lời chào; không gửi vào lịch sử hội thoại
             function appendSponsorChatCard() {
                 const index = Math.floor(Math.random() * adsData.length);
@@ -478,6 +548,7 @@
             const sponsorModal = document.getElementById("sponsor-modal"); const sponsorContent = document.getElementById("sponsor-content"); let sponsorHideTimer;
             function openSponsor(index) {
                 const data = adsData[index]; if (!data) return;
+                rememberFocus(); focusFirst(sponsorModal);
                 const langData = data[currentLang] || {};
                 const title = (langData.title || "").replace(/^#/, "");
                 document.getElementById("sponsor-img").src = data.img;
@@ -499,9 +570,17 @@
                 sponsorModal.classList.add("opacity-0", "pointer-events-none"); sponsorContent.classList.remove("scale-100"); sponsorContent.classList.add("scale-95");
                 sponsorHideTimer = setTimeout(() => sponsorModal.classList.add("hidden"), 300);
                 if (document.body.contains(sponsorStrip)) startStrip();
+                restoreFocus();
             }
             document.addEventListener("click", (e) => { const el = e.target.closest("[data-sponsor]"); if (el) { e.preventDefault(); openSponsor(Number(el.dataset.sponsor)); } });
-            document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeSponsor(); });
+            // Esc đóng popup đang mở trên cùng
+            document.addEventListener("keydown", (e) => {
+                if (e.key !== "Escape") return;
+                if (!document.getElementById("feedback-modal").classList.contains("hidden")) return closeFeedbackModal();
+                if (!sponsorModal.classList.contains("hidden")) return closeSponsor();
+                if (!infoModal.classList.contains("hidden")) return closeModal();
+                if (!welcomeAdModal.classList.contains("pointer-events-none")) return closeWelcomeAd();
+            });
 
             if (document.body.contains(sponsorStrip)) startStrip();
 
@@ -530,6 +609,7 @@
                 chatBox.innerHTML = "";
                 chatHistoryMap = {};
                 chatTurns = [];
+                appendWelcomeHero();
                 appendMessage("ai", i18n[currentLang].chatGreeting);
                 appendSponsorChatCard(); 
             }
@@ -563,6 +643,7 @@
 
             function renderItineraryCard(it, itinId) {
                 const t = i18n[currentLang];
+                const areas = [...new Set(it.ngay.flatMap((d) => d.hoat_dong.map((a) => a.khu_vuc)).filter(Boolean))].slice(0, 4);
                 const days = it.ngay.map((d, i) => `
                     <details class="itin-day border-t border-slate-100" ${i === 0 ? "open" : ""}>
                         <summary class="flex items-center gap-3 px-3 sm:px-4 py-3 hover:bg-slate-50 transition-colors">
@@ -578,7 +659,9 @@
                                     <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-bold uppercase tracking-wider text-teal-700">
                                         ${a.buoi ? `<span>${escapeHTML(t.itBuoi[a.buoi])}</span><span class="text-slate-300">•</span>` : ""}<span class="text-slate-500">${escapeHTML(t.itLoai[a.loai] || "")}</span>
                                     </div>
-                                    <div class="font-semibold text-slate-900 text-[15px] leading-snug mt-0.5">${escapeHTML(a.ten)}</div>
+                                    <div class="font-semibold text-slate-900 text-[15px] leading-snug mt-0.5">${escapeHTML(a.ten)}
+                                        ${a.id ? `<span class="ml-1 align-middle text-[10px] font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded px-1.5 py-0.5">✓ ${escapeHTML(t.itSourceData)}</span>` : `<span class="ml-1 align-middle text-[10px] font-semibold text-violet-700 bg-violet-50 border border-violet-200 rounded px-1.5 py-0.5">✨ ${escapeHTML(t.itSourceAI)}</span>`}
+                                    </div>
                                     ${a.mo_ta ? `<p class="text-sm text-slate-600 mt-1 leading-relaxed">${escapeHTML(a.mo_ta)}</p>` : ""}
                                     <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-2 text-xs text-slate-500">
                                         ${a.dia_chi ? `<span>📍 ${escapeHTML(a.dia_chi)}</span>` : ""}
@@ -596,9 +679,9 @@
                     </div>` : "";
                 return `
                 <div class="itin-card mt-3 bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden" data-itin-id="${itinId}">
-                    <div class="px-4 py-3 bg-gradient-to-r from-teal-600 to-teal-500 text-white flex flex-wrap items-center gap-3">
+                    <div class="px-4 py-3 bg-gradient-to-r from-emerald-800 to-teal-700 text-white flex flex-wrap items-center gap-3">
                         <div class="flex-1 min-w-[10rem]">
-                            <div class="text-[11px] font-bold uppercase tracking-widest opacity-80">🗺️ ${it.so_ngay} ${escapeHTML(t.itDays)}</div>
+                            <div class="text-[11px] font-bold uppercase tracking-widest opacity-80">🗺️ ${it.so_ngay} ${escapeHTML(t.itDays)}${areas.length ? ` · ${escapeHTML(t.itArea)}: ${escapeHTML(areas.join(", "))}` : ""}</div>
                             <div class="font-bold text-lg leading-tight font-space">${escapeHTML(it.tieu_de || "")}</div>
                         </div>
                         <div class="itin-actions flex gap-2">

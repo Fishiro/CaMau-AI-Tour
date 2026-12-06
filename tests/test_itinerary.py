@@ -28,6 +28,7 @@ def test_valid_block_is_extracted_and_overridden_from_data():
     assert text == "Đây là lịch trình gợi ý."
     acts = it["ngay"][0]["hoat_dong"]
     assert acts[0]["ten"] == REAL["ten_co_so"] and acts[0]["sdt"] == REAL["sdt"] and acts[0]["id"] == REAL["id"]
+    assert acts[0]["khu_vuc"] == REAL["xa_phuong"] and acts[1]["khu_vuc"] == ""
     assert acts[1]["ten"] == "Mũi Cà Mau" and acts[1]["sdt"] == ""  # không có id → không giữ SĐT model tự viết
     assert it["so_ngay"] == 1 and it["ghi_chu"] == ["Xuất phát từ TP. Cà Mau"]
 

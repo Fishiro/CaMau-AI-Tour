@@ -28,13 +28,14 @@ def _activity(a) -> dict | None:
         "sdt": "",
         "mo_ta": _s(a.get("mo_ta"), 300),
         "id": "",
+        "khu_vuc": "",
     }
     if pid:
         p = PLACES_BY_ID.get(pid)
         if not p:  # id không có trong dữ liệu → nhiều khả năng là bịa, bỏ
             return None
         # Tên/địa chỉ/SĐT luôn lấy từ dữ liệu thật, không tin bản model viết lại
-        out.update(id=pid, ten=p["ten_co_so"], dia_chi=p["dia_chi"], sdt=p["sdt"])
+        out.update(id=pid, ten=p["ten_co_so"], dia_chi=p["dia_chi"], sdt=p["sdt"], khu_vuc=p["xa_phuong"])
     return out if out["ten"] else None
 
 
