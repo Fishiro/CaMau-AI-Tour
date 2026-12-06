@@ -51,7 +51,7 @@ html[data-theme] .app-footer { background: #0a1d15; border-top: 1px solid rgba(2
 html[data-theme] .app-footer .text-slate-900, html[data-theme] .app-footer a, html[data-theme] .app-footer button { color: #f3e3b5; }
 html[data-theme] .rail-list > button { background: rgba(255, 255, 255, .04); border-color: rgba(212, 166, 74, .35); }
 /* Dải tiêu đề dưới mỗi banner tài trợ: nền vân vỏ tràm, chữ tối */
-html[data-theme] .rail-card-title { background: linear-gradient(rgba(255, 250, 240, .1), rgba(120, 88, 46, .14)), url("resource/decor/vo-tram-1024.webp") center/720px; border-top: 1px solid rgba(160, 120, 60, .3); }
+html[data-theme] .rail-card-title { background: linear-gradient(rgba(70, 100, 60, .22), rgba(50, 78, 44, .3)), url("resource/decor/vo-tram-1024.webp") center/720px; border-top: 1px solid rgba(160, 120, 60, .3); }
 html[data-theme] .rail-list > button .rail-card-title .text-slate-800 { color: #3b2a14; }
 html[data-theme] #rail-right > button { border-color: rgba(212, 166, 74, .5); color: #f3cf7a; background: transparent; }
 html[data-theme] .quick-chip { background: #fffdf6; border-color: #e2d6b8; color: #1f4d36; }
@@ -61,20 +61,20 @@ html[data-theme] #sponsor-strip { background: rgba(9, 26, 19, .92); border-color
 html[data-theme] #sponsor-strip #strip-title { color: #f3e3b5; }
 
 /* =================== Vỏ tràm: thanh trên cùng, footer và tấm nền cột tài trợ bằng vỏ tràm sáng, chữ tối =================== */
-html[data-theme="c"] .app-header { background: linear-gradient(rgba(255, 250, 240, .15), rgba(120, 88, 46, .12)), url("resource/decor/vo-tram-1024.webp") center/720px;
+html[data-theme="c"] .app-header { background: linear-gradient(rgba(70, 100, 60, .2), rgba(50, 78, 44, .28)), url("resource/decor/vo-tram-1024.webp") center/720px;
     border-bottom: 2px solid rgba(160, 120, 60, .45); box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
 html[data-theme="c"] .app-header h1 { color: #1f3b2c; }
 html[data-theme="c"] .app-header p { color: #5b4a33; }
 html[data-theme="c"] .app-header .icon-btn { color: #3b2f1f; }
 html[data-theme="c"] .app-header .icon-btn:hover { background: rgba(60, 40, 15, .08); }
 html[data-theme="c"] .app-header .icon-btn-warm { background: rgba(180, 120, 40, .16); color: #8a5a12; }
-html[data-theme="c"] .app-footer { background: linear-gradient(rgba(255, 250, 240, .1), rgba(120, 88, 46, .14)), url("resource/decor/vo-tram-1024.webp") center/720px;
+html[data-theme="c"] .app-footer { background: linear-gradient(rgba(70, 100, 60, .22), rgba(50, 78, 44, .3)), url("resource/decor/vo-tram-1024.webp") center/720px;
     border-top: 2px solid rgba(160, 120, 60, .45); color: #5b4a33; }
 html[data-theme="c"] .app-footer .text-slate-900, html[data-theme="c"] .app-footer a, html[data-theme="c"] .app-footer button { color: #2a2014; }
 html[data-theme="c"] .chat-panel { background: transparent; border: 1px solid rgba(212, 166, 74, .7); border-radius: 20px;
     box-shadow: 0 30px 70px -24px rgba(0, 0, 0, .7); }
 html[data-theme="c"] #rail-right { margin: 20px 0; padding: 12px; border-radius: 18px;
-    background: linear-gradient(rgba(120, 88, 46, .08), rgba(90, 62, 30, .2)), url("resource/decor/vo-tram-1024.webp") center/720px;
+    background: linear-gradient(rgba(60, 90, 52, .28), rgba(40, 66, 38, .38)), url("resource/decor/vo-tram-1024.webp") center/720px;
     box-shadow: 0 18px 40px -20px rgba(0, 0, 0, .7); }
 html[data-theme="c"] .rail-list > button { background: #fbf7ec; border-color: rgba(160, 120, 60, .45); }
 html[data-theme="c"] #rail-right > button { color: #6b4a1f; background: rgba(251, 247, 236, .55); }
@@ -91,3 +91,37 @@ html[data-theme] .rail-list > button { box-shadow: 0 8px 20px -12px rgba(0, 0, 0
 html[data-theme] .quick-chip { box-shadow: 0 1px 4px rgba(40, 30, 10, .12); }
 html[data-theme] #user-input { box-shadow: 0 1px 6px rgba(40, 30, 10, .12); }
 html[data-theme] .itin-day + .itin-day { box-shadow: inset 0 1px 0 rgba(40, 30, 10, .06); }
+
+/* =================== Ánh sáng môi trường: mọi khối ám xanh rừng nhẹ, giảm độ sáng để hoà với ảnh nền =================== */
+:root { --amb-surface: #dfe6d4; --amb-surface-2: #d3dcc6; --amb-ink: #24311f; --amb-muted: #4f5e47; }
+html[data-theme] .chat-bubble-ai { background: var(--amb-surface); color: var(--amb-ink); }
+html[data-theme] .chat-bubble-ai.markdown-body strong { color: #1c2a18; }
+html[data-theme] .quick-chip { background: rgba(223, 230, 212, .92); color: #1f4d36; }
+html[data-theme] #user-input { background: var(--amb-surface); color: var(--amb-ink); }
+html[data-theme] #user-input::placeholder { color: var(--amb-muted); }
+html[data-theme] .rail-list > button { background: var(--amb-surface); }
+html[data-theme] #rail-right > button { background: rgba(223, 230, 212, .7); color: #2f4a24; }
+html[data-theme] #rail-right > button:hover { background: rgba(223, 230, 212, .92); }
+html[data-theme] #chat-box [data-sponsor] { background: var(--amb-surface); }
+html[data-theme] #chat-box [data-sponsor] .text-slate-900 { color: var(--amb-ink); }
+html[data-theme] #chat-box [data-sponsor] .text-slate-500 { color: var(--amb-muted); }
+html[data-theme] .itin-card { background: var(--amb-surface); }
+html[data-theme] .itin-act > div:last-child { background: var(--amb-surface-2); }
+html[data-theme] .itin-card .text-slate-900, html[data-theme] .itin-card .text-slate-800 { color: var(--amb-ink); }
+html[data-theme] .itin-card .text-slate-600, html[data-theme] .itin-card .text-slate-500 { color: var(--amb-muted); }
+html[data-theme] .itin-day > summary:hover { background: rgba(60, 90, 52, .08); }
+html[data-theme] .itin-act .rounded-full { background: var(--amb-surface); }
+html[data-theme] #chat-box .w-10.h-10.rounded-full { background: var(--amb-surface); }
+/* Ảnh banner và ảnh thẻ chào bớt chói để cùng tông ánh sáng */
+html[data-theme] .rail-list > button img, html[data-theme] .hero-slide { filter: saturate(.92) brightness(.94); }
+
+/* =================== Thanh cuộn: mảnh, lùi khỏi mép và góc bo, màu vàng đồng trong suốt =================== */
+/* Firefox dùng thuộc tính chuẩn; Chrome/Safari dùng ::-webkit-scrollbar (khai báo chuẩn sẽ làm Chrome bỏ qua kiểu webkit, mất phần lùi khỏi góc bo) */
+@supports not selector(::-webkit-scrollbar) {
+    html[data-theme] #chat-box { scrollbar-width: thin; scrollbar-color: rgba(214, 196, 140, .55) transparent; }
+}
+html[data-theme] ::-webkit-scrollbar { width: 12px; }
+html[data-theme] ::-webkit-scrollbar-track { background: transparent; margin-block: 18px; }
+html[data-theme] ::-webkit-scrollbar-thumb { background: rgba(214, 196, 140, .5); border-radius: 999px;
+    border: 4px solid transparent; background-clip: padding-box; }
+html[data-theme] ::-webkit-scrollbar-thumb:hover { background: rgba(232, 214, 160, .8); background-clip: padding-box; }
