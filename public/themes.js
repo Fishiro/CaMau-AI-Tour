@@ -1,35 +1,31 @@
-/* Lá trang trí thật (ảnh CC0, ambientCG) quanh khung chat; rê chuột lại gần thì tán lá xoè nhẹ ra.
+/* Tàu lá cọ trang trí quanh khung chat; rê chuột lại gần thì tán lá xoè nhẹ ra.
    Kèm bộ chọn bản A/B/C khi đang xem thử. Chỉ chạy khi <html> có data-theme khớp một bố cục bên dưới. */
 (function () {
-    const BASE = "resource/decor/";
-    // Kích thước gốc (rộng, cao) của từng lá đã tách nền; lá dựng đứng, cuống ở giữa mép dưới
-    const LEAF = {
-        "leaf-long-1": [241, 560], "leaf-long-2": [223, 560], "leaf-long-3": [230, 560], "leaf-long-4": [245, 560],
-        "leaf-heart-1": [293, 560], "leaf-heart-2": [307, 560], "leaf-heart-3": [359, 560],
-        "leaf-heart-4": [301, 560], "leaf-heart-5": [288, 560], "leaf-heart-6": [316, 560],
-    };
-    // Chùm lá: neo theo khung phần tử (at = tỉ lệ x,y; off = lệch px; minW = chỉ hiện từ độ rộng màn hình này);
-    // lá = [ảnh, góc (0 = hướng lên, dương = theo chiều kim đồng hồ), cao px]
+    // Ảnh lá cọ vuông, cuống ở góc dưới-trái (3,7% ; 99,8%), tàu lá hướng chéo lên-phải ~40°.
+    // Có 2 cỡ WebP: hiển thị nhỏ dùng bản 520px cho nhẹ.
+    const PALM = { small: "resource/decor/palm-leaf-520.webp", large: "resource/decor/palm-leaf-900.webp", ox: 0.037, oy: 0.998, dir: 40 };
+    // Chùm lá: neo theo khung phần tử (at = tỉ lệ x,y; off = lệch px; minW = chỉ hiện từ độ rộng màn hình này,
+    // chùm phía trên ẩn trên điện thoại để không che dải tài trợ và các nút);
+    // lá = [góc hướng tàu lá (0 = lên, dương = theo chiều kim đồng hồ), cỡ ảnh px]; góc âm thì dùng bản lật gương
     const LAYOUTS = {
-        // A · Bảng gỗ: góc trên-phải vươn lên thanh trên cùng, mép trái dưới vươn ra khoảng trống
+        // A · Bảng gỗ: góc trên-phải vươn lên thanh trên cùng (tránh các nút), mép trái dưới rủ xuống
         a: [
-            { target: ".chat-panel", at: [1, 0], off: [-38, 12], leaves: [["leaf-heart-5", -40, 128], ["leaf-heart-4", -10, 154], ["leaf-long-4", 20, 138], ["leaf-heart-3", 50, 124], ["leaf-heart-2", 78, 100]] },
-            { target: ".chat-panel", at: [0, 0.88], off: [18, 0], leaves: [["leaf-heart-1", -140, 124], ["leaf-heart-6", -110, 146], ["leaf-long-2", -80, 128], ["leaf-heart-2", -52, 100]] },
+            { target: ".chat-panel", at: [0.84, 0], off: [0, 16], minW: 768, leaves: [[-12, 190], [16, 205]] },
+            { target: ".chat-panel", at: [0, 0.97], off: [-4, 0], leaves: [[-150, 190], [-176, 165]] },
         ],
-        // B · Kính rừng: chùm lá ló ra hai mép dưới của khung kính (rủ xuống, không che banner) và góc trên-phải
+        // B · Kính rừng: quạt 3 tàu lá rủ xuống ở góc dưới-trái khung kính, một tàu nhỏ ở góc trên-phải
         b: [
-            { target: ".chat-panel", at: [0, 0.9], off: [16, 0], leaves: [["leaf-long-1", -132, 120], ["leaf-heart-3", -102, 140], ["leaf-long-3", -72, 118]] },
-            { target: ".chat-panel", at: [1, 0.9], off: [-14, 0], leaves: [["leaf-heart-4", 72, 112], ["leaf-long-4", 100, 130], ["leaf-heart-1", 128, 116], ["leaf-long-2", 154, 98]] },
-            { target: ".chat-panel", at: [1, 0], off: [-40, 14], leaves: [["leaf-long-2", -8, 112], ["leaf-heart-2", 24, 126]] },
+            { target: ".chat-panel", at: [0, 0.97], off: [-4, 0], leaves: [[-124, 170], [-148, 190], [-172, 160]] },
+            { target: ".chat-panel", at: [0.9, 0], off: [0, 16], minW: 768, leaves: [[16, 185]] },
         ],
-        // C · Sàn gỗ: hai chùm đối xứng ở hai góc trên, vươn lên thanh gỗ như khung cửa
+        // C · Sàn gỗ: hai chùm đối xứng gần hai góc trên, vươn lên thanh gỗ như khung cửa
         c: [
-            { target: ".chat-panel", at: [0.16, 0], off: [0, 14], minW: 1280, leaves: [["leaf-heart-6", -58, 112], ["leaf-heart-3", -30, 134], ["leaf-long-1", -4, 120], ["leaf-heart-2", 20, 96]] },
-            { target: ".chat-panel", at: [1, 0], off: [-40, 14], leaves: [["leaf-heart-2", -14, 100], ["leaf-long-3", 12, 126], ["leaf-heart-1", 40, 140], ["leaf-heart-5", 70, 118]] },
+            { target: ".chat-panel", at: [0.16, 0], off: [0, 16], minW: 1280, leaves: [[-14, 200], [-46, 175]] },
+            { target: ".chat-panel", at: [0.84, 0], off: [0, 16], minW: 768, leaves: [[14, 200], [46, 175]] },
         ],
     };
-    const SPREAD = 14;   // độ xoè tối đa (độ)
-    const RADIUS = 280;  // bán kính cảm nhận chuột (px)
+    const SPREAD = 10;   // độ xoè tối đa (độ)
+    const RADIUS = 300;  // bán kính cảm nhận chuột (px)
 
     const root = document.documentElement;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -44,14 +40,15 @@
         layer.id = "decor";
         layer.setAttribute("aria-hidden", "true");
         LAYOUTS[theme].forEach((cluster) => {
-            const mid = cluster.leaves.reduce((s, l) => s + l[1], 0) / cluster.leaves.length;
-            cluster.leaves.forEach(([name, angle, h]) => {
-                const [nw, nh] = LEAF[name];
+            const mid = cluster.leaves.reduce((s, l) => s + l[0], 0) / cluster.leaves.length;
+            cluster.leaves.forEach(([angle, size]) => {
+                const flip = angle < 0; // tàu lá hướng sang trái: lật gương ảnh
                 const el = document.createElement("div");
                 el.className = "leaf";
-                el.innerHTML = `<img src="${BASE}${name}.webp" alt="" draggable="false" />`;
+                el.style.transformOrigin = `${(flip ? 1 - PALM.ox : PALM.ox) * 100}% ${PALM.oy * 100}%`;
+                el.innerHTML = `<img src="${size > 320 ? PALM.large : PALM.small}" alt="" draggable="false" />`;
                 layer.appendChild(el);
-                leaves.push({ el, cluster, angle, h, w: (h * nw) / nh, side: Math.sign(angle - mid) || 1, cur: 0 });
+                leaves.push({ el, cluster, angle, size, flip, side: Math.sign(angle - mid) || (flip ? -1 : 1), cur: 0 });
             });
         });
         document.body.appendChild(layer);
@@ -59,26 +56,31 @@
     }
 
     function place() {
-        const vw = window.innerWidth, mobile = vw < 768;
+        const vw = window.innerWidth;
+        const k = vw < 768 ? 0.5 : vw < 1280 ? 0.8 : 1; // lá nhỏ lại trên màn hình hẹp để không che chữ
         leaves.forEach((l) => {
             const t = document.querySelector(l.cluster.target);
             const r = t && t.getBoundingClientRect();
             const hidden = !r || !r.width || vw < (l.cluster.minW || 0);
             l.el.style.display = hidden ? "none" : "";
             if (hidden) return;
-            const k = mobile ? 0.5 : vw < 1280 ? 0.8 : 1; // lá nhỏ lại trên màn hình hẹp để không che chữ
-            const h = l.h * k, w = l.w * k;
+            const s = l.size * k;
+            const ox = l.flip ? 1 - PALM.ox : PALM.ox;
             const bx = r.left + l.cluster.at[0] * r.width + l.cluster.off[0];
             const by = r.top + l.cluster.at[1] * r.height + l.cluster.off[1];
             const rad = (l.angle * Math.PI) / 180;
-            l.cx = bx + Math.sin(rad) * h * 0.5; // tâm lá, dùng để đo khoảng cách tới chuột
-            l.cy = by - Math.cos(rad) * h * 0.5;
-            Object.assign(l.el.style, { width: w + "px", height: h + "px", left: bx - w / 2 + "px", top: by - h + "px" });
+            l.cx = bx + Math.sin(rad) * s * 0.6; // giữa tàu lá, dùng để đo khoảng cách tới chuột
+            l.cy = by - Math.cos(rad) * s * 0.6;
+            Object.assign(l.el.style, { width: s + "px", height: s + "px", left: bx - ox * s + "px", top: by - PALM.oy * s + "px" });
             apply(l);
         });
     }
 
-    function apply(l) { l.el.style.transform = `rotate(${l.angle + l.cur}deg)`; }
+    // Ảnh gốc đã nghiêng 40°: xoay thêm (góc mong muốn - 40°); bản lật gương nghiêng -40°
+    function apply(l) {
+        const rot = l.angle + l.cur - (l.flip ? -PALM.dir : PALM.dir);
+        l.el.style.transform = `rotate(${rot}deg)${l.flip ? " scaleX(-1)" : ""}`;
+    }
 
     function onMove() {
         frame = 0;
