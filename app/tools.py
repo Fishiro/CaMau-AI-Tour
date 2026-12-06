@@ -1,6 +1,7 @@
 """Dữ liệu địa phương chuẩn hóa + các công cụ để Gemini gọi (function calling)."""
 import csv
 import json
+import math
 import re
 import unicodedata
 
@@ -54,6 +55,47 @@ def _load_chunks() -> list[dict]:
             for r in csv.DictReader(f):
                 text = f"{r['tieu_de']}. {r['noi_dung']} (Nguồn: {r['nguon_url']}" + (f", đăng {r['ngay_dang']}" if r.get("ngay_dang") else "") + ")"
                 chunks.append({"text": text, "_n": norm(text), "ref": True})
+    for md in sorted(DATA_DIR.glob("*.md")):
+        chunks.extend(_md_chunks(md.read_text(encoding="utf-8")))
+    return chunks
+
+
+MD_LINK = re.compile(r"\[([^\]]+)\]\((https?://[^)\s]+)\)")
+
+
+def _md_chunks(md: str) -> list[dict]:
+    """Báo cáo Markdown → mỗi đoạn/dòng bảng là một mục, kèm tiêu đề mục và tên báo cáo.
+    Link [tên](url) đổi thành tên trong câu, URL dồn về cuối (bị cắt trước nếu quá dài) và không tính khi tra từ khóa."""
+    lines = md.splitlines()
+    title = next((l.lstrip("# ").strip() for l in lines if l.startswith("# ")), "")
+    heads: dict[int, str] = {}
+    chunks, header_row = [], ""
+    for block in re.split(r"\n\s*\n", md):
+        block = block.strip()
+        m = re.match(r"^(#{1,6})\s+(.*)", block)
+        if m:
+            level = len(m.group(1))
+            heads = {k: v for k, v in heads.items() if k < level}
+            heads[level] = m.group(2).strip()
+            continue
+        if not block or block == "---" or block.startswith("- ["):  # bỏ danh mục nguồn thuần link
+            continue
+        section = " > ".join(heads[k] for k in sorted(heads) if k > 1)
+        if not section:  # phần mở đầu (phiên bản, phạm vi) liệt kê đủ mọi chủ đề nên khớp mọi câu hỏi: bỏ
+            continue
+        rows = [block]
+        if block.startswith("|"):  # bảng: mỗi dòng dữ liệu một mục, kèm dòng tiêu đề cột
+            table = [r for r in block.splitlines() if r.startswith("|") and not re.match(r"^\|[\s:|-]+\|$", r)]
+            header_row, rows = table[0], table[1:]
+        for row in rows:
+            urls = MD_LINK.findall(row)
+            body = MD_LINK.sub(r"\1", row).replace("**", "").strip()
+            if row.startswith("|"):
+                body = f"{header_row} {body}".replace("|", " ").strip()
+            text = f"{title} | {section}: {body}"
+            if urls:
+                text += " (Nguồn: " + "; ".join(u for _, u in urls) + ")"
+            chunks.append({"text": text, "_n": norm(f"{title} {section} {body}"), "ref": True})
     return chunks
 
 
@@ -111,16 +153,35 @@ def tool_list_filters() -> dict:
     return {"loai_hinh": CATEGORIES, "khu_vuc": AREAS, "tong_so_co_so": len(PLACES)}
 
 
+def _idf_table() -> dict[str, float]:
+    df: dict[str, int] = {}
+    for c in CHUNKS:
+        c["_w"] = set(c["_n"].split())
+        c["_p"] = f" {c['_n']} "
+        for w in c["_w"]:
+            df[w] = df.get(w, 0) + 1
+    n = len(CHUNKS) or 1
+    return {w: math.log((n + 1) / (d + 0.5)) for w, d in df.items()}
+
+
+IDF = _idf_table()
+
+
 def tool_search_knowledge(query: str, limit: int = 4) -> dict:
     limit = max(1, min(int(limit or 4), 8))
     tokens = [t for t in norm(query).split() if len(t) > 1]
     if not tokens:
         return {"ket_qua": []}
+    # Khớp nguyên từ, từ hiếm nặng ký hơn (IDF); cộng thêm khi khớp cụm 2 từ liền nhau ("dan so", "san bay")
+    weights = [IDF.get(t, 0.0) for t in tokens]
+    total = sum(weights) or 1.0
+    bigrams = [f" {a} {b} " for a, b in zip(tokens, tokens[1:])]
     scored = []
     for c in CHUNKS:
-        s = sum(c["_n"].count(t) > 0 for t in tokens)
+        s = sum(w for t, w in zip(tokens, weights) if t in c["_w"])
         if s:
-            scored.append((s / len(tokens) + (0.05 if c.get("ref") else 0), c["text"]))
+            s = s / total + 0.15 * sum(bg in c["_p"] for bg in bigrams) / max(len(bigrams), 1)
+            scored.append((s + (0.05 if c.get("ref") else 0), c["text"]))
     scored.sort(key=lambda x: -x[0])
     return {"ket_qua": [t[:1200] for _, t in scored[:limit]]}
 
@@ -160,7 +221,8 @@ TOOL_DECLARATIONS = [
     {
         "name": "search_knowledge",
         "description": "Tìm trong kho bài viết/tư liệu: tin tức, số liệu, sự kiện, lễ hội, phong tục, ẩm thực, lịch sử, di tích, giới thiệu chi tiết khu du lịch (vd Cà Mau-ECO), "
-        "hành chính và sáp nhập Bạc Liêu - Cà Mau. Dùng cho câu hỏi kiến thức và khi search_places không có kết quả phù hợp.",
+        "hành chính và sáp nhập Bạc Liêu - Cà Mau, số liệu kinh tế - xã hội (dân số, GRDP, ngân sách, đầu tư, thủy sản, điện gió, cao tốc, sân bay, cảng, y tế, giáo dục, môi trường). "
+        "Dùng cho câu hỏi kiến thức và khi search_places không có kết quả phù hợp.",
         "parameters": {
             "type": "object",
             "properties": {"query": {"type": "string"}, "limit": {"type": "integer"}},
