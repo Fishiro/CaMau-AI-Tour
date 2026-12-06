@@ -240,7 +240,7 @@
                         <span class="hidden md:inline text-slate-300">|</span>
                         <button onclick="openModal(); return false;" class="font-bold underline hover:text-teal-600 transition-colors" data-i18n="ftLink3">Liên hệ dự án</button>
                     </div>
-                    <div data-i18n="ftCopyright">&copy; 2026 Nguyễn Dư Quí.</div>
+                    <button type="button" onclick="openCredits()" class="hover:underline underline-offset-2" aria-label="Bản quyền &amp; ghi công" data-i18n-aria="crTitle" data-i18n="ftCopyright">&copy; 2026 Nguyễn Dư Quí.</button>
                 </div>
             </footer>
         </div>
@@ -287,9 +287,48 @@
                         <a href="https://cmco.edu.vn/pages/dang-ky-xet-tuyen.html" target="_blank" rel="noopener" class="text-emerald-800 font-semibold hover:underline" data-i18n="ftLink2">Tuyển sinh</a>
                         <span class="text-slate-400" data-i18n="ftCopyright">&copy; 2026 Nguyễn Dư Quí.</span>
                     </div>
-                    <p class="text-xs text-slate-400 mt-4">Vân gỗ: <a href="https://ambientcg.com" target="_blank" rel="noopener" class="underline">ambientCG</a> (CC0)</p>
+                    <button type="button" onclick="openCredits()" class="text-xs text-slate-400 hover:text-slate-600 underline underline-offset-2 mt-4" data-i18n="crTitle">Bản quyền &amp; ghi công</button>
                     <p class="text-slate-500 text-sm mt-6 leading-relaxed text-justify" data-i18n="mdDesc">Dự án hoàn toàn phi lợi nhuận. Rất mong nhận được sự tài trợ để duy trì API và máy chủ phục vụ du lịch tỉnh nhà.</p>
                     <button id="close-modal-btn" class="btn-primary hover-subtle w-full mt-8 px-4 py-3 rounded-xl font-bold flex-none" data-i18n="mdClose">Đóng thông báo</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- POPUP BẢN QUYỀN & GHI CÔNG: gom mọi thông tin giấy phép, không hiện trên giao diện chính -->
+        <div id="credits-modal" class="fixed inset-0 z-[190] flex items-center justify-center hidden opacity-0 transition-opacity duration-300 p-4" role="dialog" aria-modal="true" aria-labelledby="credits-title">
+            <div class="absolute inset-0 bg-slate-900/50 backdrop-blur-sm cursor-pointer" onclick="closeCredits()"></div>
+            <div id="credits-content" class="relative z-10 bg-white rounded-2xl shadow-xl max-w-lg w-full max-h-[85vh] flex flex-col transform scale-95 transition-all duration-300">
+                <div class="flex items-center justify-between gap-3 px-6 pt-5 pb-3 border-b border-slate-100">
+                    <h3 id="credits-title" class="text-lg font-bold text-slate-900 font-space" data-i18n="crTitle">Bản quyền &amp; ghi công</h3>
+                    <button type="button" onclick="closeCredits()" class="icon-btn" aria-label="Đóng" data-i18n-aria="ariaClose">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+                <div class="px-6 py-4 overflow-y-auto text-sm text-slate-600 space-y-4">
+                    <section>
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5" data-i18n="crImages">Hình ảnh</h4>
+                        <ul class="space-y-1.5">
+                            <li>Lá cọ trang trí: <a href="https://www.magnific.com/free-psd/vibrant-green-palm-leaf-transparent-background_405493126.htm#fromView=detail&amp;position=2&amp;uuid=c7c58501-5b44-49ee-8502-6f0909697751&amp;track=ais_hybrid&amp;from_element=cross_selling__psd" class="text-emerald-800 underline underline-offset-2 hover:text-emerald-950" target="_blank" rel="noopener">Image by tohamina on Magnific</a>, theo <a href="https://www.magnific.com/ai/docs/licenses-attribution" class="text-emerald-800 underline underline-offset-2 hover:text-emerald-950" target="_blank" rel="noopener">giấy phép &amp; ghi công của Magnific</a>.</li>
+                            <li>Vân gỗ: <a href="https://ambientcg.com" class="text-emerald-800 underline underline-offset-2 hover:text-emerald-950" target="_blank" rel="noopener">ambientCG</a> (Wood048, Wood051, Wood066), giấy phép <a href="https://creativecommons.org/publicdomain/zero/1.0/" class="text-emerald-800 underline underline-offset-2 hover:text-emerald-950" target="_blank" rel="noopener">CC0 1.0</a>.</li>
+                            <li>Logo, poster tuyển sinh và ảnh quảng cáo thuộc quyền của Trường Cao đẳng Cà Mau và các nhà tài trợ tương ứng.</li>
+                        </ul>
+                    </section>
+                    <section>
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5" data-i18n="crFonts">Phông chữ</h4>
+                        <p>Be Vietnam Pro, Plus Jakarta Sans, Space Grotesk qua Google Fonts, giấy phép <a href="https://openfontlicense.org" class="text-emerald-800 underline underline-offset-2 hover:text-emerald-950" target="_blank" rel="noopener">SIL Open Font License 1.1</a>.</p>
+                    </section>
+                    <section>
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5" data-i18n="crLibs">Thư viện &amp; dịch vụ</h4>
+                        <ul class="space-y-1.5">
+                            <li><a href="https://tailwindcss.com" class="text-emerald-800 underline underline-offset-2 hover:text-emerald-950" target="_blank" rel="noopener">Tailwind CSS</a> (MIT), <a href="https://marked.js.org" class="text-emerald-800 underline underline-offset-2 hover:text-emerald-950" target="_blank" rel="noopener">marked</a> (MIT), <a href="https://github.com/cure53/DOMPurify" class="text-emerald-800 underline underline-offset-2 hover:text-emerald-950" target="_blank" rel="noopener">DOMPurify</a> (Apache-2.0 / MPL-2.0).</li>
+                            <li>Trả lời bằng AI: Google Gemini. Chống spam: Google reCAPTCHA, theo <a href="https://policies.google.com/privacy" class="text-emerald-800 underline underline-offset-2 hover:text-emerald-950" target="_blank" rel="noopener">Quyền riêng tư</a> và <a href="https://policies.google.com/terms" class="text-emerald-800 underline underline-offset-2 hover:text-emerald-950" target="_blank" rel="noopener">Điều khoản</a> của Google.</li>
+                        </ul>
+                    </section>
+                    <section>
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5" data-i18n="crData">Dữ liệu</h4>
+                        <p>Dữ liệu địa điểm và tri thức được tổng hợp từ nguồn công khai (cổng thông tin tỉnh Cà Mau, báo chí, văn bản nhà nước). Câu trả lời có trích nguồn khi dữ liệu có ghi nguồn.</p>
+                    </section>
+                    <p class="text-xs text-slate-400 pt-2 border-t border-slate-100">&copy; 2026 Nguyễn Dư Quí · Cà Mau AI Tour Guide</p>
                 </div>
             </div>
         </div>
@@ -345,6 +384,7 @@
                     langText: "Chuyển sang tiếng Anh", btnReset: "Trò chuyện mới", inputPlaceholder: "Ví dụ: Đi Đất Mũi 1 ngày nên ăn gì, ở đâu?",
                     ftTitle1: "Cà Mau AI Tour Guide", ftLink1: "Trang chủ CMCC", ftLink2: "Tuyển sinh", adPlace: "Đặt Quảng Cáo",
                     ftLink3: "Liên hệ dự án", ftCopyright: "&copy; 2026 Nguyễn Dư Quí.", mdTitle: "Dự Án Phi Lợi Nhuận",
+                    crTitle: "Bản quyền & ghi công", crImages: "Hình ảnh", crFonts: "Phông chữ", crLibs: "Thư viện & dịch vụ", crData: "Dữ liệu",
                     mdSubtitle: "Cà Mau AI Tour Guide", mdDev: "Nhà phát triển:", mdDevName: "Nguyễn Dư Quí",
                     mdID: "Mã SV:", mdDesc: "Dự án hoàn toàn phi lợi nhuận. Rất mong nhận được sự tài trợ để duy trì API và máy chủ phục vụ du lịch tỉnh nhà.",
                     mdClose: "Đóng thông báo", chatGreeting: "Dạ em chào anh/chị! Em là hướng dẫn viên ảo của Cà Mau. Em có thể lên lịch trình chi tiết, gợi ý món ngon, điểm tham quan và chỗ ở. Anh/chị chọn một gợi ý bên dưới hoặc hỏi em bất cứ điều gì nhé.",
@@ -371,6 +411,7 @@
                     langText: "Switch to Vietnamese", btnReset: "New chat", inputPlaceholder: "e.g. A day trip to Dat Mui: what to eat, where to stay?",
                     ftTitle1: "Ca Mau AI Tour Guide", ftLink1: "CMCC Homepage", ftLink2: "Admissions", adPlace: "Advertise here",
                     ftLink3: "Contact Us", ftCopyright: "&copy; 2026 Nguyen Du Qui.", mdTitle: "Non-profit Project",
+                    crTitle: "Copyright & credits", crImages: "Images", crFonts: "Fonts", crLibs: "Libraries & services", crData: "Data",
                     mdSubtitle: "Ca Mau AI Tour Guide", mdDev: "Developer:", mdDevName: "Nguyễn Dư Quí",
                     mdID: "Student ID:", mdDesc: "This is a 100% non-profit project. We welcome sponsorships to maintain the API and servers serving local tourism.",
                     mdClose: "Close", chatGreeting: "Hello! I'm Ca Mau's virtual guide. I can plan a detailed itinerary and suggest local food, attractions and places to stay. Pick a suggestion below or ask me anything.",
@@ -427,6 +468,17 @@
             function closeModal() {
                 infoModal.classList.add("opacity-0"); modalContent.classList.remove("scale-100"); modalContent.classList.add("scale-95");
                 setTimeout(() => infoModal.classList.add("hidden"), 300);
+                restoreFocus();
+            }
+            const creditsModal = document.getElementById("credits-modal"); const creditsContent = document.getElementById("credits-content");
+            function openCredits() {
+                rememberFocus(); focusFirst(creditsModal);
+                creditsModal.classList.remove("hidden");
+                setTimeout(() => { creditsModal.classList.remove("opacity-0"); creditsContent.classList.remove("scale-95"); creditsContent.classList.add("scale-100"); }, 10);
+            }
+            function closeCredits() {
+                creditsModal.classList.add("opacity-0"); creditsContent.classList.remove("scale-100"); creditsContent.classList.add("scale-95");
+                setTimeout(() => creditsModal.classList.add("hidden"), 300);
                 restoreFocus();
             }
             if (infoBtn) infoBtn.addEventListener("click", openModal);
@@ -593,6 +645,7 @@
                 if (e.key !== "Escape") return;
                 if (!document.getElementById("feedback-modal").classList.contains("hidden")) return closeFeedbackModal();
                 if (!sponsorModal.classList.contains("hidden")) return closeSponsor();
+                if (!creditsModal.classList.contains("hidden")) return closeCredits();
                 if (!infoModal.classList.contains("hidden")) return closeModal();
                 if (!welcomeAdModal.classList.contains("pointer-events-none")) return closeWelcomeAd();
             });
