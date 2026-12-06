@@ -8,24 +8,26 @@
         t1: { src: "resource/decor/canh-la-tram-1", ar: 447 / 960, ox: 0.004, oy: 0.752, dir: 84 },
         t2: { src: "resource/decor/canh-la-tram-2", ar: 521 / 960, ox: 0.004, oy: 0.856, dir: 74 },
     };
-    // Chùm cành: neo theo khung phần tử (at = tỉ lệ x,y; off = lệch px; minW = chỉ hiện từ độ rộng màn hình này,
-    // chùm phía trên ẩn trên điện thoại để không che dải tài trợ và các nút);
+    // Chùm cành: cuống luôn giấu dưới một thanh (thanh trên cùng hoặc footer, nằm trên lớp lá), chỉ lộ phần lá.
+    // x = [phần tử, tỉ lệ ngang, lệch px] (canh theo khung chat); y = [phần tử, tỉ lệ dọc, lệch px] (điểm nằm trong thanh che cuống);
+    // minW = chỉ hiện từ độ rộng màn hình này (footer ẩn trên điện thoại nên chùm dưới cũng ẩn);
     // cành = [biến thể, hướng cành (0 = lên, dương = theo chiều kim đồng hồ), rộng px]; hướng âm thì dùng bản lật gương
+    const TOP = [".app-header", 1, -16], BOTTOM = [".app-footer", 0, 16];
     const LAYOUTS = {
-        // A · Bảng gỗ: cành gác dọc mép trên khung từ góc phải, cành vươn ra khoảng trống bên trái phía dưới
+        // A · Bảng gỗ: cành rủ từ dưới thanh trên cùng xuống góc phải khung, cành vươn từ dưới footer lên khoảng trống bên trái
         a: [
-            { target: ".chat-panel", at: [1, 0], off: [12, -6], minW: 768, leaves: [["t1", -78, 300], ["t2", -108, 230]] },
-            { target: ".chat-panel", at: [0, 0.96], off: [4, 0], leaves: [["t2", -104, 260], ["t1", -134, 210]] },
+            { x: [".chat-panel", 0.94, 0], y: TOP, minW: 768, leaves: [["t1", -158, 280], ["t2", -132, 230]] },
+            { x: [".chat-panel", 0, -10], y: BOTTOM, minW: 768, leaves: [["t2", -22, 260], ["t1", -52, 210]] },
         ],
-        // B · Kính rừng: quạt cành vươn ra khoảng trống bên trái phía dưới, một cành gác mép trên bên phải
+        // B · Kính rừng: cành rủ xuống phần ảnh bên phải thẻ chào (không che chữ), quạt cành vươn từ footer lên khoảng trống bên trái
         b: [
-            { target: ".chat-panel", at: [0, 0.96], off: [4, 0], leaves: [["t1", -96, 250], ["t2", -124, 280], ["t1", -150, 210]] },
-            { target: ".chat-panel", at: [1, 0], off: [12, -6], minW: 768, leaves: [["t2", -82, 280]] },
+            { x: [".chat-panel", 0.97, 0], y: TOP, minW: 768, leaves: [["t2", -150, 270], ["t1", -122, 215]] },
+            { x: [".chat-panel", 0, -10], y: BOTTOM, minW: 768, leaves: [["t1", -14, 240], ["t2", -40, 270], ["t1", -66, 200]] },
         ],
-        // C · Sàn gỗ: hai cành đối xứng gác lên mép trên khung (cành trái lùi vào để không chạm tên trên thanh trên cùng)
+        // C · Sàn gỗ: hai cành rủ xuống từ dưới thanh gỗ: bên trái rủ ra ngoài mép khung, bên phải rủ xuống phần ảnh thẻ chào
         c: [
-            { target: ".chat-panel", at: [0.12, 0], off: [0, -6], minW: 1280, leaves: [["t1", 78, 270], ["t2", 106, 210]] },
-            { target: ".chat-panel", at: [1, 0], off: [12, -6], minW: 768, leaves: [["t1", -78, 290], ["t2", -106, 220]] },
+            { x: [".chat-panel", 0, -8], y: TOP, minW: 1280, leaves: [["t1", -160, 260], ["t2", -136, 210]] },
+            { x: [".chat-panel", 0.9, 0], y: TOP, minW: 768, leaves: [["t1", -160, 270], ["t2", -134, 215]] },
         ],
     };
     const SPREAD = 10;   // độ xoè tối đa (độ)
@@ -61,18 +63,22 @@
         place();
     }
 
+    function anchor([sel, frac, off], horizontal) {
+        const el = document.querySelector(sel);
+        const r = el && el.getBoundingClientRect();
+        if (!r || !r.width || !r.height) return null; // phần tử đang ẩn ở cỡ màn hình này
+        return horizontal ? r.left + frac * r.width + off : r.top + frac * r.height + off;
+    }
+
     function place() {
         const vw = window.innerWidth;
-        const k = vw < 768 ? 0.5 : vw < 1280 ? 0.8 : 1; // lá nhỏ lại trên màn hình hẹp để không che chữ
+        const k = vw < 1280 ? 0.8 : 1; // cành nhỏ lại trên màn hình hẹp để không che chữ
         leaves.forEach((l) => {
-            const t = document.querySelector(l.cluster.target);
-            const r = t && t.getBoundingClientRect();
-            const hidden = !r || !r.width || vw < (l.cluster.minW || 0);
+            const bx = anchor(l.cluster.x, true), by = anchor(l.cluster.y, false);
+            const hidden = bx === null || by === null || vw < (l.cluster.minW || 0);
             l.el.style.display = hidden ? "none" : "";
             if (hidden) return;
             const w = l.width * k, h = w * l.b.ar;
-            const bx = r.left + l.cluster.at[0] * r.width + l.cluster.off[0];
-            const by = r.top + l.cluster.at[1] * r.height + l.cluster.off[1];
             const rad = (l.angle * Math.PI) / 180;
             l.cx = bx + Math.sin(rad) * w * 0.5; // giữa cành, dùng để đo khoảng cách tới chuột
             l.cy = by - Math.cos(rad) * w * 0.5;

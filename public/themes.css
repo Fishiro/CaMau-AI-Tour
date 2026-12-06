@@ -4,8 +4,9 @@
    Vân gỗ: ảnh thật CC0 từ ambientCG (ghi công trong modal Thông tin); lá: 2 biến thể cành tràm tách nền (WebP).
    ============================================================ */
 
-/* ---------- Lá trang trí: lớp phủ không chặn bấm; mỗi lá xoay quanh cuống ---------- */
-#decor { position: fixed; inset: 0; pointer-events: none; z-index: 55; overflow: hidden; }
+/* ---------- Cành trang trí: lớp phủ không chặn bấm; mỗi cành xoay quanh cuống ---------- */
+/* z-index 45: trên khung chat và cột tài trợ (z-10) nhưng dưới thanh trên cùng và footer (z-50) để giấu cuống cành dưới hai thanh này */
+#decor { position: fixed; inset: 0; pointer-events: none; z-index: 45; overflow: hidden; }
 #decor .leaf { position: absolute; transform-origin: 50% 100%; will-change: transform;
     transition: transform .8s cubic-bezier(.2, .8, .2, 1);
     filter: drop-shadow(0 10px 8px rgba(0, 0, 0, .35)) drop-shadow(0 2px 2px rgba(0, 0, 0, .25)); }
