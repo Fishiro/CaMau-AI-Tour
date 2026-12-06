@@ -21,16 +21,9 @@
 @media (prefers-reduced-motion: reduce) { #decor .leaf { transition: none; } #decor .leaf img { animation: none; } }
 
 /* =================== Nền chung: rừng tràm đêm =================== */
-/* Ảnh rừng ngập mặn làm nền phía sau, phủ gradient xanh rừng tối để chữ và các khối giao diện luôn dễ đọc */
-html[data-theme] body { color: #e8e2d0; background:
-    radial-gradient(1200px 600px at 50% -10%, rgba(212, 166, 74, .14), transparent 60%),
-    linear-gradient(180deg, rgba(12, 31, 22, .55) 0%, rgba(12, 31, 22, .42) 45%, rgba(12, 31, 22, .72) 100%),
-    url("resource/decor/bg-rung-ngap-man-1672.webp") center / cover no-repeat fixed, #10281d; }
-@media (max-width: 960px) {
-    html[data-theme] body { background:
-        linear-gradient(180deg, rgba(12, 31, 22, .6), rgba(12, 31, 22, .75)),
-        url("resource/decor/bg-rung-ngap-man-960.webp") center / cover no-repeat, #10281d; }
-}
+/* Ảnh rừng ngập mặn làm nền phía sau, không phủ lớp tối (các khối đều có nền riêng nên chữ vẫn rõ) */
+html[data-theme] body { color: #e8e2d0; background: url("resource/decor/bg-rung-ngap-man-1672.webp") center / cover no-repeat fixed, #10281d; }
+@media (max-width: 960px) { html[data-theme] body { background: url("resource/decor/bg-rung-ngap-man-960.webp") center / cover no-repeat, #10281d; } }
 html[data-theme] h1, html[data-theme] h2, html[data-theme] h3, html[data-theme] .font-space { font-family: "Be Vietnam Pro", "Plus Jakarta Sans", sans-serif; letter-spacing: -.01em; }
 /* Hai thanh nằm trên cùng (trên lớp cành) và có nền đặc để không nhìn xuyên thấy cuống cành */
 html[data-theme] .app-header, html[data-theme] .app-footer { position: relative; z-index: 60; backdrop-filter: none; }
@@ -55,7 +48,7 @@ html[data-theme] .rail-card-title { background: linear-gradient(rgba(31, 77, 54,
 html[data-theme] .rail-list > button .rail-card-title .text-slate-800 { color: #3b2a14; }
 html[data-theme] #rail-right > button { border-color: rgba(212, 166, 74, .5); color: #f3cf7a; background: transparent; }
 html[data-theme] .quick-chip { background: #fffdf6; border-color: #e2d6b8; color: #1f4d36; }
-html[data-theme] .rc-note { color: rgba(243, 227, 181, .7); }
+html[data-theme] .rc-note { color: rgba(243, 227, 181, .9); text-shadow: 0 1px 3px rgba(0, 0, 0, .75); }
 html[data-theme] .rc-note a:hover { color: #f3e3b5; }
 html[data-theme] #sponsor-strip { background: rgba(16, 40, 29, .92); border-color: rgba(212, 166, 74, .3); }
 html[data-theme] #sponsor-strip #strip-title { color: #f3e3b5; }
@@ -109,7 +102,6 @@ html[data-theme] .itin-card { background: var(--amb-surface); }
 html[data-theme] .itin-act > div:last-child { background: var(--amb-surface-2); }
 html[data-theme] .itin-card .text-slate-900, html[data-theme] .itin-card .text-slate-800 { color: var(--amb-ink); }
 html[data-theme] .itin-card .text-slate-600, html[data-theme] .itin-card .text-slate-500 { color: var(--amb-muted); }
-html[data-theme] .itin-day > summary:hover { background: rgba(31, 77, 54, .08); }
 html[data-theme] .itin-act .rounded-full { background: var(--amb-surface); }
 html[data-theme] #chat-box .w-10.h-10.rounded-full { background: var(--amb-surface); }
 /* Ảnh banner và ảnh thẻ chào bớt chói để cùng tông ánh sáng */
