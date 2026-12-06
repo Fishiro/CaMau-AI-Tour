@@ -9,6 +9,20 @@
         <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js" integrity="sha384-+VfUPEb0PdtChMwmBcBmykRMDd+v6D/oFmB3rZM/puCMDYcIvF968OimRh4KQY9a" crossorigin="anonymous"></script>
         <link rel="icon" type="image/x-icon" href="resource/icon/crab.ico" />
         <link rel="apple-touch-icon" href="resource/icon/crab_icon.png" />
+        <!-- Bản thiết kế A/B/C: chọn sớm để không nháy giao diện cũ (?theme=a|b|c, ?theme=0 để tắt) -->
+        <script>
+            (function () {
+                try {
+                    var q = new URLSearchParams(location.search).get("theme");
+                    if (q !== null) localStorage.setItem("designTheme", q);
+                    var t = q !== null ? q : localStorage.getItem("designTheme");
+                    if (/^[abc]$/.test(t || "")) document.documentElement.dataset.theme = t;
+                } catch (e) {}
+            })();
+        </script>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700&family=Playfair+Display:wght@600;700&display=swap" />
+        <link rel="stylesheet" href="themes.css" />
         <style>
             @import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap");
 
@@ -141,7 +155,7 @@
         <!-- GIAO DIỆN CHÍNH -->
         <div class="flex flex-col h-[100dvh] w-full relative z-30">
             <!-- Thanh trên cùng duy nhất: gộp header trang và thanh tiêu đề khung chat -->
-            <header class="bg-white/85 backdrop-blur-md border-b border-slate-200/80 px-3 md:px-5 py-2 z-50 flex-none shadow-sm">
+            <header class="app-header bg-white/85 backdrop-blur-md border-b border-slate-200/80 px-3 md:px-5 py-2 z-50 flex-none shadow-sm">
                 <div class="max-w-[1600px] mx-auto flex items-center justify-between gap-3">
                     <div class="flex items-center gap-2 md:gap-3 min-w-0">
                         <div class="relative flex-none">
@@ -183,13 +197,13 @@
             <div class="flex-1 min-h-0 w-full flex justify-center gap-6 px-3 md:px-5 relative z-10">
             <aside id="rail-left" class="hidden 2xl:flex flex-col w-[240px] flex-none py-5" aria-label="Tài trợ" data-i18n-aria="adTag"><div class="rail-list relative flex-1 min-h-0 overflow-hidden flex flex-col gap-3"></div></aside>
             <main class="flex-1 min-w-0 max-w-5xl py-3 md:py-5 flex flex-col overflow-hidden min-h-0">
-                <section class="bg-white border border-slate-200 flex-1 rounded-xl shadow-sm overflow-hidden flex flex-col relative h-full min-h-0">
-                    <div class="relative flex-1 overflow-hidden flex flex-col min-h-0 bg-slate-50/50">
+                <section class="chat-panel bg-white border border-slate-200 flex-1 rounded-xl shadow-sm overflow-hidden flex flex-col relative h-full min-h-0">
+                    <div class="chat-body relative flex-1 overflow-hidden flex flex-col min-h-0 bg-slate-50/50">
                         <div id="bg-slider" class="absolute inset-0 z-0 bg-cover bg-center transition-opacity duration-1000 ease-in-out" style="background-image: url(&quot;resource/muicamau1.jpg&quot;);"></div>
                         <div id="chat-box" class="relative z-10 flex-1 p-4 md:p-5 overflow-y-auto space-y-6 scroll-smooth"></div>
                     </div>
 
-                    <div class="p-3 bg-white border-t border-slate-100 z-20 flex-none">
+                    <div class="chat-input p-3 bg-white border-t border-slate-100 z-20 flex-none">
                         <div class="no-scrollbar max-w-4xl mx-auto mb-2 flex gap-2 overflow-x-auto" role="group" aria-label="Gợi ý câu hỏi">
                             <button type="button" class="quick-chip flex-none text-xs font-semibold px-3 py-1.5 rounded-full border border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 transition-colors" data-i18n="chipItinerary" data-prompt-key="chipItineraryPrompt">🗺️ Lên lịch trình</button>
                             <button type="button" class="quick-chip flex-none text-xs font-semibold px-3 py-1.5 rounded-full border border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100 transition-colors" data-i18n="chipFood" data-prompt-key="chipFoodPrompt">🍲 Tìm món ngon</button>
@@ -214,7 +228,7 @@
             </aside>
             </div>
 
-            <footer class="hidden md:block bg-white border-t border-slate-200 py-3 px-5 z-50 flex-none text-xs text-slate-500">
+            <footer class="app-footer hidden md:block bg-white border-t border-slate-200 py-3 px-5 z-50 flex-none text-xs text-slate-500">
                 <div class="max-w-5xl mx-auto flex flex-col md:flex-row justify-between items-center gap-3">
                     <div class="flex items-center gap-2 font-bold text-slate-900 font-space">
                         <img src="resource/icon/crab_icon.png" alt="" class="w-5 h-5 object-contain" />
@@ -227,7 +241,7 @@
                         <span class="hidden md:inline text-slate-300">|</span>
                         <button onclick="openModal(); return false;" class="font-bold underline hover:text-teal-600 transition-colors" data-i18n="ftLink3">Liên hệ dự án</button>
                     </div>
-                    <div data-i18n="ftCopyright">&copy; 2026 Nguyễn Dư Quí.</div>
+                    <div><span data-i18n="ftCopyright">&copy; 2026 Nguyễn Dư Quí.</span> <span class="decor-credit opacity-80">· Ảnh lá &amp; vân gỗ: <a href="https://ambientcg.com" target="_blank" rel="noopener" class="underline">ambientCG</a> (CC0)</span></div>
                 </div>
             </footer>
         </div>
@@ -274,6 +288,7 @@
                         <a href="https://cmco.edu.vn/pages/dang-ky-xet-tuyen.html" target="_blank" rel="noopener" class="text-emerald-800 font-semibold hover:underline" data-i18n="ftLink2">Tuyển sinh</a>
                         <span class="text-slate-400" data-i18n="ftCopyright">&copy; 2026 Nguyễn Dư Quí.</span>
                     </div>
+                    <p class="decor-credit text-xs text-slate-400 mt-4">Ảnh lá &amp; vân gỗ: <a href="https://ambientcg.com" target="_blank" rel="noopener" class="underline">ambientCG</a> (CC0)</p>
                     <p class="text-slate-500 text-sm mt-6 leading-relaxed text-justify" data-i18n="mdDesc">Dự án hoàn toàn phi lợi nhuận. Rất mong nhận được sự tài trợ để duy trì API và máy chủ phục vụ du lịch tỉnh nhà.</p>
                     <button id="close-modal-btn" class="btn-primary hover-subtle w-full mt-8 px-4 py-3 rounded-xl font-bold flex-none" data-i18n="mdClose">Đóng thông báo</button>
                 </div>
@@ -308,6 +323,7 @@
         </div>
 
         <div id="print-area"></div>
+        <script src="themes.js" defer></script>
 
         <script>
             // Focus: khi mở popup chuyển focus vào nút đầu tiên, khi đóng trả focus về nút đã mở nó
