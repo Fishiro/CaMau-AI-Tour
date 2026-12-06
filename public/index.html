@@ -61,23 +61,45 @@
             /* CSS Nút Feedback */
             .feedback-btn { color: #94a3b8; transition: all 0.2s; }
             .feedback-btn:hover { color: #0f172a; transform: scale(1.1); }
+
+            /* Card lịch trình tour */
+            .itin-day > summary { list-style: none; cursor: pointer; }
+            .itin-day > summary::-webkit-details-marker { display: none; }
+            .itin-day[open] .itin-chevron { transform: rotate(180deg); }
+            .itin-timeline { position: relative; }
+            .itin-timeline::before { content: ""; position: absolute; left: calc(0.75rem + 1.125rem - 1px); top: 0.5rem; bottom: 0.5rem; width: 2px; background: #ccfbf1; }
+            @media (min-width: 640px) { .itin-timeline::before { left: calc(1rem + 1.125rem - 1px); } }
+
+            /* In/Lưu PDF: chỉ in bản sao của card trong #print-area */
+            #print-area { display: none; }
+            @media print {
+                body > *:not(#print-area) { display: none !important; }
+                body { background: #fff; overflow: visible !important; }
+                #print-area { display: block; padding: 0.5cm; }
+                #print-area .itin-actions { display: none !important; }
+                #print-area .itin-act { break-inside: avoid; }
+            }
         </style>
     </head>
     <body class="w-screen overflow-x-hidden overflow-y-auto">
         <!-- POPUP QUẢNG CÁO KHI MỚI VÀO TRANG -->
         <div id="welcome-ad-modal" class="fixed inset-0 z-[150] flex items-center justify-center opacity-0 pointer-events-none transition-all duration-500 p-4">
             <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm cursor-pointer" onclick="closeWelcomeAd()"></div>
-            <div class="bg-white rounded-2xl shadow-2xl z-10 w-[95vw] max-w-5xl md:h-[80vh] max-h-[90vh] transform scale-95 transition-all duration-500 relative flex flex-col md:flex-row overflow-hidden" id="welcome-ad-content">
+            <div class="bg-white rounded-2xl shadow-2xl z-10 w-[95vw] max-w-4xl md:h-[85vh] max-h-[92vh] transform scale-95 transition-all duration-500 relative flex flex-col md:flex-row overflow-y-auto md:overflow-hidden" id="welcome-ad-content">
                 <button onclick="closeWelcomeAd()" class="absolute top-3 right-3 bg-black/20 hover:bg-black/40 text-white md:text-slate-500 md:bg-slate-100 md:hover:bg-slate-200 rounded-full p-2 z-50 transition-colors backdrop-blur-md">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                 </button>
-                <div class="relative w-full md:w-7/12 lg:w-2/3 h-64 md:h-full bg-slate-100 flex items-center justify-center flex-none p-2 md:p-6">
-                    <img src="resource/tuyensinh.jpg" alt="Welcome Ad" class="w-full h-full object-contain drop-shadow-xl" />
+                <!-- Poster tuyển sinh dạng dọc (2:3): cột ảnh rộng theo chiều cao, không còn khoảng trống hai bên -->
+                <div class="relative w-full md:w-auto md:h-full bg-slate-100 flex items-center justify-center flex-none p-2 md:p-4">
+                    <img src="resource/tuyensinh.jpg" alt="Thông báo tuyển sinh Trường Cao đẳng Cà Mau 2026" class="h-[60vh] md:h-full w-auto max-w-full aspect-[2/3] object-contain rounded-lg drop-shadow-xl" />
                 </div>
-                <div class="w-full md:w-5/12 lg:w-1/3 p-6 md:p-8 bg-white flex flex-col h-full overflow-y-auto">
+                <div class="w-full md:flex-1 md:min-w-[18rem] p-6 md:p-8 bg-white flex flex-col md:h-full md:overflow-y-auto">
                     <div class="mb-auto">
                         <span class="text-[10px] bg-yellow-500 text-yellow-950 px-2 py-0.5 rounded font-bold uppercase tracking-wider mb-3 inline-block">Tài trợ nổi bật</span>
-                        <h3 class="text-2xl md:text-3xl font-bold font-space leading-tight text-slate-900 mb-4">Trường Cao Đẳng Cộng Đồng Cà Mau</h3>
+                        <div class="flex items-center gap-3 mb-4">
+                            <img src="resource/icon/logo-cmco-circle.png" alt="Logo Trường Cao đẳng Cà Mau" class="w-12 h-12 md:w-14 md:h-14 rounded-full bg-white flex-none" />
+                            <h3 class="text-2xl md:text-3xl font-bold font-space leading-tight text-slate-900">Trường Cao đẳng Cà Mau</h3>
+                        </div>
                         <p class="text-slate-600 mb-6 text-sm md:text-base leading-relaxed text-justify">Tuyển Sinh 2026 với nhiều ưu đãi học phí. Cam kết giới thiệu việc làm sau khi tốt nghiệp. Môi trường học tập năng động và sáng tạo.</p>
                         <div class="bg-slate-50 rounded-xl p-4 md:p-5 border border-slate-100 mb-6">
                             <div class="flex items-center gap-2 mb-2">
@@ -100,10 +122,13 @@
         <div class="fixed left-6 top-1/2 -translate-y-1/2 w-[calc(50vw-35rem)] min-w-[200px] max-w-[320px] hidden 2xl:flex flex-col gap-4 z-40">
             <a href="https://caodangcongdong.camau.gov.vn/" target="_blank" class="block bg-white rounded-xl shadow-lg border border-slate-200 overflow-hidden hover-subtle group relative">
                 <div class="absolute top-0 left-0 bg-yellow-500 text-yellow-950 text-[10px] px-3 py-1 font-bold uppercase tracking-wider rounded-br-lg z-10 shadow-sm">Hot</div>
-                <img src="resource/tuyensinh.jpg" class="w-full h-auto object-cover opacity-95 group-hover:opacity-100 transition-opacity" alt="Tuyển Sinh CĐCĐ Cà Mau" />
-                <div class="p-3 bg-white text-center">
-                    <h4 class="font-bold text-slate-900 text-sm font-space">Trường CĐ Cộng Đồng Cà Mau</h4>
-                    <p class="text-xs text-slate-500 mt-1">Tuyển Sinh 2026 - Đăng ký ngay!</p>
+                <img src="resource/tuyensinh.jpg" class="w-full h-auto max-h-[62vh] object-contain bg-slate-100 opacity-95 group-hover:opacity-100 transition-opacity" alt="Tuyển sinh Trường Cao đẳng Cà Mau" />
+                <div class="p-3 bg-white flex items-center gap-2.5">
+                    <img src="resource/icon/logo-cmco-circle.png" alt="Logo Trường Cao đẳng Cà Mau" loading="lazy" class="w-9 h-9 rounded-full bg-white flex-none" />
+                    <div class="min-w-0 text-left">
+                        <h4 class="font-bold text-slate-900 text-sm font-space leading-tight">Trường Cao đẳng Cà Mau</h4>
+                        <p class="text-xs text-slate-500 mt-0.5">Tuyển Sinh 2026 - Đăng ký ngay!</p>
+                    </div>
                 </div>
             </a>
             <a href="#" class="block bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden hover-subtle group mt-2">
@@ -183,6 +208,9 @@
                     </div>
 
                     <div class="p-3 bg-white border-t border-slate-100 z-20 flex-none">
+                        <div class="max-w-4xl mx-auto mb-2 flex gap-2 overflow-x-auto">
+                            <button type="button" class="quick-chip flex-none text-xs font-semibold px-3 py-1.5 rounded-full border border-teal-200 bg-teal-50 text-teal-700 hover:bg-teal-100 transition-colors" data-i18n="chipItinerary" data-prompt-key="chipItineraryPrompt">🗺️ Lên lịch trình 2 ngày 1 đêm</button>
+                        </div>
                         <form id="chat-form" class="flex gap-3 max-w-4xl mx-auto relative">
                             <input type="text" id="user-input" class="flex-1 bg-slate-50 border border-slate-200 pl-4 pr-12 py-2.5 focus:outline-none focus:ring-2 focus:ring-slate-900/10 focus:border-slate-400 text-slate-900 text-base rounded-xl transition-all" autocomplete="off" required />
                             <button type="submit" class="btn-primary hover-subtle absolute right-1.5 top-1.5 bottom-1.5 w-10 flex items-center justify-center rounded-lg">
@@ -219,10 +247,15 @@
                     <h3 class="text-sm font-bold text-slate-400 uppercase tracking-widest font-space" data-i18n="ftTitle3">Tài Trợ & Quảng Cáo</h3>
                 </div>
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col md:flex-row relative group transition-all duration-300 hover:shadow-md">
-                    <div class="md:w-5/12 h-64 md:h-auto relative overflow-hidden bg-slate-100 flex items-center justify-center flex-none">
-                        <img id="ad-img" src="resource/tuyensinh.jpg" alt="Quảng cáo" class="w-full h-full object-cover fade-transition" />
+                    <div class="md:w-5/12 h-80 md:h-[26rem] relative overflow-hidden bg-slate-100 flex items-center justify-center flex-none">
+                        <!-- Ảnh dọc: hiện trọn ảnh (object-contain) trên nền chính ảnh đó làm mờ; ảnh ngang: object-cover -->
+                        <img id="ad-img-bg" src="resource/tuyensinh.jpg" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover blur-xl scale-110 opacity-60 fade-transition" />
+                        <img id="ad-img" src="resource/tuyensinh.jpg" alt="Quảng cáo" class="absolute inset-0 w-full h-full object-contain fade-transition" />
                         <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent md:hidden z-0"></div>
-                        <h3 id="ad-title-mobile" class="absolute bottom-4 left-4 right-4 text-xl font-bold text-white leading-tight z-10 fade-transition font-space md:hidden">Trường CĐ Cộng Đồng Cà Mau</h3>
+                        <div class="absolute bottom-4 left-4 right-4 z-10 flex items-center gap-2 md:hidden">
+                            <img id="ad-logo-mobile" src="resource/icon/logo-cmco-circle.png" alt="Logo Trường Cao đẳng Cà Mau" class="w-9 h-9 rounded-full bg-white flex-none fade-transition" />
+                            <h3 id="ad-title-mobile" class="text-xl font-bold text-white leading-tight fade-transition font-space">Trường Cao đẳng Cà Mau</h3>
+                        </div>
                         <button id="ad-prev" class="absolute left-3 top-1/2 -translate-y-1/2 p-2 bg-black/20 hover:bg-black/40 text-white rounded-full backdrop-blur opacity-0 group-hover:opacity-100 z-20 transition-all duration-300">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
                         </button>
@@ -232,7 +265,10 @@
                     </div>
                     <div class="p-6 md:p-8 md:w-7/12 flex flex-col justify-center relative bg-white">
                         <div class="absolute top-4 right-4 text-[10px] px-2.5 py-1 uppercase font-bold tracking-wider z-10 bg-slate-100 text-slate-600 rounded-md" data-i18n="adTag">Tài trợ</div>
-                        <h3 id="ad-title" class="text-2xl font-bold text-slate-900 mb-3 fade-transition font-space hidden md:block">Trường CĐ Cộng Đồng Cà Mau</h3>
+                        <div class="hidden md:flex items-center gap-3 mb-3 pr-16">
+                            <img id="ad-logo" src="resource/icon/logo-cmco-circle.png" alt="Logo Trường Cao đẳng Cà Mau" class="w-12 h-12 rounded-full bg-white flex-none fade-transition" />
+                            <h3 id="ad-title" class="text-2xl font-bold text-slate-900 fade-transition font-space">Trường Cao đẳng Cà Mau</h3>
+                        </div>
                         <p id="ad-desc" class="text-slate-600 text-base leading-relaxed fade-transition mb-6 flex-1">Tuyển sinh 2026. Môi trường học tập năng động, học phí hợp lý, cam kết giới thiệu việc làm sau tốt nghiệp cho sinh viên.</p>
                         <button id="ad-btn" class="btn-primary hover-subtle w-full md:w-auto px-6 py-3 text-base font-bold rounded-xl flex justify-center items-center gap-2 fade-transition self-start">Xem Tuyển Sinh</button>
                         <div class="flex justify-center md:justify-start gap-2 mt-8 flex-none cursor-pointer" id="ad-indicators"></div>
@@ -289,6 +325,8 @@
             </div>
         </div>
 
+        <div id="print-area"></div>
+
         <script>
             const welcomeAdModal = document.getElementById("welcome-ad-modal");
             const welcomeAdContent = document.getElementById("welcome-ad-content");
@@ -305,12 +343,17 @@
                     ftLink3: "Liên hệ dự án", ftCopyright: "&copy; 2026 Nguyễn Dư Quí.", mdTitle: "Dự Án Phi Lợi Nhuận",
                     mdSubtitle: "Cà Mau AI Tour Guide", mdDev: "Nhà phát triển:", mdDevName: "Nguyễn Dư Quí",
                     mdID: "Mã SV:", mdPhone: "Zalo/ĐT:", mdDesc: "Dự án hoàn toàn phi lợi nhuận. Rất mong nhận được sự tài trợ để duy trì API và máy chủ phục vụ du lịch tỉnh nhà.",
-                    mdClose: "Đóng thông báo", chatGreeting: "Dạ em chào anh/chị ạ! Em là Trợ lý AI Du lịch Cà Mau. Anh/chị cần hỏi thông tin gì về du lịch Cà Mau không?",
+                    mdClose: "Đóng thông báo", chatGreeting: "Dạ em chào anh/chị ạ! Em là Trợ lý AI Du lịch Cà Mau. Anh/chị cần hỏi thông tin gì về du lịch Cà Mau, hay muốn em lên lịch trình tour chi tiết (điểm tham quan, nhà hàng, khách sạn) ạ?",
                     errorConn: "⚠️ Lỗi kết nối! Hệ thống đang gặp sự cố mạng.", errorBusy: "Xin lỗi, máy chủ đang bận: ",
                     errorRate: "⏳ Bạn hỏi hơi nhanh, vui lòng đợi một chút rồi thử lại nhé.", errorCaptcha: "🔒 Xác minh bảo mật thất bại. Vui lòng tải lại trang rồi thử lại.",
                     fbTitle: "Đánh giá câu trả lời", fbDesc: "Ý kiến của bạn sẽ giúp AI của chúng tôi phục vụ du khách tốt hơn.",
                     fbConsent: "Tôi đồng ý gửi dữ liệu ẩn danh (gồm câu hỏi và câu trả lời này) về máy chủ để cải thiện dự án.",
                     fbCancel: "Hủy bỏ", fbSubmit: "Gửi Đánh Giá", fbThanks: "Cảm ơn bạn đã đánh giá!",
+                    chipItinerary: "🗺️ Lên lịch trình 2 ngày 1 đêm", chipItineraryPrompt: "Lên lịch trình du lịch Cà Mau 2 ngày 1 đêm, gợi ý điểm tham quan, nhà hàng và khách sạn.",
+                    itDays: "ngày", itDay: "Ngày", itNotes: "Lưu ý", itCopy: "Sao chép", itCopied: "Đã sao chép", itPrint: "In / Lưu PDF", itMap: "Chỉ đường",
+                    itDisclaimer: "Thông tin từ dữ liệu địa phương; vui lòng liên hệ cơ sở để xác nhận giá và giờ mở cửa.",
+                    itBuoi: { sang: "Sáng", trua: "Trưa", chieu: "Chiều", toi: "Tối" },
+                    itLoai: { tham_quan: "Tham quan", an_uong: "Ăn uống", luu_tru: "Lưu trú", di_chuyen: "Di chuyển" },
                     rcNote: 'Được bảo vệ bởi reCAPTCHA · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Quyền riêng tư</a> &amp; <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Điều khoản</a> của Google'
                 },
                 en: {
@@ -321,12 +364,17 @@
                     ftLink3: "Contact Us", ftCopyright: "&copy; 2026 Nguyen Du Qui.", mdTitle: "Non-profit Project",
                     mdSubtitle: "Ca Mau AI Explorer", mdDev: "Developer:", mdDevName: "Nguyễn Dư Quí",
                     mdID: "Student ID:", mdPhone: "Phone/Zalo:", mdDesc: "This is a 100% non-profit project. We welcome sponsorships to maintain the API and servers serving local tourism.",
-                    mdClose: "Close", chatGreeting: "Hello! I'm your Ca Mau AI Assistant. Do you have any questions about your trip to Mui Ca Mau?",
+                    mdClose: "Close", chatGreeting: "Hello! I'm your Ca Mau AI Assistant. Ask me anything about Ca Mau, or let me plan a detailed itinerary with attractions, restaurants and hotels for you.",
                     errorConn: "⚠️ Connection error! Please try again later.", errorBusy: "Sorry, the server is busy: ",
                     errorRate: "⏳ You are asking too fast. Please wait a moment and try again.", errorCaptcha: "🔒 Security verification failed. Please reload the page and try again.",
                     fbTitle: "Rate this response", fbDesc: "Your feedback helps our AI serve tourists better.",
                     fbConsent: "I consent to sending anonymous data (this Q&A) to the server to improve the project.",
                     fbCancel: "Cancel", fbSubmit: "Submit Feedback", fbThanks: "Thank you for your feedback!",
+                    chipItinerary: "🗺️ Plan a 2-day trip", chipItineraryPrompt: "Plan a 2-day, 1-night trip in Ca Mau with attractions, restaurants and a hotel.",
+                    itDays: "days", itDay: "Day", itNotes: "Notes", itCopy: "Copy", itCopied: "Copied", itPrint: "Print / Save PDF", itMap: "Directions",
+                    itDisclaimer: "Based on local data; please contact each venue to confirm prices and opening hours.",
+                    itBuoi: { sang: "Morning", trua: "Noon", chieu: "Afternoon", toi: "Evening" },
+                    itLoai: { tham_quan: "Sightseeing", an_uong: "Food", luu_tru: "Stay", di_chuyen: "Transfer" },
                     rcNote: 'Protected by reCAPTCHA · Google <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy</a> &amp; <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Terms</a> apply'
                 }
             };
@@ -364,7 +412,7 @@
             if (modalBackdrop) modalBackdrop.addEventListener("click", closeModal);
 
             const adsData = [
-                { img: "resource/tuyensinh.jpg", link: "https://caodangcongdong.camau.gov.vn/", vi: { title: "Trường CĐ Cộng Đồng Cà Mau", desc: "Tuyển sinh 2026. Môi trường năng động, học phí hợp lý.", btnText: "Xem Tuyển Sinh" }, en: { title: "Ca Mau Community College", desc: "2026 Admissions. Dynamic environment, reasonable tuition.", btnText: "View Admissions" } },
+                { img: "resource/tuyensinh.jpg", portrait: true, logo: "resource/icon/logo-cmco-circle.png", link: "https://caodangcongdong.camau.gov.vn/", vi: { title: "Trường Cao đẳng Cà Mau", desc: "Tuyển sinh 2026. Môi trường năng động, học phí hợp lý.", btnText: "Xem Tuyển Sinh" }, en: { title: "Ca Mau College", desc: "2026 Admissions. Dynamic environment, reasonable tuition.", btnText: "View Admissions" } },
                 { img: "resource/mup.jpg", link: "#", vi: { title: "#Múp Food & Drink", desc: "Không gian siêu chill, đồ uống cực đã.", btnText: "Đến Ngay" }, en: { title: "#Múp Food & Drink", desc: "Super chill space, amazing drinks.", btnText: "Come Now" } },
                 { img: "resource/banhbaohihao.jpg", link: "#", vi: { title: "#Bánh Bao Hỉ Hảo", desc: "Thưởng thức vị bánh bao kết hợp giữa truyền thống và hiện đại.", btnText: "Mua Ngay" }, en: { title: "#Hỉ Hảo Steamed Buns", desc: "Enjoy the blend of traditional and modern flavors.", btnText: "Buy Now" } },
                 { img: "resource/nhahanghoangho.jpg", link: "#", vi: { title: "#Nhà Hàng Hoàng Hổ", desc: "Điểm đến ẩm thực nổi bật với hương vị đậm đà.", btnText: "Đến Ngay" }, en: { title: "#Hoàng Hổ Restaurant", desc: "A standout culinary destination with rich flavors.", btnText: "Come Now" } },
@@ -372,7 +420,7 @@
             ];
 
             let currentAdIndex = 0; let adTimer;
-            const adImg = document.getElementById("ad-img"); const adTitle = document.getElementById("ad-title"); const adTitleMobile = document.getElementById("ad-title-mobile");
+            const adImg = document.getElementById("ad-img"); const adImgBg = document.getElementById("ad-img-bg"); const adLogos = [document.getElementById("ad-logo"), document.getElementById("ad-logo-mobile")]; const adTitle = document.getElementById("ad-title"); const adTitleMobile = document.getElementById("ad-title-mobile");
             const adDesc = document.getElementById("ad-desc"); const adBtn = document.getElementById("ad-btn"); const adIndicators = document.getElementById("ad-indicators");
 
             adsData.forEach((_, index) => {
@@ -389,16 +437,20 @@
             function renderCurrentAd(animate = true) {
                 const data = adsData[currentAdIndex]; const langData = data[currentLang];
                 if (animate) {
-                    [adImg, adTitle, adTitleMobile, adDesc, adBtn].forEach((el) => { if (el) el.style.opacity = 0; });
+                    [adImg, adImgBg, ...adLogos, adTitle, adTitleMobile, adDesc, adBtn].forEach((el) => { if (el) el.style.opacity = 0; });
                     setTimeout(() => applyAdData(data, langData), 300);
                 } else { applyAdData(data, langData); }
             }
 
             function applyAdData(data, langData) {
-                if (adImg) adImg.src = data.img; if (adTitle) adTitle.innerText = langData.title; if (adTitleMobile) adTitleMobile.innerText = langData.title;
+                if (adImg) { adImg.src = data.img; adImg.classList.toggle("object-contain", !!data.portrait); adImg.classList.toggle("object-cover", !data.portrait); }
+                if (adImgBg) { adImgBg.src = data.img; adImgBg.classList.toggle("hidden", !data.portrait); }
+                adLogos.forEach((el) => { if (!el) return; el.classList.toggle("hidden", !data.logo); if (data.logo) el.src = data.logo; });
+                if (adTitle) adTitle.innerText = langData.title; if (adTitleMobile) adTitleMobile.innerText = langData.title;
                 if (adDesc) adDesc.innerText = langData.desc; if (adBtn) adBtn.innerText = langData.btnText;
                 Array.from(adIndicators.children).forEach((dot, i) => { dot.className = `w-2 h-2 rounded-full transition-all duration-300 cursor-pointer ${i === currentAdIndex ? "bg-slate-800 w-4" : "bg-slate-300"}`; });
-                [adImg, adTitle, adTitleMobile, adDesc, adBtn].forEach((el) => { if (el) el.style.opacity = 1; });
+                [adImg, ...adLogos, adTitle, adTitleMobile, adDesc, adBtn].forEach((el) => { if (el) el.style.opacity = 1; });
+                if (adImgBg) adImgBg.style.opacity = 0.6;
             }
 
             function changeAd(dir) {
@@ -428,9 +480,14 @@
 
             function generateId() { return Math.random().toString(36).substr(2, 9); }
 
-            function initChat() { 
-                chatBox.innerHTML = ""; 
+            // Lịch sử gửi kèm để khách chỉnh tiếp lịch trình ("đổi khách sạn khác", "thêm 1 ngày"); 6 lượt x 600 ký tự để body dưới trần 16KB
+            let chatTurns = [];
+            function pushTurn(role, text) { chatTurns.push({ role, text: text.slice(0, 600) }); chatTurns = chatTurns.slice(-6); }
+
+            function initChat() {
+                chatBox.innerHTML = "";
                 chatHistoryMap = {};
+                chatTurns = [];
                 appendMessage("ai", i18n[currentLang].chatGreeting); 
             }
             langBtn.addEventListener("click", () => { currentLang = currentLang === "vi" ? "en" : "vi"; updateGlobalLanguage(); initChat(); });
@@ -438,27 +495,122 @@
 
             function escapeHTML(str) { return str.replace(/[&<>'"]/g, (tag) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" })[tag] || tag); }
 
+            // ==========================================
+            // CARD LỊCH TRÌNH TOUR (backend trả data.itinerary)
+            // ==========================================
+            const ITIN_ICON = { tham_quan: "🏞️", an_uong: "🍲", luu_tru: "🏨", di_chuyen: "🚗" };
+            const itineraries = {};
+
+            // Bản text gọn của lịch trình: dùng cho nút Sao chép, lịch sử hội thoại và feedback
+            function itineraryToText(it) {
+                const t = i18n[currentLang];
+                const lines = [`${it.tieu_de} (${it.so_ngay} ${t.itDays})`];
+                it.ngay.forEach((d) => {
+                    lines.push("", `${t.itDay} ${d.ngay}${d.chu_de ? ": " + d.chu_de : ""}`);
+                    d.hoat_dong.forEach((a) => {
+                        const extra = [a.dia_chi, a.sdt].filter(Boolean).join(" · ");
+                        lines.push(`- ${a.buoi ? t.itBuoi[a.buoi] + ": " : ""}${a.ten}${extra ? " (" + extra + ")" : ""}`);
+                    });
+                });
+                if (it.ghi_chu.length) lines.push("", t.itNotes + ":", ...it.ghi_chu.map((n) => "- " + n));
+                return lines.join("\n");
+            }
+
+            function mapsUrl(a) { return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent([a.ten, a.dia_chi, "Cà Mau"].filter(Boolean).join(", ")); }
+
+            function renderItineraryCard(it, itinId) {
+                const t = i18n[currentLang];
+                const days = it.ngay.map((d, i) => `
+                    <details class="itin-day border-t border-slate-100" ${i === 0 ? "open" : ""}>
+                        <summary class="flex items-center gap-3 px-3 sm:px-4 py-3 hover:bg-slate-50 transition-colors">
+                            <span class="flex-none text-xs font-bold uppercase tracking-wider bg-teal-600 text-white rounded-md px-2 py-1">${escapeHTML(t.itDay)} ${d.ngay}</span>
+                            <span class="flex-1 min-w-0 font-semibold text-slate-800 text-sm truncate">${escapeHTML(d.chu_de || "")}</span>
+                            <svg class="itin-chevron w-4 h-4 text-slate-400 transition-transform flex-none" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                        </summary>
+                        <div class="itin-timeline px-3 sm:px-4 pb-4 space-y-3">
+                            ${d.hoat_dong.map((a) => `
+                            <div class="itin-act relative flex gap-3">
+                                <div class="relative z-10 flex-none w-9 h-9 rounded-full bg-white border-2 border-teal-200 flex items-center justify-center text-base">${ITIN_ICON[a.loai] || "📍"}</div>
+                                <div class="flex-1 min-w-0 bg-slate-50 border border-slate-100 rounded-xl px-3 py-2.5">
+                                    <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-bold uppercase tracking-wider text-teal-700">
+                                        ${a.buoi ? `<span>${escapeHTML(t.itBuoi[a.buoi])}</span><span class="text-slate-300">•</span>` : ""}<span class="text-slate-500">${escapeHTML(t.itLoai[a.loai] || "")}</span>
+                                    </div>
+                                    <div class="font-semibold text-slate-900 text-[15px] leading-snug mt-0.5">${escapeHTML(a.ten)}</div>
+                                    ${a.mo_ta ? `<p class="text-sm text-slate-600 mt-1 leading-relaxed">${escapeHTML(a.mo_ta)}</p>` : ""}
+                                    <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-2 text-xs text-slate-500">
+                                        ${a.dia_chi ? `<span>📍 ${escapeHTML(a.dia_chi)}</span>` : ""}
+                                        ${a.sdt ? `<a href="tel:${escapeHTML(a.sdt.replace(/[^0-9+]/g, ""))}" class="text-teal-700 font-semibold hover:underline">📞 ${escapeHTML(a.sdt)}</a>` : ""}
+                                        <a href="${mapsUrl(a)}" target="_blank" rel="noopener" class="itin-actions inline-flex items-center gap-1 text-teal-700 font-semibold hover:underline">🧭 ${escapeHTML(t.itMap)}</a>
+                                    </div>
+                                </div>
+                            </div>`).join("")}
+                        </div>
+                    </details>`).join("");
+                const notes = it.ghi_chu.length ? `
+                    <div class="border-t border-slate-100 px-4 py-3 bg-amber-50/60">
+                        <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">💡 ${escapeHTML(t.itNotes)}</div>
+                        <ul class="list-disc ml-5 text-sm text-slate-600 space-y-0.5">${it.ghi_chu.map((n) => `<li>${escapeHTML(n)}</li>`).join("")}</ul>
+                    </div>` : "";
+                return `
+                <div class="itin-card mt-3 bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden" data-itin-id="${itinId}">
+                    <div class="px-4 py-3 bg-gradient-to-r from-teal-600 to-teal-500 text-white flex flex-wrap items-center gap-3">
+                        <div class="flex-1 min-w-[10rem]">
+                            <div class="text-[11px] font-bold uppercase tracking-widest opacity-80">🗺️ ${it.so_ngay} ${escapeHTML(t.itDays)}</div>
+                            <div class="font-bold text-lg leading-tight font-space">${escapeHTML(it.tieu_de || "")}</div>
+                        </div>
+                        <div class="itin-actions flex gap-2">
+                            <button type="button" onclick="copyItinerary('${itinId}', this)" class="text-xs font-bold bg-white/15 hover:bg-white/25 rounded-lg px-3 py-1.5 transition-colors">${escapeHTML(t.itCopy)}</button>
+                            <button type="button" onclick="printItinerary('${itinId}')" class="text-xs font-bold bg-white text-teal-700 hover:bg-teal-50 rounded-lg px-3 py-1.5 transition-colors">${escapeHTML(t.itPrint)}</button>
+                        </div>
+                    </div>
+                    ${days}
+                    ${notes}
+                    <p class="border-t border-slate-100 px-4 py-2 text-[11px] text-slate-400">${escapeHTML(t.itDisclaimer)}</p>
+                </div>`;
+            }
+
+            async function copyItinerary(itinId, btn) {
+                try {
+                    await navigator.clipboard.writeText(itineraryToText(itineraries[itinId]));
+                    const old = btn.textContent; btn.textContent = "✓ " + i18n[currentLang].itCopied;
+                    setTimeout(() => (btn.textContent = old), 1500);
+                } catch (e) { console.error("Không sao chép được:", e); }
+            }
+
+            function printItinerary(itinId) {
+                const card = document.querySelector(`.itin-card[data-itin-id="${itinId}"]`);
+                if (!card) return;
+                const area = document.getElementById("print-area");
+                area.innerHTML = "";
+                const clone = card.cloneNode(true);
+                clone.querySelectorAll("details").forEach((d) => (d.open = true));
+                area.appendChild(clone);
+                window.print();
+            }
+
             // Bổ sung userMsgText để lưu trữ feedback
-            function appendMessage(sender, text, userMsgText = null) {
+            function appendMessage(sender, text, userMsgText = null, itinerary = null) {
                 const isUser = sender === "user";
-                const formattedText = isUser ? escapeHTML(text) : DOMPurify.sanitize(marked.parse(text));
+                const formattedText = isUser ? escapeHTML(text) : DOMPurify.sanitize(marked.parse(text || ""));
                 const msgId = isUser ? null : generateId();
 
                 if (!isUser && userMsgText) {
-                    chatHistoryMap[msgId] = { user: userMsgText, ai: text };
+                    chatHistoryMap[msgId] = { user: userMsgText, ai: itinerary ? `${text}\n\n${itineraryToText(itinerary)}`.slice(0, 8000) : text };
                 }
+                if (itinerary) itineraries[msgId] = itinerary;
 
                 const messageDiv = document.createElement("div");
                 messageDiv.className = `flex gap-4 ${isUser ? "flex-row-reverse" : ""} animate-[fadeIn_0.3s_ease-out]`;
                 
                 let innerHTML = `
-                <div class="w-10 h-10 flex-shrink-0 flex items-center justify-center text-sm font-bold rounded-full ${isUser ? "bg-slate-200 text-slate-800" : "bg-teal-50 text-teal-700 border border-teal-100"}">
+                <div class="w-10 h-10 flex-shrink-0 ${itinerary ? "hidden sm:flex" : "flex"} items-center justify-center text-sm font-bold rounded-full ${isUser ? "bg-slate-200 text-slate-800" : "bg-teal-50 text-teal-700 border border-teal-100"}">
                     ${isUser ? "U" : "🤖"}
                 </div>
-                <div class="flex flex-col gap-1 max-w-[85%]">
-                    <div class="px-5 py-3.5 rounded-2xl text-base leading-relaxed ${isUser ? "chat-bubble-user rounded-tr-sm" : "chat-bubble-ai rounded-tl-sm markdown-body"}">
+                <div class="flex flex-col gap-1 ${itinerary ? "flex-1 min-w-0 max-w-full md:max-w-[90%]" : "max-w-[85%]"}">
+                    ${text ? `<div class="px-5 py-3.5 rounded-2xl text-base leading-relaxed ${isUser ? "chat-bubble-user rounded-tr-sm" : "chat-bubble-ai rounded-tl-sm markdown-body"}">
                         ${formattedText}
-                    </div>`;
+                    </div>` : ""}
+                    ${itinerary ? renderItineraryCard(itinerary, msgId) : ""}`;
 
                 // Render Nút Feedback cho AI
                 if (!isUser && userMsgText) {
@@ -547,12 +699,14 @@
                     const response = await fetch(apiUrl, {
                         method: "POST",
                         headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify({ message: message, language: currentLang, recaptcha_token: recaptchaToken })
+                        body: JSON.stringify({ message: message, language: currentLang, history: chatTurns, recaptcha_token: recaptchaToken })
                     });
                     const data = await response.json(); hideTypingIndicator();
-                    if (response.ok) { 
-                        appendMessage("ai", data.response, lastUserMessage); // Gửi kèm lastUserMessage
-                    } 
+                    if (response.ok) {
+                        appendMessage("ai", data.response, lastUserMessage, data.itinerary || null); // Gửi kèm lastUserMessage
+                        pushTurn("user", message);
+                        pushTurn("assistant", data.itinerary ? `${data.response}\n${itineraryToText(data.itinerary)}` : data.response);
+                    }  
                     else { appendMessage("ai", apiErrorMessage(response.status, data)); }
                 } catch (error) {
                     hideTypingIndicator(); appendMessage("ai", i18n[currentLang].errorConn);
@@ -626,6 +780,12 @@
                     closeFeedbackModal();
                 }
             }
+
+            document.querySelectorAll(".quick-chip").forEach((chip) => chip.addEventListener("click", () => {
+                if (isSending) return;
+                userInput.value = i18n[currentLang][chip.dataset.promptKey];
+                chatForm.requestSubmit();
+            }));
 
             updateGlobalLanguage(); initChat();
 

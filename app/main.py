@@ -13,6 +13,7 @@ from pydantic import BaseModel, Field
 
 from . import config, security
 from .gemini import GeminiError, gemini_generate
+from .itinerary import extract_itinerary
 from .prompt import SYSTEM_PROMPT
 from .tools import TOOL_DECLARATIONS, TOOL_IMPL, norm
 
@@ -119,7 +120,7 @@ async def run_chat(contents: list[dict[str, Any]]) -> tuple[dict, bool]:
             body: dict[str, Any] = {
                 "systemInstruction": {"parts": [{"text": SYSTEM_PROMPT}]},
                 "contents": contents,
-                "generationConfig": {"temperature": 0.3},
+                "generationConfig": {"temperature": 0.3, "maxOutputTokens": 8192},  # lịch trình dài hơn câu trả lời thường
             }
             if round_no < config.MAX_TOOL_ROUNDS:  # vòng cuối: bắt buộc trả lời bằng chữ
                 body["tools"] = [{"functionDeclarations": TOOL_DECLARATIONS}]
@@ -137,6 +138,12 @@ async def run_chat(contents: list[dict[str, Any]]) -> tuple[dict, bool]:
                 text = "".join(p.get("text", "") for p in parts if not p.get("thought")).strip()
                 if not text:
                     return {"response": "Xin lỗi, tôi chưa có thông tin về vấn đề này trong cơ sở dữ liệu.", "tools_used": tools_used}, False
+                text, itinerary = extract_itinerary(text)
+                if itinerary:
+                    return {"response": text, "itinerary": itinerary, "tools_used": tools_used}, True
+                if "```itinerary" in text:  # khối bị cắt (MAX_TOKENS) hoặc JSON hỏng: không hiện JSON thô
+                    text = text.split("```itinerary")[0].strip() + "\n\nXin lỗi, lịch trình chưa tạo xong. Bạn thử hỏi lại hoặc rút ngắn số ngày nhé."
+                    return {"response": text.strip(), "tools_used": tools_used}, False
                 return {"response": text, "tools_used": tools_used}, True
 
             contents.append(content)  # giữ nguyên parts (kể cả thought signature)
