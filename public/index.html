@@ -84,8 +84,6 @@
             .chat-bubble-ai { background-color: #ffffff; border: 1px solid #e2e8f0; color: #334155; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02); }
             .chat-bubble-user { background-color: var(--forest); color: #ffffff; box-shadow: 0 2px 4px rgba(20, 83, 45, 0.15); }
 
-            /* Nền hội thoại giữ đơn giản để chữ dễ đọc; ảnh địa phương dùng ở thẻ chào đầu phiên */
-            #bg-slider { opacity: 0.07; filter: blur(3px); }
             
             /* CSS Nút Feedback */
             .feedback-btn { color: #94a3b8; transition: all 0.2s; }
@@ -120,13 +118,13 @@
                 </button>
                 <!-- Poster tuyển sinh dạng dọc (2:3): cột ảnh rộng theo chiều cao, không còn khoảng trống hai bên -->
                 <div class="relative w-full md:w-auto md:h-full bg-slate-100 flex items-center justify-center flex-none p-2 md:p-4">
-                    <img src="resource/tuyensinh.jpg" alt="Thông báo tuyển sinh Trường Cao đẳng Cà Mau 2026" class="h-[42dvh] md:h-full w-auto max-w-full aspect-[2/3] object-contain rounded-lg drop-shadow-xl" />
+                    <img src="resource/tuyensinh.webp" alt="Thông báo tuyển sinh Trường Cao đẳng Cà Mau 2026" class="h-[42dvh] md:h-full w-auto max-w-full aspect-[2/3] object-contain rounded-lg drop-shadow-xl" />
                 </div>
                 <div class="w-full md:flex-1 md:min-w-[18rem] p-6 md:p-8 bg-white flex flex-col md:h-full md:overflow-y-auto">
                     <div class="mb-auto">
                         <span class="text-[10px] bg-yellow-500 text-yellow-950 px-2 py-0.5 rounded font-bold uppercase tracking-wider mb-3 inline-block">Tài trợ nổi bật</span>
                         <div class="flex items-center gap-3 mb-4">
-                            <img src="resource/icon/logo-cmco-circle.png" alt="Logo Trường Cao đẳng Cà Mau" class="w-12 h-12 md:w-14 md:h-14 rounded-full bg-white flex-none" />
+                            <img src="resource/icon/logo-cmco-circle.webp" alt="Logo Trường Cao đẳng Cà Mau" class="w-12 h-12 md:w-14 md:h-14 rounded-full bg-white flex-none" />
                             <h3 id="welcome-ad-title" class="text-2xl md:text-3xl font-bold font-space leading-tight text-slate-900">Trường Cao đẳng Cà Mau</h3>
                         </div>
                         <p class="text-slate-600 mb-6 text-sm md:text-base leading-relaxed text-justify">Tuyển Sinh 2026 với nhiều ưu đãi học phí. Cam kết giới thiệu việc làm sau khi tốt nghiệp. Môi trường học tập năng động và sáng tạo.</p>
@@ -194,7 +192,6 @@
             <main class="flex-1 min-w-0 max-w-5xl py-3 md:py-5 flex flex-col overflow-hidden min-h-0">
                 <section class="chat-panel bg-white border border-slate-200 flex-1 rounded-xl shadow-sm overflow-hidden flex flex-col relative h-full min-h-0">
                     <div class="chat-body relative flex-1 overflow-hidden flex flex-col min-h-0 bg-slate-50/50">
-                        <div id="bg-slider" class="absolute inset-0 z-0 bg-cover bg-center transition-opacity duration-1000 ease-in-out" style="background-image: url(&quot;resource/muicamau1.jpg&quot;);"></div>
                         <div id="chat-box" class="relative z-10 flex-1 p-4 md:p-5 overflow-y-auto space-y-6 scroll-smooth"></div>
                     </div>
 
@@ -480,11 +477,11 @@
             if (modalBackdrop) modalBackdrop.addEventListener("click", closeModal);
 
             const adsData = [
-                { img: "resource/tuyensinh.jpg", portrait: true, logo: "resource/icon/logo-cmco-circle.png", link: "https://cmco.edu.vn/pages/dang-ky-xet-tuyen.html", vi: { title: "Trường Cao đẳng Cà Mau", desc: "Tuyển sinh 2026. Môi trường năng động, học phí hợp lý.", btnText: "Xem Tuyển Sinh" }, en: { title: "Ca Mau College", desc: "2026 Admissions. Dynamic environment, reasonable tuition.", btnText: "View Admissions" } },
-                { img: "resource/mup.jpg", link: "#", vi: { title: "#Múp Food & Drink", desc: "Không gian siêu chill, đồ uống cực đã.", btnText: "Đến Ngay" }, en: { title: "#Múp Food & Drink", desc: "Super chill space, amazing drinks.", btnText: "Come Now" } },
-                { img: "resource/banhbaohihao.jpg", link: "#", vi: { title: "#Bánh Bao Hỉ Hảo", desc: "Thưởng thức vị bánh bao kết hợp giữa truyền thống và hiện đại.", btnText: "Mua Ngay" }, en: { title: "#Hỉ Hảo Steamed Buns", desc: "Enjoy the blend of traditional and modern flavors.", btnText: "Buy Now" } },
-                { img: "resource/nhahanghoangho.jpg", link: "#", vi: { title: "#Nhà Hàng Hoàng Hổ", desc: "Điểm đến ẩm thực nổi bật với hương vị đậm đà.", btnText: "Đến Ngay" }, en: { title: "#Hoàng Hổ Restaurant", desc: "A standout culinary destination with rich flavors.", btnText: "Come Now" } },
-                { img: "resource/tiemtratieuho.jpg", link: "#", vi: { title: "#Tiệm Trà Tiểu Hồ", desc: "Trà sữa thơm ngon, không gian ấm cúng.", btnText: "Đến Ngay" }, en: { title: "#Tiểu Hồ Tea Shop", desc: "Delicious bubble tea and cozy atmosphere.", btnText: "Come Now" } }
+                { img: "resource/tuyensinh.webp", portrait: true, logo: "resource/icon/logo-cmco-circle.webp", link: "https://cmco.edu.vn/pages/dang-ky-xet-tuyen.html", vi: { title: "Trường Cao đẳng Cà Mau", desc: "Tuyển sinh 2026. Môi trường năng động, học phí hợp lý.", btnText: "Xem Tuyển Sinh" }, en: { title: "Ca Mau College", desc: "2026 Admissions. Dynamic environment, reasonable tuition.", btnText: "View Admissions" } },
+                { img: "resource/mup.webp", link: "#", vi: { title: "#Múp Food & Drink", desc: "Không gian siêu chill, đồ uống cực đã.", btnText: "Đến Ngay" }, en: { title: "#Múp Food & Drink", desc: "Super chill space, amazing drinks.", btnText: "Come Now" } },
+                { img: "resource/banhbaohihao.webp", link: "#", vi: { title: "#Bánh Bao Hỉ Hảo", desc: "Thưởng thức vị bánh bao kết hợp giữa truyền thống và hiện đại.", btnText: "Mua Ngay" }, en: { title: "#Hỉ Hảo Steamed Buns", desc: "Enjoy the blend of traditional and modern flavors.", btnText: "Buy Now" } },
+                { img: "resource/nhahanghoangho.webp", link: "#", vi: { title: "#Nhà Hàng Hoàng Hổ", desc: "Điểm đến ẩm thực nổi bật với hương vị đậm đà.", btnText: "Đến Ngay" }, en: { title: "#Hoàng Hổ Restaurant", desc: "A standout culinary destination with rich flavors.", btnText: "Come Now" } },
+                { img: "resource/tiemtratieuho.webp", link: "#", vi: { title: "#Tiệm Trà Tiểu Hồ", desc: "Trà sữa thơm ngon, không gian ấm cúng.", btnText: "Đến Ngay" }, en: { title: "#Tiểu Hồ Tea Shop", desc: "Delicious bubble tea and cozy atmosphere.", btnText: "Come Now" } }
             ];
 
             // Banner tài trợ: desktop dùng một cột phải tự cuộn; dưới 1024px dùng dải mỏng + thẻ trong luồng chat.
@@ -607,7 +604,7 @@
                 const t = i18n[currentLang]; const el = document.createElement("div");
                 el.className = "relative overflow-hidden rounded-2xl h-32 md:h-40 shadow-sm";
                 el.innerHTML = `
-                <img src="resource/muicamau2.jpg" alt="" class="absolute inset-0 w-full h-full object-cover" />
+                <img src="resource/hero-dat-mui-1600.webp" alt="" class="absolute inset-0 w-full h-full object-cover" />
                 <div class="absolute inset-0 bg-gradient-to-r from-emerald-950/80 via-emerald-900/50 to-transparent"></div>
                 <div class="relative h-full flex flex-col justify-end p-4 md:p-5 text-white">
                     <div class="font-space font-bold text-lg md:text-2xl leading-tight">${escapeHTML(t.heroTitle)}</div>
@@ -676,17 +673,6 @@
 
             if (document.body.contains(sponsorStrip)) startStrip();
 
-            const sceneryImages = ["resource/muicamau1.jpg", "resource/muicamau2.jpg", "resource/muicamau3.jpg"];
-            let currentSceneryIndex = 0; const bgSlider = document.getElementById("bg-slider");
-            sceneryImages.forEach((src) => { const img = new Image(); img.src = src; });
-            setInterval(() => {
-                bgSlider.style.opacity = "0";
-                setTimeout(() => {
-                    currentSceneryIndex = (currentSceneryIndex + 1) % sceneryImages.length;
-                    bgSlider.style.backgroundImage = `url('${sceneryImages[currentSceneryIndex]}')`;
-                    bgSlider.style.opacity = "0.15";
-                }, 1000);
-            }, 8000);
 
             const chatForm = document.getElementById("chat-form"); const userInput = document.getElementById("user-input"); const chatBox = document.getElementById("chat-box");
             const langBtn = document.getElementById("lang-btn"); const resetBtn = document.getElementById("reset-btn");

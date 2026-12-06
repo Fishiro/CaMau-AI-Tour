@@ -32,7 +32,6 @@ html[data-theme] body { color: #e8e2d0; background:
         url("resource/decor/bg-rung-ngap-man-960.webp") center / cover no-repeat, #0d2219; }
 }
 html[data-theme] h1, html[data-theme] h2, html[data-theme] h3, html[data-theme] .font-space { font-family: "Be Vietnam Pro", "Plus Jakarta Sans", sans-serif; letter-spacing: -.01em; }
-html[data-theme] #bg-slider { opacity: 0 !important; }
 /* Hai thanh nằm trên cùng (trên lớp cành) và có nền đặc để không nhìn xuyên thấy cuống cành */
 html[data-theme] .app-header, html[data-theme] .app-footer { position: relative; z-index: 60; backdrop-filter: none; }
 html[data-theme] .app-header { background: #0a1d15; border-bottom: 1px solid rgba(212, 166, 74, .35); box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
