@@ -1,5 +1,5 @@
 /* Cành tràm trang trí quanh khung chat; rê chuột lại gần thì tán lá xoè nhẹ ra.
-   Kèm bộ chọn bản A/B/C khi đang xem thử. Chỉ chạy khi <html> có data-theme khớp một bố cục bên dưới. */
+   Chỉ chạy khi <html> có data-theme khớp một bố cục bên dưới. */
 (function () {
     // 2 biến thể cành tràm (WebP nền trong, đã khử viền màu): cuống ở mép trái, cành vươn sang phải.
     // ar = cao/rộng, (ox, oy) = vị trí cuống theo tỉ lệ ảnh, dir = hướng cành gốc (0 = lên, theo chiều kim đồng hồ).
@@ -14,20 +14,10 @@
     // cành = [biến thể, hướng cành (0 = lên, dương = theo chiều kim đồng hồ), rộng px]; hướng âm thì dùng bản lật gương
     const TOP = [".app-header", 1, -16], BOTTOM = [".app-footer", 0, 16];
     const LAYOUTS = {
-        // A · Bảng gỗ: cành rủ từ dưới thanh trên cùng xuống góc phải khung, cành vươn từ dưới footer lên khoảng trống bên trái
-        a: [
-            { x: [".chat-panel", 0.94, 0], y: TOP, minW: 768, leaves: [["t1", -158, 280], ["t2", -132, 230]] },
-            { x: [".chat-panel", 0, -10], y: BOTTOM, minW: 768, leaves: [["t2", -22, 260], ["t1", -52, 210]] },
-        ],
-        // B · Kính rừng: cành rủ xuống phần ảnh bên phải thẻ chào (không che chữ), quạt cành vươn từ footer lên khoảng trống bên trái
-        b: [
+        // Cành rủ xuống phần ảnh bên phải thẻ chào (không che chữ), quạt 3 cành vươn từ footer lên khoảng trống bên trái
+        c: [
             { x: [".chat-panel", 0.97, 0], y: TOP, minW: 768, leaves: [["t2", -150, 270], ["t1", -122, 215]] },
             { x: [".chat-panel", 0, -10], y: BOTTOM, minW: 768, leaves: [["t1", -14, 240], ["t2", -40, 270], ["t1", -66, 200]] },
-        ],
-        // C · Sàn gỗ: hai cành rủ xuống từ dưới thanh gỗ: bên trái rủ ra ngoài mép khung, bên phải rủ xuống phần ảnh thẻ chào
-        c: [
-            { x: [".chat-panel", 0, -8], y: TOP, minW: 1280, leaves: [["t1", -160, 260], ["t2", -136, 210]] },
-            { x: [".chat-panel", 0.9, 0], y: TOP, minW: 768, leaves: [["t1", -160, 270], ["t2", -134, 215]] },
         ],
     };
     const SPREAD = 10;   // độ xoè tối đa (độ)
@@ -112,22 +102,5 @@
     let resizeTimer;
     window.addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(place, 120); });
 
-    // ---------- Bộ chọn bản A/B/C (xem thử) ----------
-    function setTheme(t) {
-        root.dataset.theme = t;
-        try { localStorage.setItem("designTheme", t); } catch (e) {}
-        document.querySelectorAll("#design-switcher button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.t === t)));
-        build();
-        window.dispatchEvent(new Event("resize")); // cột tài trợ tính lại số thẻ vừa khung
-    }
-    function switcher() {
-        const bar = document.createElement("div");
-        bar.id = "design-switcher";
-        bar.innerHTML = `<span>Bản thiết kế</span>` + ["a", "b", "c"]
-            .map((t) => `<button type="button" data-t="${t}" aria-pressed="${root.dataset.theme === t}">${t.toUpperCase()}</button>`).join("");
-        bar.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) setTheme(b.dataset.t); });
-        document.body.appendChild(bar);
-    }
-
-    window.addEventListener("load", () => { switcher(); build(); setTimeout(place, 300); });
+    window.addEventListener("load", () => { build(); setTimeout(place, 300); });
 })();

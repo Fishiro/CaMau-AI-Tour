@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="vi" data-theme="a">
+<html lang="vi" data-theme="c">
     <head>
         <meta charset="UTF-8" /> 
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,15 +9,6 @@
         <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js" integrity="sha384-+VfUPEb0PdtChMwmBcBmykRMDd+v6D/oFmB3rZM/puCMDYcIvF968OimRh4KQY9a" crossorigin="anonymous"></script>
         <link rel="icon" type="image/x-icon" href="resource/icon/crab.ico" />
         <link rel="apple-touch-icon" href="resource/icon/crab_icon.png" />
-        <!-- Xem thử bản thiết kế A/B/C: ?theme=a|b|c (nhớ lựa chọn trên trình duyệt này) -->
-        <script>
-            (function () {
-                try {
-                    var q = new URLSearchParams(location.search).get("theme"), t = q || localStorage.getItem("designTheme");
-                    if (/^[abc]$/.test(t || "")) { document.documentElement.dataset.theme = t; localStorage.setItem("designTheme", t); }
-                } catch (e) {}
-            })();
-        </script>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700&display=swap" />
         <link rel="stylesheet" href="themes.css" />
@@ -43,6 +34,12 @@
             :focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; border-radius: 6px; }
             /* Cột tài trợ: không hiện thanh cuộn (số thẻ vừa khung, phần dư được xoay vòng) */
             .rail-list, .no-scrollbar { scrollbar-width: none; }
+            /* Cột tài trợ desktop: cuộn có điểm khớp từng thẻ, mép dưới mờ dần để thẻ kế tiếp lấp ló (báo còn nội dung) */
+            .rail-scroll { scroll-snap-type: y mandatory; overscroll-behavior: contain; cursor: grab; user-select: none; }
+            .rail-scroll.rail-looping { -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 72px), transparent);
+                mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 72px), transparent); }
+            .rail-scroll > * { scroll-snap-align: start; }
+            .rail-scroll.dragging { cursor: grabbing; scroll-snap-type: none; }
             .rail-list::-webkit-scrollbar, .no-scrollbar::-webkit-scrollbar { display: none; }
             h1, h2, h3, h4, .font-space { font-family: "Space Grotesk", sans-serif; }
 
@@ -194,7 +191,6 @@
 
             <!-- Lưới: [banner trái ≥1536px] [khung chat] [banner phải ≥1024px]; banner nằm trong lưới nên không bao giờ đè lên chat -->
             <div class="flex-1 min-h-0 w-full flex justify-center gap-6 px-3 md:px-5 relative z-10">
-            <aside id="rail-left" class="hidden 2xl:flex flex-col w-[240px] flex-none py-5" aria-label="Tài trợ" data-i18n-aria="adTag"><div class="rail-list relative flex-1 min-h-0 overflow-hidden flex flex-col gap-3"></div></aside>
             <main class="flex-1 min-w-0 max-w-5xl py-3 md:py-5 flex flex-col overflow-hidden min-h-0">
                 <section class="chat-panel bg-white border border-slate-200 flex-1 rounded-xl shadow-sm overflow-hidden flex flex-col relative h-full min-h-0">
                     <div class="chat-body relative flex-1 overflow-hidden flex flex-col min-h-0 bg-slate-50/50">
@@ -219,8 +215,8 @@
                     </div>
                 </section>
             </main>
-            <aside id="rail-right" class="hidden lg:flex flex-col gap-3 w-[220px] xl:w-[240px] flex-none py-5" aria-label="Tài trợ" data-i18n-aria="adTag">
-                <div class="rail-list relative flex-1 min-h-0 overflow-hidden flex flex-col gap-3"></div>
+            <aside id="rail-right" class="hidden lg:flex flex-col gap-3 w-[230px] xl:w-[250px] 2xl:w-[270px] flex-none py-5" aria-label="Tài trợ" data-i18n-aria="adTag">
+                <div class="rail-list rail-scroll relative flex-1 min-h-0 overflow-y-auto flex flex-col gap-3"></div>
                 <button type="button" onclick="openModal()" class="flex-none flex items-center justify-center gap-1.5 text-xs font-semibold text-emerald-800 border border-dashed border-emerald-300 rounded-lg py-2 hover:bg-emerald-50 transition-colors">
                     <span aria-hidden="true">＋</span><span data-i18n="adPlace">Đặt Quảng Cáo</span>
                 </button>
@@ -484,15 +480,14 @@
             if (modalBackdrop) modalBackdrop.addEventListener("click", closeModal);
 
             const adsData = [
-                { img: "resource/tuyensinh.jpg", portrait: true, rail: "left", logo: "resource/icon/logo-cmco-circle.png", link: "https://cmco.edu.vn/pages/dang-ky-xet-tuyen.html", vi: { title: "Trường Cao đẳng Cà Mau", desc: "Tuyển sinh 2026. Môi trường năng động, học phí hợp lý.", btnText: "Xem Tuyển Sinh" }, en: { title: "Ca Mau College", desc: "2026 Admissions. Dynamic environment, reasonable tuition.", btnText: "View Admissions" } },
-                { img: "resource/mup.jpg", rail: "right", link: "#", vi: { title: "#Múp Food & Drink", desc: "Không gian siêu chill, đồ uống cực đã.", btnText: "Đến Ngay" }, en: { title: "#Múp Food & Drink", desc: "Super chill space, amazing drinks.", btnText: "Come Now" } },
-                { img: "resource/banhbaohihao.jpg", rail: "right", link: "#", vi: { title: "#Bánh Bao Hỉ Hảo", desc: "Thưởng thức vị bánh bao kết hợp giữa truyền thống và hiện đại.", btnText: "Mua Ngay" }, en: { title: "#Hỉ Hảo Steamed Buns", desc: "Enjoy the blend of traditional and modern flavors.", btnText: "Buy Now" } },
-                { img: "resource/nhahanghoangho.jpg", rail: "right", link: "#", vi: { title: "#Nhà Hàng Hoàng Hổ", desc: "Điểm đến ẩm thực nổi bật với hương vị đậm đà.", btnText: "Đến Ngay" }, en: { title: "#Hoàng Hổ Restaurant", desc: "A standout culinary destination with rich flavors.", btnText: "Come Now" } },
-                { img: "resource/tiemtratieuho.jpg", rail: "left", link: "#", vi: { title: "#Tiệm Trà Tiểu Hồ", desc: "Trà sữa thơm ngon, không gian ấm cúng.", btnText: "Đến Ngay" }, en: { title: "#Tiểu Hồ Tea Shop", desc: "Delicious bubble tea and cozy atmosphere.", btnText: "Come Now" } }
+                { img: "resource/tuyensinh.jpg", portrait: true, logo: "resource/icon/logo-cmco-circle.png", link: "https://cmco.edu.vn/pages/dang-ky-xet-tuyen.html", vi: { title: "Trường Cao đẳng Cà Mau", desc: "Tuyển sinh 2026. Môi trường năng động, học phí hợp lý.", btnText: "Xem Tuyển Sinh" }, en: { title: "Ca Mau College", desc: "2026 Admissions. Dynamic environment, reasonable tuition.", btnText: "View Admissions" } },
+                { img: "resource/mup.jpg", link: "#", vi: { title: "#Múp Food & Drink", desc: "Không gian siêu chill, đồ uống cực đã.", btnText: "Đến Ngay" }, en: { title: "#Múp Food & Drink", desc: "Super chill space, amazing drinks.", btnText: "Come Now" } },
+                { img: "resource/banhbaohihao.jpg", link: "#", vi: { title: "#Bánh Bao Hỉ Hảo", desc: "Thưởng thức vị bánh bao kết hợp giữa truyền thống và hiện đại.", btnText: "Mua Ngay" }, en: { title: "#Hỉ Hảo Steamed Buns", desc: "Enjoy the blend of traditional and modern flavors.", btnText: "Buy Now" } },
+                { img: "resource/nhahanghoangho.jpg", link: "#", vi: { title: "#Nhà Hàng Hoàng Hổ", desc: "Điểm đến ẩm thực nổi bật với hương vị đậm đà.", btnText: "Đến Ngay" }, en: { title: "#Hoàng Hổ Restaurant", desc: "A standout culinary destination with rich flavors.", btnText: "Come Now" } },
+                { img: "resource/tiemtratieuho.jpg", link: "#", vi: { title: "#Tiệm Trà Tiểu Hồ", desc: "Trà sữa thơm ngon, không gian ấm cúng.", btnText: "Đến Ngay" }, en: { title: "#Tiểu Hồ Tea Shop", desc: "Delicious bubble tea and cozy atmosphere.", btnText: "Come Now" } }
             ];
 
-            // rail: cột hiển thị ở màn hình ≥1536px. Ở 1024–1535px chỉ có cột phải nên cột phải chứa đủ mọi banner
-            // (banner thuộc cột trái được ẩn khỏi cột phải từ 2xl). Dưới 1024px: dải mỏng + thẻ trong luồng chat.
+            // Banner tài trợ: desktop dùng một cột phải tự cuộn; dưới 1024px dùng dải mỏng + thẻ trong luồng chat.
             const adTitleOf = (data) => ((data[currentLang] || {}).title || "").replace(/^#/, "");
 
             // Thẻ tỉ lệ cố định (dọc 3:4, ngang 4:3) để biết trước chiều cao, nhờ đó tính được số thẻ vừa khung mà không cần thanh cuộn
@@ -501,7 +496,7 @@
                 return `
                 <button type="button" data-sponsor="${index}" class="group w-full text-left bg-white/90 rounded-xl border border-slate-200 overflow-hidden hover:border-slate-300 hover:shadow-md transition-all cursor-zoom-in flex-none fade-transition">
                     <div class="relative bg-slate-100">
-                        <img src="${escapeHTML(data.img)}" alt="${escapeHTML(title)}" class="w-full ${data.portrait ? "aspect-[3/4] object-cover object-top" : "aspect-[4/3] object-cover"} opacity-90 group-hover:opacity-100 transition-opacity" />
+                        <img src="${escapeHTML(data.img)}" alt="${escapeHTML(title)}" draggable="false" class="w-full ${data.portrait ? "aspect-[3/4] object-cover object-top" : "aspect-[4/3] object-cover"} opacity-90 group-hover:opacity-100 transition-opacity" />
                         <span class="absolute top-2 left-2 text-[10px] font-bold uppercase tracking-wider bg-white/90 text-slate-600 px-1.5 py-0.5 rounded">${escapeHTML(t.adTag)}</span>
                     </div>
                     <div class="rail-card-title px-2.5 py-2 flex items-center gap-2">
@@ -511,43 +506,74 @@
                 </button>`;
             }
 
-            const railOffset = { left: 0, right: 0 };
-            const is2xl = () => window.matchMedia("(min-width: 1536px)").matches;
-            function railItems(side) {
-                const all = adsData.map((_, i) => i);
-                if (side === "left") return all.filter((i) => adsData[i].rail === "left");
-                return is2xl() ? all.filter((i) => adsData[i].rail !== "left") : all; // 1024–1535px: cột phải chứa đủ
-            }
-            function renderRail(side) {
-                const list = document.querySelector(`#rail-${side} .rail-list`);
-                if (!list || !list.offsetParent) return 0; // cột đang ẩn ở cỡ màn hình này
-                const items = railItems(side); const n = items.length;
-                const order = items.map((_, k) => items[(k + railOffset[side]) % n]);
-                list.innerHTML = order.map((i) => sponsorCardHTML(adsData[i], i)).join("");
-                // Ẩn thẻ không vừa khung (từ thẻ tràn đầu tiên trở đi); luôn giữ ít nhất 1 thẻ
-                let overflow = false;
-                Array.from(list.children).forEach((el, k) => {
-                    if (!overflow && k > 0 && el.offsetTop + el.offsetHeight > list.clientHeight) overflow = true;
-                    el.classList.toggle("hidden", overflow);
-                });
-                return n - list.querySelectorAll(":scope > :not(.hidden)").length; // số thẻ còn chờ xoay vòng
-            }
-            // Hết chỗ thì xoay vòng nhanh (4,5 giây/lượt) để mọi nhà tài trợ đều được hiện; tạm dừng khi rê chuột vào cột để khách kịp bấm
-            let railTimer; let railHover = false; const railHidden = { left: 0, right: 0 };
-            document.querySelectorAll("#rail-left, #rail-right").forEach((el) => { el.addEventListener("mouseenter", () => (railHover = true)); el.addEventListener("mouseleave", () => (railHover = false)); });
+            // Cột tài trợ (desktop): mọi banner trong một cột phải, cứ RAIL_STEP_MS lại trượt lên một thẻ, vòng lặp liền mạch.
+            // Người dùng lăn chuột hoặc kéo để tự vuốt, thả ra thì khớp vào thẻ gần nhất; tạm dừng khi rê chuột và một lúc sau tương tác.
+            const railList = document.querySelector("#rail-right .rail-list");
+            const RAIL_STEP_MS = 3500, RAIL_IDLE_MS = 5000;
+            const railReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            let railLooping = false, railHover = false, railDrag = null, railJustDragged = false, railPausedUntil = 0;
+            // Chiều dài một vòng (= vị trí bản sao đầu tiên); đo lại mỗi lần dùng vì bố cục có thể đổi sau khi dựng (phông chữ, ảnh)
+            const railLoopH = () => (railLooping ? railList.children[adsData.length].offsetTop - railList.children[0].offsetTop : 0);
+
             function renderSponsors() {
-                railHidden.left = renderRail("left"); railHidden.right = renderRail("right");
-                clearInterval(railTimer);
-                if (railHidden.left + railHidden.right > 0) railTimer = setInterval(() => { if (!railHover) rotateRails(); }, 4500);
+                const cards = adsData.map((d, i) => sponsorCardHTML(d, i)).join("");
+                railList.innerHTML = cards;
+                railList.scrollTop = 0;
+                railLooping = false;
+                // Chỉ nhân đôi (để cuộn vòng) khi số thẻ dài hơn khung; đủ chỗ thì đứng yên
+                if (railList.offsetParent && railList.scrollHeight > railList.clientHeight + 4) {
+                    railList.insertAdjacentHTML("beforeend", cards);
+                    Array.from(railList.children).slice(adsData.length).forEach((b) => { b.setAttribute("aria-hidden", "true"); b.tabIndex = -1; });
+                    railLooping = true;
+                }
+                railList.classList.toggle("rail-looping", railLooping);
                 showStripItem(stripIndex);
             }
-            function rotateRails() {
-                const sides = ["left", "right"].filter((side) => railHidden[side] > 0); // cột đã đủ chỗ thì giữ nguyên
-                sides.forEach((side) => document.querySelectorAll(`#rail-${side} .rail-list > button`).forEach((el) => (el.style.opacity = 0)));
-                setTimeout(() => {
-                    sides.forEach((side) => { railOffset[side] = (railOffset[side] + 1) % railItems(side).length; railHidden[side] = renderRail(side); });
-                }, 400);
+            // Đã cuộn hết bản đầu: nhảy ngược đúng một chiều dài danh sách (hai vị trí trông giống hệt nhau nên không thấy giật)
+            function railWrap() { const h = railLoopH(); if (h && railList.scrollTop >= h - 2) railList.scrollTop -= h; }
+            function railNearest() {
+                return Array.from(railList.children).reduce((a, c) => (Math.abs(c.offsetTop - railList.scrollTop) < Math.abs(a.offsetTop - railList.scrollTop) ? c : a));
             }
+            function railStep() {
+                if (!railLooping || railReduced || railHover || railDrag || document.hidden || Date.now() < railPausedUntil) return;
+                railWrap();
+                const next = Array.from(railList.children).find((c) => c.offsetTop > railList.scrollTop + 4);
+                if (next) railList.scrollTo({ top: next.offsetTop, behavior: "smooth" });
+            }
+            setInterval(railStep, RAIL_STEP_MS);
+            window.addEventListener("load", () => setTimeout(renderSponsors, 100)); // đo lại khi phông chữ và ảnh đã tải xong
+
+            const railPause = () => (railPausedUntil = Date.now() + RAIL_IDLE_MS);
+            railList.addEventListener("mouseenter", () => (railHover = true));
+            railList.addEventListener("mouseleave", () => { railHover = false; railPause(); });
+            railList.addEventListener("wheel", railPause, { passive: true });
+            let railScrollEnd;
+            railList.addEventListener("scroll", () => { clearTimeout(railScrollEnd); railScrollEnd = setTimeout(() => { if (!railDrag) railWrap(); }, 160); }, { passive: true });
+            // Kéo bằng chuột: tắt khớp trong lúc kéo, thả ra thì trượt về thẻ gần nhất
+            railList.addEventListener("pointerdown", (e) => {
+                if (e.pointerType !== "mouse" || e.button !== 0) return;
+                railDrag = { y: e.clientY, top: railList.scrollTop, moved: false };
+            });
+            window.addEventListener("pointermove", (e) => {
+                if (!railDrag) return;
+                const dy = e.clientY - railDrag.y;
+                if (!railDrag.moved && Math.abs(dy) > 4) { railDrag.moved = true; railList.classList.add("dragging"); }
+                if (railDrag.moved) railList.scrollTop = railDrag.top - dy;
+            });
+            window.addEventListener("pointerup", () => {
+                if (!railDrag) return;
+                const moved = railDrag.moved;
+                railDrag = null;
+                railPause();
+                if (!moved) return;
+                railJustDragged = true;
+                setTimeout(() => (railJustDragged = false), 300);
+                railList.classList.remove("dragging");
+                railWrap();
+                railList.scrollTo({ top: railNearest().offsetTop, behavior: "smooth" });
+            });
+            // Vừa kéo xong thì cú bấm đó không mở popup quảng cáo
+            railList.addEventListener("click", (e) => { if (railJustDragged) { e.preventDefault(); e.stopPropagation(); railJustDragged = false; } }, true);
             let railResizeTimer;
             window.addEventListener("resize", () => { clearTimeout(railResizeTimer); railResizeTimer = setTimeout(renderSponsors, 200); });
 
