@@ -16,7 +16,7 @@
             @import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap");
 
             html { font-size: 104%; scroll-behavior: smooth; }
-            :root { --forest: #14532d; --forest-2: #166534; --water: #0f766e; --ivory: #f7f4ec; --warm: #d97706; }
+            :root { --forest: #1f4d36; --forest-2: #285f45; --water: #1f4d36; --ivory: #f7f4ec; --warm: #d97706; }
             body { font-family: "Plus Jakarta Sans", sans-serif; background-color: var(--ivory); color: #0f172a; }
             /* Nút chỉ có biểu tượng: vùng bấm 40px, chú giải hiện khi rê chuột hoặc focus bằng bàn phím */
             .icon-btn { height: 40px; min-width: 40px; padding: 0 10px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; border-radius: 10px; color: #334155; transition: background-color .2s, color .2s; }
@@ -48,7 +48,7 @@
             /* reCAPTCHA v3: ẩn huy hiệu nổi, thay bằng dòng ghi chú ở chân khung chat (đúng yêu cầu của Google) */
             .grecaptcha-badge { visibility: hidden !important; }
             .rc-note a { text-decoration: underline; text-underline-offset: 2px; transition: color .2s; }
-            .rc-note a:hover { color: #0d9488; }
+            .rc-note a:hover { color: #1f4d36; }
 
             ::-webkit-scrollbar { width: 6px; }
             ::-webkit-scrollbar-track { background: transparent; }
@@ -61,7 +61,7 @@
             .markdown-body ol { list-style-type: decimal; margin-left: 1.5em; margin-bottom: 0.75em; }
             .markdown-body strong { font-weight: 700; color: #0f172a; }
             .markdown-body em { font-style: italic; }
-            .markdown-body a { color: #0d9488; text-decoration: underline; }
+            .markdown-body a { color: #1f4d36; text-decoration: underline; }
 
             .typing-indicator span {
                 display: inline-block; width: 6px; height: 6px; background-color: currentColor;
@@ -84,7 +84,7 @@
             .btn-sponsor:hover { background-color: #fef08a; color: #a16207; }
 
             .chat-bubble-ai { background-color: #ffffff; border: 1px solid #e2e8f0; color: #334155; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02); }
-            .chat-bubble-user { background-color: var(--forest); color: #ffffff; box-shadow: 0 2px 4px rgba(20, 83, 45, 0.15); }
+            .chat-bubble-user { background-color: var(--forest); color: #ffffff; box-shadow: 0 2px 4px rgba(31, 77, 54, 0.15); }
 
             
             /* CSS Nút Feedback */
@@ -96,7 +96,7 @@
             .itin-day > summary::-webkit-details-marker { display: none; }
             .itin-day[open] .itin-chevron { transform: rotate(180deg); }
             .itin-timeline { position: relative; }
-            .itin-timeline::before { content: ""; position: absolute; left: calc(0.75rem + 1.125rem - 1px); top: 0.5rem; bottom: 0.5rem; width: 2px; background: #ccfbf1; }
+            .itin-timeline::before { content: ""; position: absolute; left: calc(0.75rem + 1.125rem - 1px); top: 0.5rem; bottom: 0.5rem; width: 2px; background: rgba(31, 77, 54, .22); }
             @media (min-width: 640px) { .itin-timeline::before { left: calc(1rem + 1.125rem - 1px); } }
 
             /* In/Lưu PDF: chỉ in bản sao của card trong #print-area */
@@ -136,7 +136,7 @@
                                 <h4 class="text-sm font-bold text-slate-900 font-space">Hợp Tác Quảng Cáo</h4>
                             </div>
                             <p class="text-xs text-slate-500 mb-2">Bạn muốn hiển thị thương hiệu của mình tại đây để tiếp cận hàng ngàn du khách?</p>
-                            <p class="text-sm"><strong class="text-slate-800">Liên hệ:</strong> <a href="mailto:contact@itsduqui.io.vn" class="text-teal-600 font-bold hover:underline">contact@itsduqui.io.vn</a></p>
+                            <p class="text-sm"><strong class="text-slate-800">Liên hệ:</strong> <a href="mailto:contact@itsduqui.io.vn" class="text-[#1f4d36] font-bold hover:underline">contact@itsduqui.io.vn</a></p>
                         </div>
                     </div>
                     <div class="flex flex-col gap-3 mt-6">
@@ -154,8 +154,8 @@
                 <div class="max-w-[1600px] mx-auto flex items-center justify-between gap-3">
                     <div class="flex items-center gap-2 md:gap-3 min-w-0">
                         <div class="relative flex-none">
-                            <img src="resource/icon/crab_icon.png" alt="" width="44" height="44" class="w-9 h-9 md:w-11 md:h-11 rounded-full bg-white border border-sky-100 shadow-sm object-contain p-0.5" />
-                            <span id="status-dot" class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-white rounded-full transition-colors duration-500" aria-hidden="true"></span>
+                            <img src="resource/icon/crab_icon.png" alt="" width="44" height="44" class="w-9 h-9 md:w-11 md:h-11 rounded-full bg-white border border-[#1f4d36]/20 shadow-sm object-contain p-0.5" />
+                            <span id="status-dot" class="absolute bottom-0 right-0 w-3 h-3 bg-[#1f4d36] border-2 border-white rounded-full transition-colors duration-500" aria-hidden="true"></span>
                         </div>
                         <div class="min-w-0">
                             <h1 class="font-space font-bold text-slate-900 text-[15px] md:text-xl leading-tight whitespace-nowrap" data-i18n="headerTitle">Cà Mau AI Tour</h1>
@@ -199,10 +199,10 @@
 
                     <div class="chat-input p-3 bg-white border-t border-slate-100 z-20 flex-none">
                         <div class="no-scrollbar max-w-4xl mx-auto mb-2 flex gap-2 overflow-x-auto" role="group" aria-label="Gợi ý câu hỏi">
-                            <button type="button" class="quick-chip flex-none text-xs font-semibold px-3 py-1.5 rounded-full border border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 transition-colors" data-i18n="chipItinerary" data-prompt-key="chipItineraryPrompt">🗺️ Lên lịch trình</button>
+                            <button type="button" class="quick-chip flex-none text-xs font-semibold px-3 py-1.5 rounded-full border border-[#1f4d36]/20 bg-[#1f4d36]/10 text-[#1f4d36] hover:bg-[#1f4d36]/10 transition-colors" data-i18n="chipItinerary" data-prompt-key="chipItineraryPrompt">🗺️ Lên lịch trình</button>
                             <button type="button" class="quick-chip flex-none text-xs font-semibold px-3 py-1.5 rounded-full border border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100 transition-colors" data-i18n="chipFood" data-prompt-key="chipFoodPrompt">🍲 Tìm món ngon</button>
-                            <button type="button" class="quick-chip flex-none text-xs font-semibold px-3 py-1.5 rounded-full border border-teal-200 bg-teal-50 text-teal-800 hover:bg-teal-100 transition-colors" data-i18n="chipNature" data-prompt-key="chipNaturePrompt">🌿 Rừng & thiên nhiên</button>
-                            <button type="button" class="quick-chip flex-none text-xs font-semibold px-3 py-1.5 rounded-full border border-sky-200 bg-sky-50 text-sky-800 hover:bg-sky-100 transition-colors" data-i18n="chipStay" data-prompt-key="chipStayPrompt">🏨 Tìm chỗ ở</button>
+                            <button type="button" class="quick-chip flex-none text-xs font-semibold px-3 py-1.5 rounded-full border border-[#1f4d36]/20 bg-[#1f4d36]/10 text-[#1f4d36] hover:bg-[#1f4d36]/10 transition-colors" data-i18n="chipNature" data-prompt-key="chipNaturePrompt">🌿 Rừng & thiên nhiên</button>
+                            <button type="button" class="quick-chip flex-none text-xs font-semibold px-3 py-1.5 rounded-full border border-[#1f4d36]/20 bg-[#1f4d36]/10 text-[#1f4d36] hover:bg-[#1f4d36]/10 transition-colors" data-i18n="chipStay" data-prompt-key="chipStayPrompt">🏨 Tìm chỗ ở</button>
                         </div>
                         <form id="chat-form" class="flex gap-3 max-w-4xl mx-auto relative">
                             <input type="text" id="user-input" aria-label="Câu hỏi của bạn" class="flex-1 bg-slate-50 border border-slate-200 pl-4 pr-12 py-2.5 focus:outline-none focus:ring-2 focus:ring-slate-900/10 focus:border-slate-400 text-slate-900 text-base rounded-xl transition-all" autocomplete="off" required />
@@ -216,7 +216,7 @@
             </main>
             <aside id="rail-right" class="hidden lg:flex flex-col gap-3 w-[230px] xl:w-[250px] 2xl:w-[270px] flex-none py-5" aria-label="Tài trợ" data-i18n-aria="adTag">
                 <div class="rail-list rail-scroll relative flex-1 min-h-0 overflow-y-auto flex flex-col gap-3"></div>
-                <button type="button" onclick="openModal()" class="flex-none flex items-center justify-center gap-1.5 text-xs font-semibold text-emerald-800 border border-dashed border-emerald-300 rounded-lg py-2 hover:bg-emerald-50 transition-colors">
+                <button type="button" onclick="openModal()" class="flex-none flex items-center justify-center gap-1.5 text-xs font-semibold text-[#1f4d36] border border-dashed border-[#1f4d36]/20 rounded-lg py-2 hover:bg-[#1f4d36]/10 transition-colors">
                     <span aria-hidden="true">＋</span><span data-i18n="adPlace">Đặt Quảng Cáo</span>
                 </button>
             </aside>
@@ -233,7 +233,7 @@
                         <span class="hidden md:inline text-slate-300">|</span>
                         <a href="https://cmco.edu.vn/pages/dang-ky-xet-tuyen.html" target="_blank" rel="noopener" class="hover:text-slate-900 transition-colors" data-i18n="ftLink2">Tuyển sinh</a>
                         <span class="hidden md:inline text-slate-300">|</span>
-                        <button onclick="openModal(); return false;" class="font-bold underline hover:text-teal-600 transition-colors" data-i18n="ftLink3">Liên hệ dự án</button>
+                        <button onclick="openModal(); return false;" class="font-bold underline hover:text-[#1f4d36] transition-colors" data-i18n="ftLink3">Liên hệ dự án</button>
                     </div>
                     <button type="button" onclick="openCredits()" class="hover:underline underline-offset-2" aria-label="Bản quyền &amp; ghi công" data-i18n-aria="crTitle" data-i18n="ftCopyright">&copy; 2026 Nguyễn Dư Quí.</button>
                 </div>
@@ -270,16 +270,16 @@
                 <div class="p-6 md:p-8 overflow-y-auto flex-1 custom-scrollbar">
                     <div class="mb-6 border-b border-slate-100 pb-4">
                         <h3 id="info-modal-title" class="text-2xl font-bold text-slate-900 font-space" data-i18n="mdTitle">Dự Án Phi Lợi Nhuận</h3>
-                        <p class="text-teal-600 font-medium mt-1" data-i18n="mdSubtitle">Cà Mau AI Tour</p>
+                        <p class="text-[#1f4d36] font-medium mt-1" data-i18n="mdSubtitle">Cà Mau AI Tour</p>
                     </div>
                     <div class="space-y-4 text-slate-600 bg-slate-50 p-5 rounded-xl border border-slate-100 text-sm">
                         <p><strong class="text-slate-900" data-i18n="mdDev">Nhà phát triển:</strong> <span data-i18n="mdDevName">Nguyễn Dư Quí</span></p>
                         <p><strong class="text-slate-900" data-i18n="mdID">Mã SV:</strong> CK2402A33</p>
-                        <p><strong class="text-slate-900">Email:</strong> <a href="mailto:contact@itsduqui.io.vn" class="text-teal-600 font-semibold hover:underline">contact@itsduqui.io.vn</a></p>
+                        <p><strong class="text-slate-900">Email:</strong> <a href="mailto:contact@itsduqui.io.vn" class="text-[#1f4d36] font-semibold hover:underline">contact@itsduqui.io.vn</a></p>
                     </div>
                     <div class="md:hidden flex flex-wrap gap-x-4 gap-y-2 mt-5 text-sm">
-                        <a href="https://cmco.edu.vn/" target="_blank" rel="noopener" class="text-emerald-800 font-semibold hover:underline" data-i18n="ftLink1">Trang chủ CMCC</a>
-                        <a href="https://cmco.edu.vn/pages/dang-ky-xet-tuyen.html" target="_blank" rel="noopener" class="text-emerald-800 font-semibold hover:underline" data-i18n="ftLink2">Tuyển sinh</a>
+                        <a href="https://cmco.edu.vn/" target="_blank" rel="noopener" class="text-[#1f4d36] font-semibold hover:underline" data-i18n="ftLink1">Trang chủ CMCC</a>
+                        <a href="https://cmco.edu.vn/pages/dang-ky-xet-tuyen.html" target="_blank" rel="noopener" class="text-[#1f4d36] font-semibold hover:underline" data-i18n="ftLink2">Tuyển sinh</a>
                         <span class="text-slate-400" data-i18n="ftCopyright">&copy; 2026 Nguyễn Dư Quí.</span>
                     </div>
                     <button type="button" onclick="openCredits()" class="text-xs text-slate-400 hover:text-slate-600 underline underline-offset-2 mt-4" data-i18n="crTitle">Bản quyền &amp; ghi công</button>
@@ -308,13 +308,13 @@
                     </section>
                     <section>
                         <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5" data-i18n="crFonts">Phông chữ</h4>
-                        <p>Be Vietnam Pro, Plus Jakarta Sans, Space Grotesk qua Google Fonts, giấy phép <a href="https://openfontlicense.org" class="text-emerald-800 underline underline-offset-2 hover:text-emerald-950" target="_blank" rel="noopener">SIL Open Font License 1.1</a>.</p>
+                        <p>Be Vietnam Pro, Plus Jakarta Sans, Space Grotesk qua Google Fonts, giấy phép <a href="https://openfontlicense.org" class="text-[#1f4d36] underline underline-offset-2 hover:text-[#1f4d36]" target="_blank" rel="noopener">SIL Open Font License 1.1</a>.</p>
                     </section>
                     <section>
                         <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5" data-i18n="crLibs">Thư viện &amp; dịch vụ</h4>
                         <ul class="space-y-1.5">
-                            <li><a href="https://tailwindcss.com" class="text-emerald-800 underline underline-offset-2 hover:text-emerald-950" target="_blank" rel="noopener">Tailwind CSS</a> (MIT), <a href="https://marked.js.org" class="text-emerald-800 underline underline-offset-2 hover:text-emerald-950" target="_blank" rel="noopener">marked</a> (MIT), <a href="https://github.com/cure53/DOMPurify" class="text-emerald-800 underline underline-offset-2 hover:text-emerald-950" target="_blank" rel="noopener">DOMPurify</a> (Apache-2.0 / MPL-2.0).</li>
-                            <li>Trả lời bằng AI: Google Gemini. Chống spam: Google reCAPTCHA, theo <a href="https://policies.google.com/privacy" class="text-emerald-800 underline underline-offset-2 hover:text-emerald-950" target="_blank" rel="noopener">Quyền riêng tư</a> và <a href="https://policies.google.com/terms" class="text-emerald-800 underline underline-offset-2 hover:text-emerald-950" target="_blank" rel="noopener">Điều khoản</a> của Google.</li>
+                            <li><a href="https://tailwindcss.com" class="text-[#1f4d36] underline underline-offset-2 hover:text-[#1f4d36]" target="_blank" rel="noopener">Tailwind CSS</a> (MIT), <a href="https://marked.js.org" class="text-[#1f4d36] underline underline-offset-2 hover:text-[#1f4d36]" target="_blank" rel="noopener">marked</a> (MIT), <a href="https://github.com/cure53/DOMPurify" class="text-[#1f4d36] underline underline-offset-2 hover:text-[#1f4d36]" target="_blank" rel="noopener">DOMPurify</a> (Apache-2.0 / MPL-2.0).</li>
+                            <li>Trả lời bằng AI: Google Gemini. Chống spam: Google reCAPTCHA, theo <a href="https://policies.google.com/privacy" class="text-[#1f4d36] underline underline-offset-2 hover:text-[#1f4d36]" target="_blank" rel="noopener">Quyền riêng tư</a> và <a href="https://policies.google.com/terms" class="text-[#1f4d36] underline underline-offset-2 hover:text-[#1f4d36]" target="_blank" rel="noopener">Điều khoản</a> của Google.</li>
                         </ul>
                     </section>
                     <section>
@@ -334,12 +334,12 @@
                     <h3 id="feedback-title" class="text-xl font-bold text-slate-900 font-space mb-2" data-i18n="fbTitle">Đánh giá câu trả lời</h3>
                     <p class="text-sm text-slate-500 mb-4" data-i18n="fbDesc">Ý kiến của bạn sẽ giúp AI của chúng tôi phục vụ du khách tốt hơn.</p>
                     
-                    <textarea id="feedback-text" rows="4" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent resize-none mb-4" placeholder="Nhập góp ý của bạn (không bắt buộc)..."></textarea>
+                    <textarea id="feedback-text" rows="4" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#1f4d36] focus:border-transparent resize-none mb-4" placeholder="Nhập góp ý của bạn (không bắt buộc)..."></textarea>
                     
                     <label class="flex items-start gap-3 cursor-pointer group mb-6">
                         <div class="relative flex items-center justify-center mt-0.5">
                             <input type="checkbox" id="feedback-consent" checked class="peer sr-only" />
-                            <div class="w-5 h-5 border-2 border-slate-300 rounded peer-checked:bg-teal-500 peer-checked:border-teal-500 transition-colors"></div>
+                            <div class="w-5 h-5 border-2 border-slate-300 rounded peer-checked:bg-[#1f4d36] peer-checked:border-[#1f4d36] transition-colors"></div>
                             <svg class="absolute w-3 h-3 text-white opacity-0 peer-checked:opacity-100 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
                         </div>
                         <span class="text-sm text-slate-600 select-none group-hover:text-slate-900 transition-colors" data-i18n="fbConsent">Tôi đồng ý gửi dữ liệu ẩn danh (gồm câu hỏi và câu trả lời này) về máy chủ để cải thiện dự án.</span>
@@ -347,7 +347,7 @@
 
                     <div class="flex gap-3">
                         <button onclick="closeFeedbackModal()" class="flex-1 btn-secondary hover-subtle py-2.5 rounded-xl font-bold text-sm" data-i18n="fbCancel">Hủy bỏ</button>
-                        <button onclick="submitFeedback()" class="flex-1 btn-primary hover-subtle py-2.5 rounded-xl font-bold text-sm bg-teal-600 border-teal-600 hover:bg-teal-700 hover:border-teal-700" id="btn-submit-fb" data-i18n="fbSubmit">Gửi Đánh Giá</button>
+                        <button onclick="submitFeedback()" class="flex-1 btn-primary hover-subtle py-2.5 rounded-xl font-bold text-sm bg-[#1f4d36] border-[#1f4d36] hover:bg-[#1f4d36] hover:border-[#1f4d36]" id="btn-submit-fb" data-i18n="fbSubmit">Gửi Đánh Giá</button>
                     </div>
                 </div>
             </div>
@@ -656,7 +656,7 @@
                 el.className = "relative overflow-hidden rounded-2xl h-32 md:h-40 shadow-sm";
                 el.innerHTML = HERO_IMAGES.map((src, i) =>
                     `<img src="${src}" alt="" class="hero-slide absolute inset-0 w-full h-full object-cover${i === 0 ? " is-active" : ""}" ${i ? 'loading="lazy"' : ""} />`).join("") + `
-                <div class="absolute inset-0 bg-gradient-to-r from-emerald-950/80 via-emerald-900/50 to-transparent"></div>
+                <div class="absolute inset-0 bg-gradient-to-r from-[#1f4d36]/85 via-[#1f4d36]/45 to-transparent"></div>
                 <div class="relative h-full flex flex-col justify-end p-4 md:p-5 text-white">
                     <div class="font-space font-bold text-lg md:text-2xl leading-tight">${escapeHTML(t.heroTitle)}</div>
                     <div class="text-xs md:text-sm opacity-90 mt-1">${escapeHTML(t.heroSub)}</div>
@@ -783,26 +783,26 @@
                 const days = it.ngay.map((d, i) => `
                     <details class="itin-day border-t border-slate-100" ${i === 0 ? "open" : ""}>
                         <summary class="flex items-center gap-3 px-3 sm:px-4 py-3 hover:bg-slate-50 transition-colors">
-                            <span class="flex-none text-xs font-bold uppercase tracking-wider bg-teal-600 text-white rounded-md px-2 py-1">${escapeHTML(t.itDay)} ${d.ngay}</span>
+                            <span class="flex-none text-xs font-bold uppercase tracking-wider bg-[#1f4d36] text-white rounded-md px-2 py-1">${escapeHTML(t.itDay)} ${d.ngay}</span>
                             <span class="flex-1 min-w-0 font-semibold text-slate-800 text-sm leading-snug">${escapeHTML(d.chu_de || "")}</span>
                             <svg class="itin-chevron w-4 h-4 text-slate-400 transition-transform flex-none" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
                         </summary>
                         <div class="itin-timeline px-3 sm:px-4 pb-4 space-y-3">
                             ${d.hoat_dong.map((a) => `
                             <div class="itin-act relative flex gap-3">
-                                <div class="relative z-10 flex-none w-9 h-9 rounded-full bg-white border-2 border-teal-200 flex items-center justify-center text-base">${ITIN_ICON[a.loai] || "📍"}</div>
+                                <div class="relative z-10 flex-none w-9 h-9 rounded-full bg-white border-2 border-[#1f4d36]/20 flex items-center justify-center text-base">${ITIN_ICON[a.loai] || "📍"}</div>
                                 <div class="flex-1 min-w-0 bg-slate-50 border border-slate-100 rounded-xl px-3 py-2.5">
-                                    <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-bold uppercase tracking-wider text-teal-700">
+                                    <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-bold uppercase tracking-wider text-[#1f4d36]">
                                         ${a.buoi ? `<span>${escapeHTML(t.itBuoi[a.buoi])}</span><span class="text-slate-300">•</span>` : ""}<span class="text-slate-500">${escapeHTML(t.itLoai[a.loai] || "")}</span>
                                     </div>
                                     <div class="font-semibold text-slate-900 text-[15px] leading-snug mt-0.5">${escapeHTML(a.ten)}
-                                        ${a.id ? `<span class="ml-1 align-middle text-[10px] font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded px-1.5 py-0.5">✓ ${escapeHTML(t.itSourceData)}</span>` : `<span class="ml-1 align-middle text-[10px] font-semibold text-violet-700 bg-violet-50 border border-violet-200 rounded px-1.5 py-0.5">✨ ${escapeHTML(t.itSourceAI)}</span>`}
+                                        ${a.id ? `<span class="ml-1 align-middle text-[10px] font-semibold text-[#1f4d36] bg-[#1f4d36]/10 border border-[#1f4d36]/20 rounded px-1.5 py-0.5">✓ ${escapeHTML(t.itSourceData)}</span>` : `<span class="ml-1 align-middle text-[10px] font-semibold text-violet-700 bg-violet-50 border border-violet-200 rounded px-1.5 py-0.5">✨ ${escapeHTML(t.itSourceAI)}</span>`}
                                     </div>
                                     ${a.mo_ta ? `<p class="text-sm text-slate-600 mt-1 leading-relaxed">${escapeHTML(a.mo_ta)}</p>` : ""}
                                     <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-2 text-xs text-slate-500">
                                         ${a.dia_chi ? `<span>📍 ${escapeHTML(a.dia_chi)}</span>` : ""}
-                                        ${a.sdt ? `<a href="tel:${escapeHTML(a.sdt.replace(/[^0-9+]/g, ""))}" class="text-teal-700 font-semibold hover:underline">📞 ${escapeHTML(a.sdt)}</a>` : ""}
-                                        <a href="${mapsUrl(a)}" target="_blank" rel="noopener" class="itin-actions inline-flex items-center gap-1 text-teal-700 font-semibold hover:underline">🧭 ${escapeHTML(t.itMap)}</a>
+                                        ${a.sdt ? `<a href="tel:${escapeHTML(a.sdt.replace(/[^0-9+]/g, ""))}" class="text-[#1f4d36] font-semibold hover:underline">📞 ${escapeHTML(a.sdt)}</a>` : ""}
+                                        <a href="${mapsUrl(a)}" target="_blank" rel="noopener" class="itin-actions inline-flex items-center gap-1 text-[#1f4d36] font-semibold hover:underline">🧭 ${escapeHTML(t.itMap)}</a>
                                     </div>
                                 </div>
                             </div>`).join("")}
@@ -815,14 +815,14 @@
                     </div>` : "";
                 return `
                 <div class="itin-card mt-3 bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden" data-itin-id="${itinId}">
-                    <div class="px-4 py-3 bg-gradient-to-r from-emerald-800 to-teal-700 text-white flex flex-wrap items-center gap-3">
+                    <div class="px-4 py-3 bg-gradient-to-r from-[#1f4d36] to-[#1f4d36] text-white flex flex-wrap items-center gap-3">
                         <div class="flex-1 min-w-[10rem]">
                             <div class="text-[11px] font-bold uppercase tracking-widest opacity-80">🗺️ ${it.so_ngay} ${escapeHTML(t.itDays)}${areas.length ? ` · ${escapeHTML(t.itArea)}: ${escapeHTML(areas.join(", "))}` : ""}</div>
                             <div class="font-bold text-lg leading-tight font-space">${escapeHTML(it.tieu_de || "")}</div>
                         </div>
                         <div class="itin-actions flex gap-2">
                             <button type="button" onclick="copyItinerary('${itinId}', this)" class="text-xs font-bold bg-white/15 hover:bg-white/25 rounded-lg px-3 py-1.5 transition-colors">${escapeHTML(t.itCopy)}</button>
-                            <button type="button" onclick="printItinerary('${itinId}')" class="text-xs font-bold bg-white text-teal-700 hover:bg-teal-50 rounded-lg px-3 py-1.5 transition-colors">${escapeHTML(t.itPrint)}</button>
+                            <button type="button" onclick="printItinerary('${itinId}')" class="text-xs font-bold bg-white text-[#1f4d36] hover:bg-[#1f4d36]/10 rounded-lg px-3 py-1.5 transition-colors">${escapeHTML(t.itPrint)}</button>
                         </div>
                     </div>
                     ${days}
@@ -865,7 +865,7 @@
                 messageDiv.className = `flex gap-4 ${isUser ? "flex-row-reverse" : ""} animate-[fadeIn_0.3s_ease-out]`;
                 
                 let innerHTML = `
-                <div class="w-10 h-10 flex-shrink-0 ${itinerary ? "hidden sm:flex" : "flex"} items-center justify-center rounded-full ${isUser ? "bg-slate-200 text-slate-700" : "bg-white border border-sky-100 shadow-sm"}" aria-hidden="true">
+                <div class="w-10 h-10 flex-shrink-0 ${itinerary ? "hidden sm:flex" : "flex"} items-center justify-center rounded-full ${isUser ? "bg-slate-200 text-slate-700" : "bg-white border border-[#1f4d36]/20 shadow-sm"}" aria-hidden="true">
                     ${isUser ? `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>` : `<img src="resource/icon/crab_icon.png" alt="" class="w-full h-full object-contain p-1" />`}
                 </div>
                 <div class="flex flex-col gap-1 ${itinerary ? "flex-1 min-w-0 max-w-full md:max-w-[90%]" : "max-w-[85%]"}">
@@ -884,7 +884,7 @@
                         <button onclick="openFeedbackModal('${msgId}', false)" class="feedback-btn p-1" title="Không thích">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 14H5.236a2 2 0 01-1.789-2.894l3.5-7A2 2 0 018.736 3h4.018a2 2 0 01.485.06l3.76.94m-7 10v5a2 2 0 002 2h.096c.5 0 .905-.405.905-.904 0-.714.211-1.412.608-2.006L17 13V4m-7 10h2m5-10h2a2 2 0 012 2v6a2 2 0 01-2 2h-2.514" /></svg>
                         </button>
-                        <span id="fb-msg-${msgId}" class="text-[11px] text-teal-600 font-medium ml-2 hidden animate-[fadeIn_0.3s_ease-out]">${i18n[currentLang].fbThanks}</span>
+                        <span id="fb-msg-${msgId}" class="text-[11px] text-[#1f4d36] font-medium ml-2 hidden animate-[fadeIn_0.3s_ease-out]">${i18n[currentLang].fbThanks}</span>
                     </div>`;
                 }
 
@@ -896,7 +896,7 @@
             function showTypingIndicator() {
                 const indicatorDiv = document.createElement("div"); indicatorDiv.id = "typing-indicator"; indicatorDiv.className = "flex gap-4 animate-[fadeIn_0.3s_ease-out]";
                 indicatorDiv.innerHTML = `
-                <div class="w-10 h-10 flex-shrink-0 flex items-center justify-center rounded-full bg-white border border-sky-100 shadow-sm" aria-hidden="true"><img src="resource/icon/crab_icon.png" alt="" class="w-full h-full object-contain p-1" /></div>
+                <div class="w-10 h-10 flex-shrink-0 flex items-center justify-center rounded-full bg-white border border-[#1f4d36]/20 shadow-sm" aria-hidden="true"><img src="resource/icon/crab_icon.png" alt="" class="w-full h-full object-contain p-1" /></div>
                 <div class="chat-bubble-ai px-5 py-4 rounded-2xl rounded-tl-sm flex items-center gap-1.5 typing-indicator"><span></span><span></span><span></span></div>`;
                 chatBox.appendChild(indicatorDiv); chatBox.scrollTop = chatBox.scrollHeight;
             }
@@ -1062,14 +1062,14 @@
                     const res = await fetch(healthUrl, { signal: controller.signal }); clearTimeout(timeoutId);
 
                     if (res.ok) {
-                        statusDot.classList.remove("bg-red-500"); statusDot.classList.add("bg-green-500");
+                        statusDot.classList.remove("bg-red-500"); statusDot.classList.add("bg-[#1f4d36]");
                         statusText.textContent = i18n[currentLang].aiStatus;
-                        statusText.classList.remove("text-red-500"); statusText.classList.add("text-teal-600");
+                        statusText.classList.remove("text-red-500"); statusText.classList.add("text-[#1f4d36]");
                     } else { throw new Error("Server error"); }
                 } catch (err) {
-                    statusDot.classList.remove("bg-green-500"); statusDot.classList.add("bg-red-500");
+                    statusDot.classList.remove("bg-[#1f4d36]"); statusDot.classList.add("bg-red-500");
                     statusText.textContent = i18n[currentLang].aiStatusOffline;
-                    statusText.classList.remove("text-teal-600"); statusText.classList.add("text-red-500");
+                    statusText.classList.remove("text-[#1f4d36]"); statusText.classList.add("text-red-500");
                 }
             }
 
