@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="vi">
+<html lang="vi" data-theme="a">
     <head>
         <meta charset="UTF-8" /> 
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,19 +9,17 @@
         <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js" integrity="sha384-+VfUPEb0PdtChMwmBcBmykRMDd+v6D/oFmB3rZM/puCMDYcIvF968OimRh4KQY9a" crossorigin="anonymous"></script>
         <link rel="icon" type="image/x-icon" href="resource/icon/crab.ico" />
         <link rel="apple-touch-icon" href="resource/icon/crab_icon.png" />
-        <!-- Bản thiết kế A/B/C: chọn sớm để không nháy giao diện cũ (?theme=a|b|c, ?theme=0 để tắt) -->
+        <!-- Xem thử bản thiết kế A/B/C: ?theme=a|b|c (nhớ lựa chọn trên trình duyệt này) -->
         <script>
             (function () {
                 try {
-                    var q = new URLSearchParams(location.search).get("theme");
-                    if (q !== null) localStorage.setItem("designTheme", q);
-                    var t = q !== null ? q : localStorage.getItem("designTheme");
-                    if (/^[abc]$/.test(t || "")) document.documentElement.dataset.theme = t;
+                    var q = new URLSearchParams(location.search).get("theme"), t = q || localStorage.getItem("designTheme");
+                    if (/^[abc]$/.test(t || "")) { document.documentElement.dataset.theme = t; localStorage.setItem("designTheme", t); }
                 } catch (e) {}
             })();
         </script>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700&family=Playfair+Display:wght@600;700&display=swap" />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700&display=swap" />
         <link rel="stylesheet" href="themes.css" />
         <style>
             @import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap");
@@ -163,8 +161,9 @@
                             <span id="status-dot" class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-white rounded-full transition-colors duration-500" aria-hidden="true"></span>
                         </div>
                         <div class="min-w-0">
-                            <h1 class="font-space font-bold text-slate-900 text-[15px] md:text-xl leading-tight truncate" data-i18n="headerTitle">Cà Mau AI Tour Guide</h1>
-                            <p class="text-xs text-slate-500 truncate"><span data-i18n="aiTitle">Hướng dẫn viên ảo Cà Mau</span> · <span id="status-text" data-i18n="aiStatus" class="text-teal-600 font-semibold transition-colors duration-500" role="status">Đang online</span></p>
+                            <h1 class="font-space font-bold text-slate-900 text-[15px] md:text-xl leading-tight whitespace-nowrap" data-i18n="headerTitle">Cà Mau AI Tour Guide</h1>
+                            <p class="hidden sm:block text-xs text-slate-500 whitespace-nowrap"><span data-i18n="aiTitle">Hướng dẫn viên ảo Cà Mau</span></p>
+                            <span id="status-text" data-i18n="aiStatus" class="sr-only" role="status">Đang online</span>
                         </div>
                     </div>
                     <nav class="flex items-center gap-0.5 md:gap-1.5 flex-none">
@@ -184,8 +183,8 @@
                     <img id="strip-img" src="" alt="" class="w-9 h-9 rounded-md object-cover bg-slate-100 flex-none" />
                     <span class="text-[9px] font-bold uppercase tracking-wider bg-yellow-100 text-yellow-800 px-1.5 py-0.5 rounded flex-none" data-i18n="adTag">Tài trợ</span>
                     <span class="min-w-0">
-                        <span id="strip-title" class="block text-sm font-semibold text-slate-900 truncate"></span>
-                        <span id="strip-desc" class="block text-xs text-slate-500 truncate"></span>
+                        <span id="strip-title" class="block text-sm font-semibold text-slate-900 leading-snug"></span>
+                        <span id="strip-desc" class="hidden sm:block text-xs text-slate-500 leading-snug"></span>
                     </span>
                 </button>
                 <button type="button" id="strip-close" class="p-2 text-slate-400 hover:text-slate-700 flex-none" aria-label="Ẩn">
@@ -241,7 +240,7 @@
                         <span class="hidden md:inline text-slate-300">|</span>
                         <button onclick="openModal(); return false;" class="font-bold underline hover:text-teal-600 transition-colors" data-i18n="ftLink3">Liên hệ dự án</button>
                     </div>
-                    <div><span data-i18n="ftCopyright">&copy; 2026 Nguyễn Dư Quí.</span> <span class="decor-credit opacity-80">· Ảnh lá &amp; vân gỗ: <a href="https://ambientcg.com" target="_blank" rel="noopener" class="underline">ambientCG</a> (CC0)</span></div>
+                    <div data-i18n="ftCopyright">&copy; 2026 Nguyễn Dư Quí.</div>
                 </div>
             </footer>
         </div>
@@ -288,7 +287,7 @@
                         <a href="https://cmco.edu.vn/pages/dang-ky-xet-tuyen.html" target="_blank" rel="noopener" class="text-emerald-800 font-semibold hover:underline" data-i18n="ftLink2">Tuyển sinh</a>
                         <span class="text-slate-400" data-i18n="ftCopyright">&copy; 2026 Nguyễn Dư Quí.</span>
                     </div>
-                    <p class="decor-credit text-xs text-slate-400 mt-4">Ảnh lá &amp; vân gỗ: <a href="https://ambientcg.com" target="_blank" rel="noopener" class="underline">ambientCG</a> (CC0)</p>
+                    <p class="text-xs text-slate-400 mt-4">Ảnh lá &amp; vân gỗ: <a href="https://ambientcg.com" target="_blank" rel="noopener" class="underline">ambientCG</a> (CC0)</p>
                     <p class="text-slate-500 text-sm mt-6 leading-relaxed text-justify" data-i18n="mdDesc">Dự án hoàn toàn phi lợi nhuận. Rất mong nhận được sự tài trợ để duy trì API và máy chủ phục vụ du lịch tỉnh nhà.</p>
                     <button id="close-modal-btn" class="btn-primary hover-subtle w-full mt-8 px-4 py-3 rounded-xl font-bold flex-none" data-i18n="mdClose">Đóng thông báo</button>
                 </div>
@@ -457,7 +456,7 @@
                     </div>
                     <div class="px-2.5 py-2 flex items-center gap-2">
                         ${data.logo ? `<img src="${escapeHTML(data.logo)}" alt="" class="w-6 h-6 rounded-full bg-white flex-none" />` : ""}
-                        <div class="min-w-0 font-semibold text-xs text-slate-800 truncate">${escapeHTML(title)}</div>
+                        <div class="min-w-0 font-semibold text-xs text-slate-800 leading-snug">${escapeHTML(title)}</div>
                     </div>
                 </button>`;
             }
@@ -553,8 +552,8 @@
                     <img src="${escapeHTML(data.img)}" alt="" class="w-16 h-16 rounded-xl object-cover bg-slate-100 flex-none" />
                     <span class="min-w-0">
                         <span class="text-[9px] font-bold uppercase tracking-wider bg-yellow-100 text-yellow-800 px-1.5 py-0.5 rounded">${escapeHTML(i18n[currentLang].adTag)}</span>
-                        <span class="block font-semibold text-sm text-slate-900 mt-1 truncate">${escapeHTML(adTitleOf(data))}</span>
-                        <span class="block text-xs text-slate-500 line-clamp-2">${escapeHTML(langData.desc || "")}</span>
+                        <span class="block font-semibold text-sm text-slate-900 mt-1 leading-snug">${escapeHTML(adTitleOf(data))}</span>
+                        <span class="block text-xs text-slate-500 leading-snug">${escapeHTML(langData.desc || "")}</span>
                     </span>
                 </button>`;
                 chatBox.appendChild(el);
@@ -664,7 +663,7 @@
                     <details class="itin-day border-t border-slate-100" ${i === 0 ? "open" : ""}>
                         <summary class="flex items-center gap-3 px-3 sm:px-4 py-3 hover:bg-slate-50 transition-colors">
                             <span class="flex-none text-xs font-bold uppercase tracking-wider bg-teal-600 text-white rounded-md px-2 py-1">${escapeHTML(t.itDay)} ${d.ngay}</span>
-                            <span class="flex-1 min-w-0 font-semibold text-slate-800 text-sm truncate">${escapeHTML(d.chu_de || "")}</span>
+                            <span class="flex-1 min-w-0 font-semibold text-slate-800 text-sm leading-snug">${escapeHTML(d.chu_de || "")}</span>
                             <svg class="itin-chevron w-4 h-4 text-slate-400 transition-transform flex-none" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
                         </summary>
                         <div class="itin-timeline px-3 sm:px-4 pb-4 space-y-3">

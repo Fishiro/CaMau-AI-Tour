@@ -1,25 +1,18 @@
 /* ============================================================
-   3 bản thiết kế A / B / C (bật bằng ?theme=a|b|c, tắt bằng ?theme=0).
-   Không có data-theme trên <html> thì giao diện giữ nguyên như cũ.
-   Vân gỗ và lá: ảnh thật CC0 từ ambientCG (xem ghi công ở footer / modal Thông tin).
+   Vòng 2: 3 bản A / B / C cùng nền "rừng tràm đêm" (xanh rừng, nhấn vàng đồng, font Be Vietnam Pro),
+   khác nhau ở cách dùng gỗ, khung chat và lá. Chọn bằng ?theme=a|b|c.
+   Vân gỗ và lá: ảnh thật CC0 từ ambientCG (ghi công trong modal Thông tin).
    ============================================================ */
 
-/* ---------- Dùng chung ---------- */
-html[data-theme] #bg-slider { opacity: 0 !important; }
-html[data-theme] .chat-body { background: transparent; }
-.decor-credit { display: none; }
-html[data-theme] .decor-credit { display: inline; }
-html[data-theme] p.decor-credit { display: block; }
-
-/* Lá trang trí: lớp phủ không chặn bấm; mỗi lá xoay quanh cuống */
+/* ---------- Lá trang trí: lớp phủ không chặn bấm; mỗi lá xoay quanh cuống ---------- */
 #decor { position: fixed; inset: 0; pointer-events: none; z-index: 55; overflow: hidden; }
 #decor .leaf { position: absolute; transform-origin: 50% 100%; will-change: transform;
     transition: transform .8s cubic-bezier(.2, .8, .2, 1);
-    filter: drop-shadow(0 10px 8px rgba(18, 28, 10, .30)) drop-shadow(0 2px 2px rgba(18, 28, 10, .20)); }
+    filter: drop-shadow(0 10px 8px rgba(0, 0, 0, .35)) drop-shadow(0 2px 2px rgba(0, 0, 0, .25)); }
 #decor .leaf img { width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none; }
 @media (prefers-reduced-motion: reduce) { #decor .leaf { transition: none; } }
 
-/* Bộ chọn bản thiết kế (chỉ hiện khi đang xem thử) */
+/* ---------- Bộ chọn bản (chỉ khi đang xem thử) ---------- */
 #design-switcher { position: fixed; left: 12px; bottom: 12px; z-index: 300; display: flex; gap: 4px; align-items: center;
     background: rgba(15, 23, 42, .9); color: #fff; padding: 6px; border-radius: 999px; font: 600 12px/1 "Plus Jakarta Sans", sans-serif;
     box-shadow: 0 8px 24px rgba(0, 0, 0, .25); }
@@ -28,83 +21,65 @@ html[data-theme] p.decor-credit { display: block; }
 #design-switcher button:hover { background: rgba(255, 255, 255, .12); }
 #design-switcher button[aria-pressed="true"] { background: #fbbf24; color: #1c1917; }
 
-/* =================== A · NHÀ GỖ VEN RỪNG (ấm, mộc) =================== */
-html[data-theme="a"] body { background: #f1e9db radial-gradient(1200px 700px at 50% 0%, #f8f2e7, transparent 70%); }
-html[data-theme="a"] h1, html[data-theme="a"] h2, html[data-theme="a"] h3, html[data-theme="a"] .font-space { font-family: "Playfair Display", Georgia, serif; }
-html[data-theme="a"] .app-header { background: linear-gradient(rgba(28, 16, 8, .30), rgba(28, 16, 8, .45)), url("resource/decor/wood-dark.webp") center/768px;
-    border-bottom: 3px solid #2b190c; box-shadow: inset 0 -1px 0 rgba(255, 255, 255, .08), 0 8px 20px rgba(43, 25, 12, .35); }
-html[data-theme="a"] .app-header h1 { color: #fdf3df; text-shadow: 0 1px 2px rgba(0, 0, 0, .5); }
-html[data-theme="a"] .app-header p { color: rgba(253, 243, 223, .78); }
-html[data-theme="a"] .app-header #status-text { color: #b7e4a8; }
-html[data-theme="a"] .app-header .icon-btn { color: #fdf3df; }
-html[data-theme="a"] .app-header .icon-btn:hover { background: rgba(255, 255, 255, .14); }
-html[data-theme="a"] .app-header .icon-btn-warm { background: rgba(251, 191, 36, .2); color: #fcd34d; }
-html[data-theme="a"] .chat-panel { background: #fffaf1; border: 1px solid #e3d3b6; border-radius: 22px;
-    box-shadow: 0 1px 0 #fff inset, 0 22px 44px -20px rgba(91, 58, 34, .4); }
-html[data-theme="a"] .chat-input { background: #fbf3e4; border-top: 1px solid #ead9bb; }
-html[data-theme="a"] #user-input { background: #fffdf8; border-color: #e3d3b6; }
-html[data-theme="a"] .chat-bubble-ai { background: #fff; border-color: #eadcc3; }
-html[data-theme="a"] .chat-bubble-user { background: #2f5d3a; }
-html[data-theme="a"] .btn-primary { background: #2f5d3a; border-color: #2f5d3a; }
-html[data-theme="a"] .app-footer { background: linear-gradient(rgba(28, 16, 8, .35), rgba(28, 16, 8, .5)), url("resource/decor/wood-dark.webp") center/768px;
-    border-top: 3px solid #2b190c; color: rgba(253, 243, 223, .8); }
-html[data-theme="a"] .app-footer .text-slate-900, html[data-theme="a"] .app-footer a, html[data-theme="a"] .app-footer button { color: #fdf3df; }
-html[data-theme="a"] .rail-list > button { background: #fffaf1; border-color: #e3d3b6; border-radius: 14px; }
-html[data-theme="a"] #rail-right > button { border-color: #c9a878; color: #6b4421; background: rgba(255, 250, 241, .7); }
-html[data-theme="a"] .quick-chip { background: #fffdf8; border-color: #e3d3b6; color: #5b3a22; }
-
-/* =================== B · SÔNG NƯỚC VEN BIỂN (sáng, khu nghỉ dưỡng) =================== */
-html[data-theme="b"] body { background: linear-gradient(180deg, #e3f2f9 0%, #eef6f4 45%, #f6f1e7 100%) fixed; }
-html[data-theme="b"] h1, html[data-theme="b"] h2, html[data-theme="b"] h3, html[data-theme="b"] .font-space { font-family: "Be Vietnam Pro", "Plus Jakarta Sans", sans-serif; letter-spacing: -.01em; }
-html[data-theme="b"] .app-header { background: rgba(255, 255, 255, .8); border-bottom: 0; box-shadow: none; position: relative; }
-/* Dải gỗ tần bì như mép cầu tàu dưới thanh trên cùng */
-html[data-theme="b"] .app-header::after { content: ""; position: absolute; left: 0; right: 0; bottom: -8px; height: 8px;
-    background: url("resource/decor/wood-light.webp") center/768px; box-shadow: 0 3px 8px rgba(120, 95, 60, .2); }
-html[data-theme="b"] .app-header h1 { color: #0c4a6e; }
-html[data-theme="b"] .app-header #status-text { color: #0891b2; }
-html[data-theme="b"] main { padding-top: 24px; }
-html[data-theme="b"] .chat-panel { background: rgba(255, 255, 255, .94); border: 1px solid #dbeaf0; border-radius: 28px;
-    box-shadow: 0 30px 60px -30px rgba(12, 74, 110, .35), 0 2px 6px rgba(12, 74, 110, .06); }
-html[data-theme="b"] .chat-input { background: #f7fbfc; border-top: 1px solid #e3eff3; }
-html[data-theme="b"] #user-input { background: #fff; border-color: #cfe3ea; border-radius: 999px; padding-left: 1.25rem; }
-html[data-theme="b"] #chat-form button[type=submit] { border-radius: 999px; }
-html[data-theme="b"] .chat-bubble-ai { background: #fff; border-color: #e1edf2; }
-html[data-theme="b"] .chat-bubble-user { background: linear-gradient(135deg, #0e7490, #0284c7); }
-html[data-theme="b"] .btn-primary { background: #0e7490; border-color: #0e7490; }
-html[data-theme="b"] .btn-primary:hover { background: #0369a1; border-color: #0369a1; }
-html[data-theme="b"] .app-footer { background: url("resource/decor/wood-light.webp") center/768px; border-top: 0; color: #4a3826; }
-html[data-theme="b"] .app-footer .text-slate-900, html[data-theme="b"] .app-footer a, html[data-theme="b"] .app-footer button { color: #3a2b1a; }
-html[data-theme="b"] .rail-list > button { border-radius: 18px; border-color: #dbeaf0; box-shadow: 0 10px 24px -16px rgba(12, 74, 110, .4); }
-html[data-theme="b"] .quick-chip { border-radius: 999px; background: #fff; border-color: #cfe3ea; color: #0c4a6e; }
-html[data-theme="b"] .itin-card > div:first-child { background: linear-gradient(90deg, #0e7490, #0284c7) !important; }
-
-/* =================== C · RỪNG TRÀM ĐÊM (tối, sang trọng sinh thái) =================== */
-html[data-theme="c"] body { color: #e8e2d0; background:
+/* =================== Nền chung: rừng tràm đêm =================== */
+html[data-theme] body { color: #e8e2d0; background:
     radial-gradient(1200px 600px at 50% -10%, rgba(212, 166, 74, .16), transparent 60%),
     radial-gradient(900px 500px at 100% 100%, rgba(34, 197, 94, .10), transparent 60%), #0d2219; }
-html[data-theme="c"] h1, html[data-theme="c"] h2, html[data-theme="c"] h3, html[data-theme="c"] .font-space { font-family: "Playfair Display", Georgia, serif; }
-html[data-theme="c"] .app-header { background: rgba(9, 26, 19, .78); border-bottom: 1px solid rgba(212, 166, 74, .35); box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
-html[data-theme="c"] .app-header h1 { color: #f3e3b5; }
-html[data-theme="c"] .app-header p { color: rgba(232, 226, 208, .7); }
-html[data-theme="c"] .app-header #status-text { color: #86efac; }
-html[data-theme="c"] .app-header .icon-btn { color: #e8e2d0; }
-html[data-theme="c"] .app-header .icon-btn:hover { background: rgba(255, 255, 255, .08); }
-html[data-theme="c"] .app-header .icon-btn-warm { background: rgba(212, 166, 74, .16); color: #f3cf7a; }
-/* Khung gỗ tếch bao quanh khung chat như một tấm bảng */
-html[data-theme="c"] .chat-panel { border: 12px solid transparent; border-radius: 26px;
+html[data-theme] h1, html[data-theme] h2, html[data-theme] h3, html[data-theme] .font-space { font-family: "Be Vietnam Pro", "Plus Jakarta Sans", sans-serif; letter-spacing: -.01em; }
+html[data-theme] #bg-slider { opacity: 0 !important; }
+html[data-theme] .chat-body { background: transparent; }
+html[data-theme] .app-header { background: rgba(9, 26, 19, .8); border-bottom: 1px solid rgba(212, 166, 74, .35); box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
+html[data-theme] .app-header h1 { color: #f3e3b5; }
+html[data-theme] .app-header p { color: rgba(232, 226, 208, .7); }
+html[data-theme] .app-header .icon-btn { color: #e8e2d0; }
+html[data-theme] .app-header .icon-btn:hover { background: rgba(255, 255, 255, .08); }
+html[data-theme] .app-header .icon-btn-warm { background: rgba(212, 166, 74, .16); color: #f3cf7a; }
+html[data-theme] .chat-input { background: #f4eedd; border-top: 1px solid #e2d6b8; }
+html[data-theme] .chat-bubble-ai { background: #fffdf6; border-color: #e8dcc0; }
+html[data-theme] .chat-bubble-user { background: #1f4d36; }
+html[data-theme] .btn-primary { background: #1f4d36; border-color: #b8913f; }
+html[data-theme] .app-footer { background: rgba(9, 26, 19, .88); border-top: 1px solid rgba(212, 166, 74, .35); color: rgba(232, 226, 208, .7); }
+html[data-theme] .app-footer .text-slate-900, html[data-theme] .app-footer a, html[data-theme] .app-footer button { color: #f3e3b5; }
+html[data-theme] .rail-list > button { background: rgba(255, 255, 255, .04); border-color: rgba(212, 166, 74, .35); }
+html[data-theme] .rail-list > button .text-slate-800 { color: #f3e3b5; }
+html[data-theme] #rail-right > button { border-color: rgba(212, 166, 74, .5); color: #f3cf7a; background: transparent; }
+html[data-theme] .quick-chip { background: #fffdf6; border-color: #e2d6b8; color: #1f4d36; }
+html[data-theme] .rc-note { color: #8b8471; }
+html[data-theme] #sponsor-strip { background: rgba(9, 26, 19, .92); border-color: rgba(212, 166, 74, .3); }
+html[data-theme] #sponsor-strip #strip-title { color: #f3e3b5; }
+
+/* =================== A · BẢNG GỖ: khung gỗ tếch bao quanh khung chat =================== */
+html[data-theme="a"] .chat-panel { border: 12px solid transparent; border-radius: 26px;
     background: linear-gradient(#fbf7ec, #fbf7ec) padding-box, url("resource/decor/wood-teak.webp") center/600px border-box;
     box-shadow: 0 0 0 1px rgba(212, 166, 74, .45), 0 30px 70px -20px rgba(0, 0, 0, .65); }
-html[data-theme="c"] .chat-input { background: #f4eedd; border-top: 1px solid #e2d6b8; }
-html[data-theme="c"] .chat-bubble-ai { background: #fffdf6; border-color: #e8dcc0; }
-html[data-theme="c"] .chat-bubble-user { background: #1f4d36; }
-html[data-theme="c"] .btn-primary { background: #1f4d36; border-color: #b8913f; }
-html[data-theme="c"] .app-footer { background: rgba(9, 26, 19, .88); border-top: 1px solid rgba(212, 166, 74, .35); color: rgba(232, 226, 208, .7); }
-html[data-theme="c"] .app-footer .text-slate-900, html[data-theme="c"] .app-footer a, html[data-theme="c"] .app-footer button { color: #f3e3b5; }
-html[data-theme="c"] .rail-list > button { background: rgba(255, 255, 255, .04); border-color: rgba(212, 166, 74, .35); }
-html[data-theme="c"] .rail-list > button .text-slate-800 { color: #f3e3b5; }
-html[data-theme="c"] #rail-right > button { border-color: rgba(212, 166, 74, .5); color: #f3cf7a; background: transparent; }
-html[data-theme="c"] .quick-chip { background: #fffdf6; border-color: #e2d6b8; color: #1f4d36; }
-html[data-theme="c"] .rc-note { color: #8b8471; }
-html[data-theme="c"] #sponsor-strip { background: rgba(9, 26, 19, .92); border-color: rgba(212, 166, 74, .3); }
-html[data-theme="c"] #sponsor-strip #strip-title { color: #f3e3b5; }
-@media (max-width: 767px) { html[data-theme="c"] .chat-panel { border-width: 6px; border-radius: 18px; } }
+@media (max-width: 767px) { html[data-theme="a"] .chat-panel { border-width: 6px; border-radius: 18px; } }
+
+/* =================== B · KÍNH RỪNG: khung chat kính tối mờ, dải gỗ dưới thanh trên cùng =================== */
+html[data-theme="b"] .app-header { position: relative; }
+html[data-theme="b"] .app-header::after { content: ""; position: absolute; left: 0; right: 0; bottom: -7px; height: 7px;
+    background: linear-gradient(rgba(0, 0, 0, .15), rgba(0, 0, 0, .25)), url("resource/decor/wood-teak.webp") center/600px; box-shadow: 0 4px 10px rgba(0, 0, 0, .4); }
+html[data-theme="b"] main { padding-top: 26px; }
+html[data-theme="b"] .chat-panel { background: rgba(14, 38, 28, .72); border: 1px solid rgba(212, 166, 74, .4); border-radius: 26px;
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 30px 70px -24px rgba(0, 0, 0, .7), inset 0 1px 0 rgba(255, 255, 255, .06); }
+html[data-theme="b"] .chat-input { background: rgba(9, 26, 19, .55); border-top: 1px solid rgba(212, 166, 74, .25); }
+html[data-theme="b"] #user-input { background: rgba(255, 255, 255, .06); border-color: rgba(212, 166, 74, .35); color: #f3e3b5; border-radius: 999px; padding-left: 1.25rem; }
+html[data-theme="b"] #user-input::placeholder { color: rgba(232, 226, 208, .5); }
+html[data-theme="b"] #chat-form button[type=submit] { border-radius: 999px; background: #d4a64a; border-color: #d4a64a; color: #1c1917; }
+html[data-theme="b"] .quick-chip { background: rgba(255, 255, 255, .05); border-color: rgba(212, 166, 74, .4); color: #f3e3b5; }
+html[data-theme="b"] .chat-bubble-user { background: #d4a64a; color: #1c1917; }
+html[data-theme="b"] .feedback-btn { color: rgba(232, 226, 208, .5); }
+html[data-theme="b"] .feedback-btn:hover { color: #f3e3b5; }
+html[data-theme="b"] .app-footer { background: linear-gradient(rgba(9, 26, 19, .7), rgba(9, 26, 19, .82)), url("resource/decor/wood-teak.webp") center/600px; }
+
+/* =================== C · SÀN GỖ: thanh trên cùng và footer gỗ tếch, cột tài trợ trên tấm gỗ =================== */
+html[data-theme="c"] .app-header { background: linear-gradient(rgba(20, 10, 2, .45), rgba(20, 10, 2, .6)), url("resource/decor/wood-teak.webp") center/600px;
+    border-bottom: 2px solid rgba(212, 166, 74, .55); }
+html[data-theme="c"] .app-footer { background: linear-gradient(rgba(20, 10, 2, .5), rgba(20, 10, 2, .65)), url("resource/decor/wood-teak.webp") center/600px;
+    border-top: 2px solid rgba(212, 166, 74, .55); }
+html[data-theme="c"] .chat-panel { background: #fbf7ec; border: 1px solid rgba(212, 166, 74, .7); border-radius: 20px;
+    box-shadow: 0 0 0 6px rgba(212, 166, 74, .08), 0 30px 70px -24px rgba(0, 0, 0, .7); }
+html[data-theme="c"] #rail-left, html[data-theme="c"] #rail-right { margin: 20px 0; padding: 12px; border-radius: 18px;
+    background: linear-gradient(rgba(20, 10, 2, .35), rgba(20, 10, 2, .5)), url("resource/decor/wood-dark.webp") center/600px;
+    box-shadow: inset 0 0 0 1px rgba(212, 166, 74, .3), 0 18px 40px -20px rgba(0, 0, 0, .7); }
+html[data-theme="c"] .rail-list > button { background: #fbf7ec; border-color: rgba(212, 166, 74, .5); }
+html[data-theme="c"] .rail-list > button .text-slate-800 { color: #3b2a14; }
