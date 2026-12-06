@@ -39,6 +39,9 @@
             .rail-scroll.rail-looping { -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 72px), transparent);
                 mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 72px), transparent); }
             .rail-scroll.dragging { cursor: grabbing; }
+            /* Ảnh thẻ chào chuyển mờ dần giữa các ảnh */
+            .hero-slide { opacity: 0; transition: opacity 1.2s ease-in-out; }
+            .hero-slide.is-active { opacity: 1; }
             .rail-list::-webkit-scrollbar, .no-scrollbar::-webkit-scrollbar { display: none; }
             h1, h2, h3, h4, .font-space { font-family: "Space Grotesk", sans-serif; }
 
@@ -645,11 +648,14 @@
                 });
             }
 
+            // Ảnh thẻ chào: 3 ảnh Đất Mũi chuyển mờ dần, mỗi ảnh ~3 giây, lặp vòng
+            const HERO_IMAGES = ["resource/hero-dat-mui-1.webp", "resource/hero-dat-mui-2.webp", "resource/hero-dat-mui-3.webp"];
+            const HERO_MS = 3000;
             function appendWelcomeHero() {
                 const t = i18n[currentLang]; const el = document.createElement("div");
                 el.className = "relative overflow-hidden rounded-2xl h-32 md:h-40 shadow-sm";
-                el.innerHTML = `
-                <img src="resource/hero-dat-mui-1600.webp" alt="" class="absolute inset-0 w-full h-full object-cover" />
+                el.innerHTML = HERO_IMAGES.map((src, i) =>
+                    `<img src="${src}" alt="" class="hero-slide absolute inset-0 w-full h-full object-cover${i === 0 ? " is-active" : ""}" ${i ? 'loading="lazy"' : ""} />`).join("") + `
                 <div class="absolute inset-0 bg-gradient-to-r from-emerald-950/80 via-emerald-900/50 to-transparent"></div>
                 <div class="relative h-full flex flex-col justify-end p-4 md:p-5 text-white">
                     <div class="font-space font-bold text-lg md:text-2xl leading-tight">${escapeHTML(t.heroTitle)}</div>
@@ -657,6 +663,13 @@
                 </div>`;
                 chatBox.appendChild(el);
             }
+            setInterval(() => {
+                const slides = chatBox.querySelectorAll(".hero-slide");
+                if (slides.length < 2 || document.hidden || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+                const cur = Array.from(slides).findIndex((s) => s.classList.contains("is-active"));
+                slides[cur].classList.remove("is-active");
+                slides[(cur + 1) % slides.length].classList.add("is-active");
+            }, HERO_MS);
 
             // Thẻ tài trợ trong luồng chat (chỉ < 1024px), đặt ngay sau lời chào; không gửi vào lịch sử hội thoại
             function appendSponsorChatCard() {

@@ -41,9 +41,9 @@ html[data-theme] .app-header .icon-btn { color: #e8e2d0; }
 html[data-theme] .app-header .icon-btn:hover { background: rgba(255, 255, 255, .08); }
 html[data-theme] .app-header .icon-btn-warm { background: rgba(212, 166, 74, .16); color: #f3cf7a; }
 html[data-theme] .chat-input { background: #f4eedd; border-top: 1px solid #e2d6b8; }
-/* Khung chat trong suốt, chỉ làm mờ ảnh rừng phía sau; bong bóng tin nhắn, nút gợi ý, ô nhập đều có nền riêng nên chữ vẫn rõ */
-html[data-theme="c"] .chat-body { background: transparent; backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
-html[data-theme="c"] .chat-input { background: transparent; backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+/* Khung chat trong suốt hoàn toàn (thấy rõ ảnh rừng phía sau); bong bóng tin nhắn, nút gợi ý, ô nhập đều có nền riêng nên chữ vẫn rõ */
+html[data-theme="c"] .chat-body { background: transparent; }
+html[data-theme="c"] .chat-input { background: transparent; }
 html[data-theme] .chat-bubble-ai { background: #fffdf6; border-color: #e8dcc0; }
 html[data-theme] .chat-bubble-user { background: #1f4d36; }
 html[data-theme] .btn-primary { background: #1f4d36; border-color: #b8913f; }
