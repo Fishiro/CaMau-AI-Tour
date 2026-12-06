@@ -470,23 +470,26 @@
                 });
                 return n - list.querySelectorAll(":scope > :not(.hidden)").length; // số thẻ còn chờ xoay vòng
             }
-            let railTimer;
+            // Hết chỗ thì xoay vòng nhanh (4,5 giây/lượt) để mọi nhà tài trợ đều được hiện; tạm dừng khi rê chuột vào cột để khách kịp bấm
+            let railTimer; let railHover = false; const railHidden = { left: 0, right: 0 };
+            document.querySelectorAll("#rail-left, #rail-right").forEach((el) => { el.addEventListener("mouseenter", () => (railHover = true)); el.addEventListener("mouseleave", () => (railHover = false)); });
             function renderSponsors() {
-                const hiddenCount = renderRail("left") + renderRail("right");
+                railHidden.left = renderRail("left"); railHidden.right = renderRail("right");
                 clearInterval(railTimer);
-                if (hiddenCount > 0) railTimer = setInterval(rotateRails, 9000);
+                if (railHidden.left + railHidden.right > 0) railTimer = setInterval(() => { if (!railHover) rotateRails(); }, 4500);
                 showStripItem(stripIndex);
             }
             function rotateRails() {
-                document.querySelectorAll(".rail-list > button").forEach((el) => (el.style.opacity = 0));
+                const sides = ["left", "right"].filter((side) => railHidden[side] > 0); // cột đã đủ chỗ thì giữ nguyên
+                sides.forEach((side) => document.querySelectorAll(`#rail-${side} .rail-list > button`).forEach((el) => (el.style.opacity = 0)));
                 setTimeout(() => {
-                    ["left", "right"].forEach((side) => { const n = railItems(side).length; if (n) railOffset[side] = (railOffset[side] + 1) % n; renderRail(side); });
+                    sides.forEach((side) => { railOffset[side] = (railOffset[side] + 1) % railItems(side).length; railHidden[side] = renderRail(side); });
                 }, 400);
             }
             let railResizeTimer;
             window.addEventListener("resize", () => { clearTimeout(railResizeTimer); railResizeTimer = setTimeout(renderSponsors, 200); });
 
-            // Dải tài trợ mobile: tự chuyển banner mỗi 6 giây, tạm dừng khi popup mở
+            // Dải tài trợ mobile: tự chuyển banner mỗi 4,5 giây, tạm dừng khi popup mở
             const sponsorStrip = document.getElementById("sponsor-strip"); const stripItem = document.getElementById("strip-item");
             let stripIndex = 0; let stripTimer;
             function showStripItem(index) {
@@ -500,7 +503,7 @@
                 stripItem.style.opacity = 0;
                 setTimeout(() => { stripIndex = (stripIndex + 1) % adsData.length; showStripItem(stripIndex); stripItem.style.opacity = 1; }, 400);
             }
-            function startStrip() { clearInterval(stripTimer); stripTimer = setInterval(nextStripItem, 6000); }
+            function startStrip() { clearInterval(stripTimer); stripTimer = setInterval(nextStripItem, 4500); }
             function stopStrip() { clearInterval(stripTimer); }
             let stripHidden = false;
             try { stripHidden = sessionStorage.getItem("sponsorStripHidden") === "1"; } catch (e) {}
