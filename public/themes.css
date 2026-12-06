@@ -11,8 +11,14 @@
 #decor .leaf { position: absolute; transform-origin: 50% 100%; will-change: transform;
     transition: transform .8s cubic-bezier(.2, .8, .2, 1);
     filter: drop-shadow(0 10px 8px rgba(0, 0, 0, .35)) drop-shadow(0 2px 2px rgba(0, 0, 0, .25)); }
-#decor .leaf img { width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none; }
-@media (prefers-reduced-motion: reduce) { #decor .leaf { transition: none; } }
+#decor .leaf img { width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none;
+    /* Lắc lư nhẹ như gió thổi, quanh cùng điểm cuống với lớp ngoài; biên độ/nhịp/pha đặt riêng từng cành trong themes.js */
+    transform-origin: inherit; animation: leaf-sway var(--sway-dur, 5s) ease-in-out var(--sway-delay, 0s) infinite alternate; }
+@keyframes leaf-sway {
+    from { transform: rotate(calc(var(--sway-amp, 1.6deg) * -1)); }
+    to { transform: rotate(var(--sway-amp, 1.6deg)); }
+}
+@media (prefers-reduced-motion: reduce) { #decor .leaf { transition: none; } #decor .leaf img { animation: none; } }
 
 /* =================== Nền chung: rừng tràm đêm =================== */
 /* Ảnh rừng ngập mặn làm nền phía sau, phủ gradient xanh rừng tối để chữ và các khối giao diện luôn dễ đọc */
@@ -36,9 +42,9 @@ html[data-theme] .app-header .icon-btn { color: #e8e2d0; }
 html[data-theme] .app-header .icon-btn:hover { background: rgba(255, 255, 255, .08); }
 html[data-theme] .app-header .icon-btn-warm { background: rgba(212, 166, 74, .16); color: #f3cf7a; }
 html[data-theme] .chat-input { background: #f4eedd; border-top: 1px solid #e2d6b8; }
-/* Khung chat kính mờ: thấy loáng thoáng ảnh rừng phía sau, bong bóng tin nhắn vẫn đặc để dễ đọc */
-html[data-theme="c"] .chat-body { background: rgba(251, 247, 236, .72); backdrop-filter: blur(14px) saturate(1.1); -webkit-backdrop-filter: blur(14px) saturate(1.1); }
-html[data-theme="c"] .chat-input { background: rgba(244, 238, 221, .86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+/* Khung chat trong suốt, chỉ làm mờ ảnh rừng phía sau; bong bóng tin nhắn, nút gợi ý, ô nhập đều có nền riêng nên chữ vẫn rõ */
+html[data-theme="c"] .chat-body { background: transparent; backdrop-filter: blur(16px) saturate(1.1); -webkit-backdrop-filter: blur(16px) saturate(1.1); }
+html[data-theme="c"] .chat-input { background: transparent; backdrop-filter: blur(16px) saturate(1.1); -webkit-backdrop-filter: blur(16px) saturate(1.1); }
 html[data-theme] .chat-bubble-ai { background: #fffdf6; border-color: #e8dcc0; }
 html[data-theme] .chat-bubble-user { background: #1f4d36; }
 html[data-theme] .btn-primary { background: #1f4d36; border-color: #b8913f; }
@@ -50,7 +56,8 @@ html[data-theme] .rail-card-title { background: linear-gradient(rgba(255, 250, 2
 html[data-theme] .rail-list > button .rail-card-title .text-slate-800 { color: #3b2a14; }
 html[data-theme] #rail-right > button { border-color: rgba(212, 166, 74, .5); color: #f3cf7a; background: transparent; }
 html[data-theme] .quick-chip { background: #fffdf6; border-color: #e2d6b8; color: #1f4d36; }
-html[data-theme] .rc-note { color: #8b8471; }
+html[data-theme] .rc-note { color: rgba(243, 227, 181, .7); }
+html[data-theme] .rc-note a:hover { color: #f3e3b5; }
 html[data-theme] #sponsor-strip { background: rgba(9, 26, 19, .92); border-color: rgba(212, 166, 74, .3); }
 html[data-theme] #sponsor-strip #strip-title { color: #f3e3b5; }
 

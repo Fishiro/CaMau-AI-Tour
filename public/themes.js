@@ -25,6 +25,8 @@
 
     const root = document.documentElement;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Vén lá chỉ khi có chuột thật (máy tính); thiết bị cảm ứng chỉ có lá lắc lư theo gió
+    const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     let layer, leaves = [], mouse = null, frame = 0;
 
     function build() {
@@ -45,6 +47,11 @@
                 // Lật gương quanh chính điểm cuống (scaleX(-1)) thì cành quay sang trái, cuống vẫn đứng yên
                 el.style.transformOrigin = `${b.ox * 100}% ${b.oy * 100}%`;
                 el.innerHTML = `<img src="${b.src}-${width > 340 ? 960 : 560}.webp" alt="" draggable="false" />`;
+                // Gió thổi: mỗi cành một biên độ, nhịp và pha riêng để không lắc đồng loạt (lớp ảnh trong; lớp ngoài dành cho vén lá)
+                const sway = el.firstElementChild.style;
+                sway.setProperty("--sway-amp", (1.2 + Math.random() * 1.2).toFixed(2) + "deg");
+                sway.setProperty("--sway-dur", (3.8 + Math.random() * 2.4).toFixed(2) + "s");
+                sway.setProperty("--sway-delay", (-Math.random() * 6).toFixed(2) + "s");
                 layer.appendChild(el);
                 leaves.push({ el, cluster, b, angle, width, flip, side: Math.sign(angle - mid) || (flip ? -1 : 1), cur: 0 });
             });
@@ -95,7 +102,7 @@
         });
     }
 
-    if (!reduced) {
+    if (!reduced && canHover) {
         window.addEventListener("mousemove", (e) => { mouse = { x: e.clientX, y: e.clientY }; if (!frame) frame = requestAnimationFrame(onMove); }, { passive: true });
         document.addEventListener("mouseleave", () => { mouse = null; onMove(); });
     }
