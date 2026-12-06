@@ -1,7 +1,7 @@
 /* ============================================================
    Vòng 2: 3 bản A / B / C cùng nền "rừng tràm đêm" (xanh rừng, nhấn vàng đồng, font Be Vietnam Pro),
-   khác nhau ở cách dùng gỗ, khung chat và lá. Chọn bằng ?theme=a|b|c.
-   Vân gỗ: ảnh thật CC0 từ ambientCG (ghi công trong modal Thông tin); lá: 2 biến thể cành tràm tách nền (WebP).
+   khác nhau ở cách dùng vân vỏ tràm, khung chat và cành lá. Chọn bằng ?theme=a|b|c.
+   Vân vỏ tràm, cành tràm và ảnh nền rừng: ảnh WebP của dự án.
    ============================================================ */
 
 /* ---------- Cành trang trí: lớp phủ không chặn bấm; mỗi cành xoay quanh cuống ---------- */
@@ -59,16 +59,16 @@ html[data-theme] .rc-note { color: #8b8471; }
 html[data-theme] #sponsor-strip { background: rgba(9, 26, 19, .92); border-color: rgba(212, 166, 74, .3); }
 html[data-theme] #sponsor-strip #strip-title { color: #f3e3b5; }
 
-/* =================== A · BẢNG GỖ: khung gỗ tếch bao quanh khung chat =================== */
+/* =================== A · KHUNG VỎ TRÀM: khung vỏ tràm bao quanh khung chat =================== */
 html[data-theme="a"] .chat-panel { border: 12px solid transparent; border-radius: 26px;
-    background: linear-gradient(#fbf7ec, #fbf7ec) padding-box, url("resource/decor/wood-teak.webp") center/600px border-box;
-    box-shadow: 0 0 0 1px rgba(212, 166, 74, .45), 0 30px 70px -20px rgba(0, 0, 0, .65); }
+    background: linear-gradient(#fbf7ec, #fbf7ec) padding-box,
+        linear-gradient(rgba(140, 100, 52, .22), rgba(110, 76, 36, .32)) border-box, url("resource/decor/vo-tram-1024.webp") center/720px border-box;
+    box-shadow: inset 0 0 0 1px rgba(120, 88, 46, .35), 0 0 0 1px rgba(212, 166, 74, .45), 0 30px 70px -20px rgba(0, 0, 0, .65); }
 @media (max-width: 767px) { html[data-theme="a"] .chat-panel { border-width: 6px; border-radius: 18px; } }
 
-/* =================== B · KÍNH RỪNG: khung chat kính tối mờ, dải gỗ dưới thanh trên cùng =================== */
-html[data-theme="b"] .app-header { position: relative; }
+/* =================== B · KÍNH RỪNG: khung chat kính tối mờ, dải vỏ tràm dưới thanh trên cùng =================== */
 html[data-theme="b"] .app-header::after { content: ""; position: absolute; left: 0; right: 0; bottom: -7px; height: 7px;
-    background: linear-gradient(rgba(0, 0, 0, .15), rgba(0, 0, 0, .25)), url("resource/decor/wood-teak.webp") center/600px; box-shadow: 0 4px 10px rgba(0, 0, 0, .4); }
+    background: linear-gradient(rgba(120, 88, 46, .1), rgba(90, 62, 30, .25)), url("resource/decor/vo-tram-1024.webp") center/720px; box-shadow: 0 4px 10px rgba(0, 0, 0, .4); }
 html[data-theme="b"] main { padding-top: 26px; }
 html[data-theme="b"] .chat-panel { background: rgba(14, 38, 28, .72); border: 1px solid rgba(212, 166, 74, .4); border-radius: 26px;
     backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 30px 70px -24px rgba(0, 0, 0, .7), inset 0 1px 0 rgba(255, 255, 255, .06); }
@@ -80,17 +80,24 @@ html[data-theme="b"] .quick-chip { background: rgba(255, 255, 255, .05); border-
 html[data-theme="b"] .chat-bubble-user { background: #d4a64a; color: #1c1917; }
 html[data-theme="b"] .feedback-btn { color: rgba(232, 226, 208, .5); }
 html[data-theme="b"] .feedback-btn:hover { color: #f3e3b5; }
-html[data-theme="b"] .app-footer { background: linear-gradient(rgba(9, 26, 19, .7), rgba(9, 26, 19, .82)), url("resource/decor/wood-teak.webp") center/600px; }
+html[data-theme="b"] .app-footer { background: linear-gradient(rgba(10, 29, 21, .86), rgba(10, 29, 21, .92)), url("resource/decor/vo-tram-1024.webp") center/720px; }
 
-/* =================== C · SÀN GỖ: thanh trên cùng và footer gỗ tếch, cột tài trợ trên tấm gỗ =================== */
-html[data-theme="c"] .app-header { background: linear-gradient(rgba(20, 10, 2, .45), rgba(20, 10, 2, .6)), url("resource/decor/wood-teak.webp") center/600px;
-    border-bottom: 2px solid rgba(212, 166, 74, .55); }
-html[data-theme="c"] .app-footer { background: linear-gradient(rgba(20, 10, 2, .5), rgba(20, 10, 2, .65)), url("resource/decor/wood-teak.webp") center/600px;
-    border-top: 2px solid rgba(212, 166, 74, .55); }
+/* =================== C · VỎ TRÀM: thanh trên cùng, footer và tấm nền cột tài trợ bằng vỏ tràm sáng, chữ tối =================== */
+html[data-theme="c"] .app-header { background: linear-gradient(rgba(255, 250, 240, .15), rgba(120, 88, 46, .12)), url("resource/decor/vo-tram-1024.webp") center/720px;
+    border-bottom: 2px solid rgba(160, 120, 60, .45); box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
+html[data-theme="c"] .app-header h1 { color: #1f3b2c; }
+html[data-theme="c"] .app-header p { color: #5b4a33; }
+html[data-theme="c"] .app-header .icon-btn { color: #3b2f1f; }
+html[data-theme="c"] .app-header .icon-btn:hover { background: rgba(60, 40, 15, .08); }
+html[data-theme="c"] .app-header .icon-btn-warm { background: rgba(180, 120, 40, .16); color: #8a5a12; }
+html[data-theme="c"] .app-footer { background: linear-gradient(rgba(255, 250, 240, .1), rgba(120, 88, 46, .14)), url("resource/decor/vo-tram-1024.webp") center/720px;
+    border-top: 2px solid rgba(160, 120, 60, .45); color: #5b4a33; }
+html[data-theme="c"] .app-footer .text-slate-900, html[data-theme="c"] .app-footer a, html[data-theme="c"] .app-footer button { color: #2a2014; }
 html[data-theme="c"] .chat-panel { background: #fbf7ec; border: 1px solid rgba(212, 166, 74, .7); border-radius: 20px;
     box-shadow: 0 0 0 6px rgba(212, 166, 74, .08), 0 30px 70px -24px rgba(0, 0, 0, .7); }
 html[data-theme="c"] #rail-left, html[data-theme="c"] #rail-right { margin: 20px 0; padding: 12px; border-radius: 18px;
-    background: linear-gradient(rgba(20, 10, 2, .35), rgba(20, 10, 2, .5)), url("resource/decor/wood-dark.webp") center/600px;
-    box-shadow: inset 0 0 0 1px rgba(212, 166, 74, .3), 0 18px 40px -20px rgba(0, 0, 0, .7); }
-html[data-theme="c"] .rail-list > button { background: #fbf7ec; border-color: rgba(212, 166, 74, .5); }
+    background: linear-gradient(rgba(120, 88, 46, .08), rgba(90, 62, 30, .2)), url("resource/decor/vo-tram-1024.webp") center/720px;
+    box-shadow: inset 0 0 0 1px rgba(160, 120, 60, .35), 0 18px 40px -20px rgba(0, 0, 0, .7); }
+html[data-theme="c"] .rail-list > button { background: #fbf7ec; border-color: rgba(160, 120, 60, .45); }
 html[data-theme="c"] .rail-list > button .text-slate-800 { color: #3b2a14; }
+html[data-theme="c"] #rail-right > button { border-color: rgba(120, 88, 46, .5); color: #6b4a1f; }
