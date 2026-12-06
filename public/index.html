@@ -34,12 +34,11 @@
             :focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; border-radius: 6px; }
             /* Cột tài trợ: không hiện thanh cuộn (số thẻ vừa khung, phần dư được xoay vòng) */
             .rail-list, .no-scrollbar { scrollbar-width: none; }
-            /* Cột tài trợ desktop: cuộn có điểm khớp từng thẻ, mép dưới mờ dần để thẻ kế tiếp lấp ló (báo còn nội dung) */
-            .rail-scroll { scroll-snap-type: y mandatory; overscroll-behavior: contain; cursor: grab; user-select: none; }
+            /* Cột tài trợ desktop: cuộn vòng, tự khớp từng thẻ bằng hoạt ảnh trong JS; mép dưới mờ dần để thẻ kế tiếp lấp ló */
+            .rail-scroll { overscroll-behavior: contain; cursor: grab; user-select: none; }
             .rail-scroll.rail-looping { -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 72px), transparent);
                 mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 72px), transparent); }
-            .rail-scroll > * { scroll-snap-align: start; }
-            .rail-scroll.dragging { cursor: grabbing; scroll-snap-type: none; }
+            .rail-scroll.dragging { cursor: grabbing; }
             .rail-list::-webkit-scrollbar, .no-scrollbar::-webkit-scrollbar { display: none; }
             h1, h2, h3, h4, .font-space { font-family: "Space Grotesk", sans-serif; }
 
@@ -513,6 +512,7 @@
             const railLoopH = () => (railLooping ? railList.children[adsData.length].offsetTop - railList.children[0].offsetTop : 0);
 
             function renderSponsors() {
+                railStop(); // dựng lại (đổi ngôn ngữ, đổi cỡ cửa sổ) thì dừng hoạt ảnh đang chạy
                 const cards = adsData.map((d, i) => sponsorCardHTML(d, i)).join("");
                 railList.innerHTML = cards;
                 railList.scrollTop = 0;
@@ -526,16 +526,41 @@
                 railList.classList.toggle("rail-looping", railLooping);
                 showStripItem(stripIndex);
             }
-            // Đã cuộn hết bản đầu: nhảy ngược đúng một chiều dài danh sách (hai vị trí trông giống hệt nhau nên không thấy giật)
-            function railWrap() { const h = railLoopH(); if (h && railList.scrollTop >= h - 2) railList.scrollTop -= h; }
-            function railNearest() {
-                return Array.from(railList.children).reduce((a, c) => (Math.abs(c.offsetTop - railList.scrollTop) < Math.abs(a.offsetTop - railList.scrollTop) ? c : a));
+            // Vòng lặp vô tận cả hai chiều: đưa vị trí về trong [0, một vòng) bằng cách cộng/trừ một chiều dài danh sách
+            // (hai vị trí trông giống hệt nhau nên không thấy giật)
+            function railNorm(top) { const h = railLoopH(); if (!h) return top; while (top >= h) top -= h; while (top < 0) top += h; return top; }
+            function railWrap() { const t = railNorm(railList.scrollTop); if (Math.abs(t - railList.scrollTop) > 1) railList.scrollTop = t; }
+            // Vị trí đầu thẻ gần một điểm cho trước (không vượt quá giới hạn cuộn)
+            function railSnapTop(near) {
+                const max = railList.scrollHeight - railList.clientHeight;
+                const tops = Array.from(railList.children).map((c) => c.offsetTop).filter((t) => t <= max + 1);
+                return tops.reduce((a, t) => (Math.abs(t - near) < Math.abs(a - near) ? t : a), tops[0] || 0);
             }
+
+            // Hoạt ảnh cuộn tự viết (mượt hơn cuộn "smooth" mặc định và chỉnh được thời lượng, kiểu chuyển động)
+            const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+            const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+            let railAnim = 0;
+            function railStop() { cancelAnimationFrame(railAnim); railAnim = 0; }
+            function railAnimate(to, ms, ease) {
+                railStop();
+                const from = railList.scrollTop, dist = to - from;
+                if (railReduced || Math.abs(dist) < 1) { railList.scrollTop = to; railWrap(); return; }
+                const t0 = performance.now();
+                const tick = (now) => {
+                    const k = Math.min(1, (now - t0) / ms);
+                    railList.scrollTop = from + dist * ease(k);
+                    if (k < 1) railAnim = requestAnimationFrame(tick);
+                    else { railAnim = 0; railWrap(); }
+                };
+                railAnim = requestAnimationFrame(tick);
+            }
+
             function railStep() {
-                if (!railLooping || railReduced || railHover || railDrag || document.hidden || Date.now() < railPausedUntil) return;
+                if (!railLooping || railReduced || railHover || railDrag || railAnim || document.hidden || Date.now() < railPausedUntil) return;
                 railWrap();
                 const next = Array.from(railList.children).find((c) => c.offsetTop > railList.scrollTop + 4);
-                if (next) railList.scrollTo({ top: next.offsetTop, behavior: "smooth" });
+                if (next) railAnimate(next.offsetTop, 1100, easeInOut);
             }
             setInterval(railStep, RAIL_STEP_MS);
             window.addEventListener("load", () => setTimeout(renderSponsors, 100)); // đo lại khi phông chữ và ảnh đã tải xong
@@ -543,33 +568,53 @@
             const railPause = () => (railPausedUntil = Date.now() + RAIL_IDLE_MS);
             railList.addEventListener("mouseenter", () => (railHover = true));
             railList.addEventListener("mouseleave", () => { railHover = false; railPause(); });
-            railList.addEventListener("wheel", railPause, { passive: true });
-            let railScrollEnd;
-            railList.addEventListener("scroll", () => { clearTimeout(railScrollEnd); railScrollEnd = setTimeout(() => { if (!railDrag) railWrap(); }, 160); }, { passive: true });
-            // Kéo bằng chuột: tắt khớp trong lúc kéo, thả ra thì trượt về thẻ gần nhất
+            // Lăn chuột: cuộn tự nhiên (vô tận hai chiều), ngừng lăn thì trượt êm về thẻ gần nhất
+            let railWheelEnd;
+            railList.addEventListener("wheel", (e) => {
+                railStop(); railPause();
+                const h = railLoopH();
+                if (h && e.deltaY < 0 && railList.scrollTop < 40) railList.scrollTop += h;
+                clearTimeout(railWheelEnd);
+                railWheelEnd = setTimeout(() => { railWrap(); railAnimate(railSnapTop(railList.scrollTop), 520, easeOut); }, 140);
+            }, { passive: true });
+
+            // Kéo bằng chuột có quán tính: thả tay khi đang vuốt nhanh thì trôi thêm theo đà, rồi giảm tốc dừng ở thẻ gần điểm dự kiến
             railList.addEventListener("pointerdown", (e) => {
                 if (e.pointerType !== "mouse" || e.button !== 0) return;
-                railDrag = { y: e.clientY, top: railList.scrollTop, moved: false };
+                railStop();
+                railDrag = { y: e.clientY, top: railList.scrollTop, moved: false, samples: [[performance.now(), e.clientY]] };
             });
             window.addEventListener("pointermove", (e) => {
                 if (!railDrag) return;
                 const dy = e.clientY - railDrag.y;
                 if (!railDrag.moved && Math.abs(dy) > 4) { railDrag.moved = true; railList.classList.add("dragging"); }
-                if (railDrag.moved) railList.scrollTop = railDrag.top - dy;
+                if (!railDrag.moved) return;
+                const h = railLoopH();
+                let top = railDrag.top - dy;
+                if (h && top < 0) { railDrag.top += h; top += h; }        // kéo ngược qua thẻ đầu: vòng sang cuối
+                if (h && top >= h) { railDrag.top -= h; top -= h; }       // kéo xuôi qua một vòng: vòng về đầu
+                railList.scrollTop = top;
+                railDrag.samples.push([performance.now(), e.clientY]);
+                if (railDrag.samples.length > 6) railDrag.samples.shift();
             });
             window.addEventListener("pointerup", () => {
                 if (!railDrag) return;
-                const moved = railDrag.moved;
+                const { moved, samples } = railDrag;
                 railDrag = null;
                 railPause();
                 if (!moved) return;
                 railJustDragged = true;
                 setTimeout(() => (railJustDragged = false), 300);
                 railList.classList.remove("dragging");
+                // Vận tốc kéo (px/ms) từ các mẫu cuối, dự đoán điểm dừng theo đà rồi chọn thẻ gần đó
+                const [t1, y1] = samples[0], [t2, y2] = samples[samples.length - 1];
+                const v = t2 > t1 ? (y2 - y1) / (t2 - t1) : 0;
                 railWrap();
-                railList.scrollTo({ top: railNearest().offsetTop, behavior: "smooth" });
+                const projected = railList.scrollTop - v * 260;
+                const target = railSnapTop(projected);
+                const dist = Math.abs(target - railList.scrollTop);
+                railAnimate(target, Math.min(900, 380 + dist * 0.9), easeOut);
             });
-            // Vừa kéo xong thì cú bấm đó không mở popup quảng cáo
             railList.addEventListener("click", (e) => { if (railJustDragged) { e.preventDefault(); e.stopPropagation(); railJustDragged = false; } }, true);
             let railResizeTimer;
             window.addEventListener("resize", () => { clearTimeout(railResizeTimer); railResizeTimer = setTimeout(renderSponsors, 200); });
