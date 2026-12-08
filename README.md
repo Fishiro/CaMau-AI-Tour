@@ -12,10 +12,9 @@ Trình duyệt ──► Vercel (public/index.html, vercel.json rewrite /api/*)
               Render: FastAPI (app/) ──► Gemini API (gemini-3.5-flash, xoay vòng nhiều key)
                     │                          │
                     └── công cụ truy vấn ◄─────┘  (model tự gọi function calling)
-                        data/local_data_normalize.csv  (453 cơ sở đã chuẩn hóa)
-                        data/knowledge.json            (960 đoạn tri thức RAG)
-                        data/reference_knowledge.csv   (150 mục hỏi-đáp chuẩn có nguồn)
-                        data/web_knowledge.csv         (16 mục từ cổng thông tin tỉnh Cà Mau: sáp nhập Bạc Liêu, Cà Mau ECO, cua, di tích)
+                        data/places.jsonl     (453 cơ sở đã chuẩn hóa)
+                        data/knowledge.jsonl  (1246 đoạn tri thức: bài báo đã làm sạch, hỏi-đáp chuẩn, cổng chính thống,
+                                               báo cáo chuyên sâu, dữ kiện có nguồn; sinh bởi scripts/build_knowledge.py)
 ```
 
 - **Không chạy model local** (không Ollama/Qwen, không GPU), server chỉ là API mỏng nên chạy được trên Render free.
@@ -48,11 +47,15 @@ app/
   prompt.py        system prompt
   main.py          /api/chat, /api/feedback, /api/health
 data/
-  local_data_normalize.csv   dữ liệu địa phương chuẩn hóa (cột: id, loai_hinh_chuan, xa_phuong, ten_co_so, dia_chi, sdt, mo_ta...)
-  knowledge.json             tri thức RAG đã cắt đoạn (≤2000 ký tự/đoạn), sinh từ rag_data_input/
-  reference_knowledge.csv    tri thức chuẩn đã kiểm chứng (cột: id, nhom, cau_hoi, thong_tin, nguon_url), được ưu tiên nhẹ khi tra cứu
-  web_knowledge.csv          tri thức từ trang chính thống (cột: id, chu_de, tieu_de, noi_dung, nguon_url, ngay_dang), cũng được ưu tiên nhẹ
-rag_data_input/    dữ liệu nguồn (CSV/XLSX: ẩm thực, lễ hội, phong tục Khmer, tin tức...) — giữ để cập nhật tri thức
+  places.jsonl       mỗi dòng một cơ sở (id, loai_hinh_chuan, xa_phuong, ten_co_so, dia_chi, sdt, mo_ta...)
+  knowledge.jsonl    mỗi dòng một đoạn tri thức (id, kind, origin, title, section, text, published, label, sources[], ref);
+                     ref=true (hỏi-đáp, cổng chính thống, báo cáo, dữ kiện) được ưu tiên nhẹ khi tra cứu
+                     — hai file này SINH TỰ ĐỘNG, không sửa tay
+rag_data_input/    dữ liệu nguồn
+  *.csv, *.xlsx      bài báo thô (ẩm thực, lễ hội, tin tức...): được làm sạch, lọc lạc đề, gộp trùng, cắt đoạn ~900 ký tự
+  curated/           nguồn biên tập tay: local_data_normalize.csv, reference_knowledge.csv, web_knowledge.csv,
+                     báo cáo *.md, dữ kiện có nguồn *.jsonl
+scripts/build_knowledge.py   dựng data/*.jsonl từ rag_data_input/ (chỉ dùng thư viện chuẩn Python)
 public/            frontend tĩnh (index.html, ảnh)
 vercel.json        rewrite /api/chat, /api/feedback, /api/health sang Render
 render.yaml        Blueprint Render
@@ -141,5 +144,8 @@ DNS chỉ giữ `@` và `www` (CNAME về Vercel). `CORS_ORIGINS` vẫn nên đ�
 
 ## Cập nhật tri thức
 
-Thêm/sửa dòng trong `data/local_data_normalize.csv` (giữ nguyên tên cột) hoặc đoạn trong `data/knowledge.json`
-(object `{"0": "đoạn văn", ...}`), hoặc thêm dòng vào `data/reference_knowledge.csv` (thông tin chuẩn kèm URL nguồn), commit và push; Render tự deploy. Không cần dựng lại vector.
+1. Thêm/sửa nguồn trong `rag_data_input/`: bài báo CSV/XLSX ở thư mục gốc; cơ sở, hỏi-đáp chuẩn, báo cáo `.md`
+   hoặc dữ kiện `.jsonl` (mỗi dòng `{"id", "title", "text", "as_of", "fact_type", "scope", "sources": [{"url"}]}`) trong `curated/`.
+2. Chạy `python scripts/build_knowledge.py`: script in số mục và danh sách bài bị bỏ (lạc đề, lỗi bảng mã, bình luận
+   Facebook) hoặc bị gộp vì trùng, để rà lại.
+3. Chạy `python -m pytest tests`, commit cả nguồn lẫn `data/*.jsonl`, push; Render tự deploy. Không cần dựng lại vector.

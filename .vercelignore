@@ -9,3 +9,4 @@ render.yaml
 .env.example
 README.md
 *.docx
+scripts/

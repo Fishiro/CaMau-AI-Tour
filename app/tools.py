@@ -1,30 +1,33 @@
-"""Dữ liệu địa phương chuẩn hóa + các công cụ để Gemini gọi (function calling)."""
-import csv
+"""Dữ liệu địa phương chuẩn hóa + các công cụ để Gemini gọi (function calling).
+Dữ liệu sinh bởi scripts/build_knowledge.py từ rag_data_input/: data/places.jsonl và data/knowledge.jsonl."""
 import json
 import math
-import re
-import unicodedata
 
 from .config import DATA_DIR
+from .text import norm
 
 # --------------------------------------------------------------------------- #
 # Dữ liệu địa phương + công cụ truy vấn
 # --------------------------------------------------------------------------- #
 
 
-def norm(s: str) -> str:
-    s = unicodedata.normalize("NFD", (s or "").lower().replace("đ", "d"))
-    s = "".join(c for c in s if unicodedata.category(c) != "Mn")
-    return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9\s]", " ", s)).strip()
+def _read_jsonl(name: str) -> list[dict]:
+    path = DATA_DIR / name
+    if not path.exists():
+        return []
+    rows = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        try:
+            r = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(r, dict):
+            rows.append(r)
+    return rows
 
 
 def _load_places() -> list[dict]:
-
-    path = DATA_DIR / "local_data_normalize.csv"
-    if not path.exists():
-        return []
-    with open(path, encoding="utf-8-sig", newline="") as f:
-        rows = list(csv.DictReader(f))
+    rows = _read_jsonl("places.jsonl")
     for r in rows:
         r["_name"] = norm(r["ten_co_so"])
         r["_all"] = norm(" ".join([r["ten_co_so"], r["loai_hinh_chuan"], r["loai_hinh_goc"], r["xa_phuong"], r["dia_chi"], r["mo_ta"]]))
@@ -33,70 +36,24 @@ def _load_places() -> list[dict]:
     return rows
 
 
+def render_chunk(r: dict) -> str:
+    """Một dòng knowledge.jsonl → đoạn văn trả cho Gemini: tiêu đề | mục (nhãn thận trọng): nội dung (Nguồn: tối đa 3 URL, ngày đăng).
+    URL ở cuối nên nếu đoạn bị cắt ở 1200 ký tự thì mất nguồn phụ trước, không mất nội dung."""
+    head = " | ".join(x for x in (r.get("title"), r.get("section")) if x)
+    if r.get("label"):
+        head += f" ({r['label']})"
+    sep = " " if r.get("kind") == "qa" else ": "  # hỏi-đáp: câu hỏi rồi trả lời
+    out = f"{head}{sep}{r['text']}" if head else r["text"]
+    tail = "; ".join((r.get("sources") or [])[:3])
+    if r.get("published"):
+        tail = f"{tail}, đăng {r['published']}" if tail else f"đăng {r['published']}"
+    return f"{out} (Nguồn: {tail})" if tail else out
+
+
 def _load_chunks() -> list[dict]:
-    path = DATA_DIR / "knowledge.json"
-    if not path.exists():
-        return []
-    data = json.loads(path.read_text(encoding="utf-8"))
-    texts = list(data.values()) if isinstance(data, dict) else list(data)
-    chunks = [{"text": t, "_n": norm(t)} for t in texts]
-    # Tri thức chuẩn đã kiểm chứng (hỏi-đáp có nguồn) và tri thức từ cổng thông tin chính thống: ưu tiên nhẹ khi tra cứu.
-    ref = DATA_DIR / "reference_knowledge.csv"
-    if ref.exists():
-        with open(ref, encoding="utf-8-sig", newline="") as f:
-            for r in csv.DictReader(f):
-                text = f"{r['cau_hoi']} {r['thong_tin']}"
-                if r.get("nguon_url"):
-                    text += f" (Nguồn: {r['nguon_url']})"
-                chunks.append({"text": text, "_n": norm(text), "ref": True})
-    web = DATA_DIR / "web_knowledge.csv"
-    if web.exists():
-        with open(web, encoding="utf-8-sig", newline="") as f:
-            for r in csv.DictReader(f):
-                text = f"{r['tieu_de']}. {r['noi_dung']} (Nguồn: {r['nguon_url']}" + (f", đăng {r['ngay_dang']}" if r.get("ngay_dang") else "") + ")"
-                chunks.append({"text": text, "_n": norm(text), "ref": True})
-    for md in sorted(DATA_DIR.glob("*.md")):
-        chunks.extend(_md_chunks(md.read_text(encoding="utf-8")))
-    return chunks
-
-
-MD_LINK = re.compile(r"\[([^\]]+)\]\((https?://[^)\s]+)\)")
-
-
-def _md_chunks(md: str) -> list[dict]:
-    """Báo cáo Markdown → mỗi đoạn/dòng bảng là một mục, kèm tiêu đề mục và tên báo cáo.
-    Link [tên](url) đổi thành tên trong câu, URL dồn về cuối (bị cắt trước nếu quá dài) và không tính khi tra từ khóa."""
-    lines = md.splitlines()
-    title = next((l.lstrip("# ").strip() for l in lines if l.startswith("# ")), "")
-    heads: dict[int, str] = {}
-    chunks, header_row = [], ""
-    for block in re.split(r"\n\s*\n", md):
-        block = block.strip()
-        m = re.match(r"^(#{1,6})\s+(.*)", block)
-        if m:
-            level = len(m.group(1))
-            heads = {k: v for k, v in heads.items() if k < level}
-            heads[level] = m.group(2).strip()
-            continue
-        if not block or block == "---" or block.startswith("- ["):  # bỏ danh mục nguồn thuần link
-            continue
-        section = " > ".join(heads[k] for k in sorted(heads) if k > 1)
-        if not section:  # phần mở đầu (phiên bản, phạm vi) liệt kê đủ mọi chủ đề nên khớp mọi câu hỏi: bỏ
-            continue
-        rows = [block]
-        if block.startswith("|"):  # bảng: mỗi dòng dữ liệu một mục, kèm dòng tiêu đề cột
-            table = [r for r in block.splitlines() if r.startswith("|") and not re.match(r"^\|[\s:|-]+\|$", r)]
-            header_row, rows = table[0], table[1:]
-        for row in rows:
-            urls = MD_LINK.findall(row)
-            body = MD_LINK.sub(r"\1", row).replace("**", "").strip()
-            if row.startswith("|"):
-                body = f"{header_row} {body}".replace("|", " ").strip()
-            text = f"{title} | {section}: {body}"
-            if urls:
-                text += " (Nguồn: " + "; ".join(u for _, u in urls) + ")"
-            chunks.append({"text": text, "_n": norm(f"{title} {section} {body}"), "ref": True})
-    return chunks
+    # ref: tri thức chuẩn có nguồn (hỏi-đáp kiểm chứng, cổng chính thống, báo cáo, dữ kiện) được ưu tiên nhẹ khi tra cứu
+    return [{"text": render_chunk(r), "_n": norm(f"{r.get('title', '')} {r.get('section', '')} {r['text']}"), "ref": bool(r.get("ref"))}
+            for r in _read_jsonl("knowledge.jsonl") if r.get("text")]
 
 
 PLACES = _load_places()
