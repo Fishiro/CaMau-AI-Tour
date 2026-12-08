@@ -30,7 +30,7 @@ html[data-theme] body { color: #e8e2d0; background: url("resource/decor/bg-rung-
 html[data-theme] h1, html[data-theme] h2, html[data-theme] h3, html[data-theme] .font-space { font-family: "Be Vietnam Pro", "Plus Jakarta Sans", sans-serif; letter-spacing: -.01em; }
 /* Hai thanh nằm trên cùng (trên lớp cành) và có nền đặc để không nhìn xuyên thấy cuống cành */
 html[data-theme] .app-header, html[data-theme] .app-footer { position: relative; z-index: 60; backdrop-filter: none; }
-html[data-theme] .app-header { background: #10281d; border-bottom: 1px solid rgba(212, 166, 74, .35); box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
+html[data-theme] .app-header { background: #10281d; box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
 html[data-theme] .app-header h1 { color: #f3e3b5; }
 html[data-theme] .app-header p { color: rgba(232, 226, 208, .7); }
 html[data-theme] .app-header .icon-btn { color: #e8e2d0; }
@@ -42,37 +42,37 @@ html[data-theme="c"] .chat-body { background: transparent; }
 html[data-theme="c"] .chat-input { background: transparent; }
 html[data-theme] .chat-bubble-ai { background: #eadfd3; border-color: #e0d3c3; }
 html[data-theme] .chat-bubble-user { background: #1f4d36; }
-html[data-theme] .btn-primary { background: #1f4d36; border-color: #b8913f; }
-html[data-theme] .app-footer { background: #10281d; border-top: 1px solid rgba(212, 166, 74, .35); color: rgba(232, 226, 208, .7); }
+html[data-theme] .btn-primary { background: #1f4d36; }
+html[data-theme] .app-footer { background: #10281d; color: rgba(232, 226, 208, .7); }
 html[data-theme] .app-footer .text-slate-900, html[data-theme] .app-footer a, html[data-theme] .app-footer button { color: #f3e3b5; }
-html[data-theme] .rail-list > button { background: rgba(255, 255, 255, .04); border-color: rgba(212, 166, 74, .35); }
+html[data-theme] .rail-list > button { background: rgba(255, 255, 255, .04); }
 /* Dải tiêu đề dưới mỗi banner tài trợ: nền vân vỏ tràm, chữ tối */
-html[data-theme] .rail-card-title { background: url("resource/decor/vo-tram-1024.webp") center/720px; border-top: 1px solid rgba(160, 120, 60, .3); }
+html[data-theme] .rail-card-title { background: url("resource/decor/vo-tram-1024.webp") center/720px; }
 html[data-theme] .rail-list > button .rail-card-title .text-slate-800 { color: #1f4d36; }
-html[data-theme] #rail-right > button { border-color: rgba(212, 166, 74, .5); color: #f3cf7a; background: transparent; }
+html[data-theme] #rail-right > button { color: #f3cf7a; background: transparent; }
 html[data-theme] .quick-chip { background: #eadfd3; border-color: #e0d3c3; color: #1f4d36; }
 html[data-theme] .rc-note { color: rgba(243, 227, 181, .9); text-shadow: 0 1px 3px rgba(0, 0, 0, .75); }
 html[data-theme] .rc-note a:hover { color: #f3e3b5; }
-html[data-theme] #sponsor-strip { background: rgba(16, 40, 29, .92); border-color: rgba(212, 166, 74, .3); }
+html[data-theme] #sponsor-strip { background: rgba(16, 40, 29, .92); }
 html[data-theme] #sponsor-strip #strip-title { color: #f3e3b5; }
 
 /* =================== Vỏ tràm: thanh trên cùng, footer và tấm nền cột tài trợ bằng vỏ tràm sáng, chữ tối =================== */
 html[data-theme="c"] .app-header { background: url("resource/decor/vo-tram-1024.webp") center/720px;
-    border-bottom: 2px solid rgba(160, 120, 60, .45); box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
 html[data-theme="c"] .app-header h1 { color: #1f3b2c; }
 html[data-theme="c"] .app-header p { color: #4f6455; }
 html[data-theme="c"] .app-header .icon-btn { color: #1f4d36; }
 html[data-theme="c"] .app-header .icon-btn:hover { background: rgba(31, 77, 54, .1); }
 html[data-theme="c"] .app-header .icon-btn-warm { background: rgba(180, 120, 40, .16); color: #8a5a12; }
 html[data-theme="c"] .app-footer { background: url("resource/decor/vo-tram-1024.webp") center/720px;
-    border-top: 2px solid rgba(160, 120, 60, .45); color: #4f6455; }
+    color: #4f6455; }
 html[data-theme="c"] .app-footer .text-slate-900, html[data-theme="c"] .app-footer a, html[data-theme="c"] .app-footer button { color: #1f4d36; }
 html[data-theme="c"] .chat-panel { background: transparent; border-radius: 20px; box-shadow: none; }
 html[data-theme="c"] #rail-right { margin: 20px 0; padding: 12px; border-radius: 18px;
     background: url("resource/decor/vo-tram-1024.webp") center/720px;
     box-shadow: 0 18px 40px -20px rgba(0, 0, 0, .7); }
-html[data-theme="c"] .rail-list > button { background: #f1e7da; border-color: rgba(160, 120, 60, .45); }
-html[data-theme="c"] #rail-right > button { color: #f1e7d8; background: #1f4d36; border: 1px dashed rgba(212, 166, 74, .7) !important; }
+html[data-theme="c"] .rail-list > button { background: #f1e7da; }
+html[data-theme="c"] #rail-right > button { color: #f1e7d8; background: #1f4d36; }
 html[data-theme="c"] #rail-right > button:hover { background: #285f45; }
 
 /* =================== Không viền mảnh: các khối tách khỏi nền bằng bóng đổ và màu nền =================== */
