@@ -1,0 +1,1882 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-08T17:52:36Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 1544232821,
+  "lat": 8.8701819,
+  "lon": 105.0502118,
+  "tags": {
+    "amenity": "ferry_terminal",
+    "ferry": "yes",
+    "name": "Phà Cây Dương (đoạn Hàm Rồng)",
+    "public_transport": "stop_position"
+  }
+},
+{
+  "type": "node",
+  "id": 1811111128,
+  "lat": 9.6340810,
+  "lon": 105.8114188,
+  "tags": {
+    "amenity": "hospital",
+    "name": "Bệnh viện Mỹ Tú"
+  }
+},
+{
+  "type": "node",
+  "id": 2341682594,
+  "lat": 9.5453857,
+  "lon": 105.9329961,
+  "tags": {
+    "amenity": "townhall",
+    "name": "UBND xã Đại Tâm"
+  }
+},
+{
+  "type": "node",
+  "id": 2341682605,
+  "lat": 9.5005726,
+  "lon": 105.8496213,
+  "tags": {
+    "amenity": "townhall",
+    "name": "UBND xã Thạnh Phú"
+  }
+},
+{
+  "type": "node",
+  "id": 2341683359,
+  "lat": 9.4316949,
+  "lon": 105.7477556,
+  "tags": {
+    "amenity": "townhall",
+    "name": "Trung tâm Văn hóa Thể thao Thạnh Trị"
+  }
+},
+{
+  "type": "node",
+  "id": 2341683454,
+  "lat": 9.4283400,
+  "lon": 105.7410426,
+  "tags": {
+    "amenity": "townhall",
+    "name": "UBND Huyện Thạnh Trị"
+  }
+},
+{
+  "type": "node",
+  "id": 3089185631,
+  "lat": 8.7585003,
+  "lon": 104.9958685,
+  "tags": {
+    "amenity": "ferry_terminal",
+    "ferry": "yes",
+    "public_transport": "station"
+  }
+},
+{
+  "type": "node",
+  "id": 5209770521,
+  "lat": 8.9174800,
+  "lon": 104.9389708,
+  "tags": {
+    "name": "Ủy ban nhân dân xã Phú Thuận",
+    "office": "government"
+  }
+},
+{
+  "type": "node",
+  "id": 5209770522,
+  "lat": 8.9168807,
+  "lon": 104.9384527,
+  "tags": {
+    "amenity": "hospital",
+    "name": "Trung tâm ý tế xã Phú Thuận"
+  }
+},
+{
+  "type": "node",
+  "id": 5251467819,
+  "lat": 9.4203271,
+  "lon": 105.6915745,
+  "tags": {
+    "name": "Ủy ban nhân dân TT. HƯng Lợi",
+    "office": "government",
+    "opening_hours": "Mo-Fr 07:30-11:00,13:30-17:00"
+  }
+},
+{
+  "type": "node",
+  "id": 5253367695,
+  "lat": 9.4180224,
+  "lon": 105.6940810,
+  "tags": {
+    "amenity": "post_office",
+    "name": "Bưu điện TT Hưng Lợi"
+  }
+},
+{
+  "type": "node",
+  "id": 5253367706,
+  "lat": 9.4192422,
+  "lon": 105.6913143,
+  "tags": {
+    "amenity": "clinic",
+    "name": "trạm y tế thị trấn Hưng Lợi"
+  }
+},
+{
+  "type": "node",
+  "id": 5253367711,
+  "lat": 9.4196338,
+  "lon": 105.6925213,
+  "tags": {
+    "amenity": "police",
+    "name": "Công an thị trấn Hưng lợi",
+    "opening_hours": "24/7"
+  }
+},
+{
+  "type": "node",
+  "id": 5267767923,
+  "lat": 9.1757704,
+  "lon": 105.1709436,
+  "tags": {
+    "amenity": "bus_station",
+    "bus": "yes",
+    "name": "Bến xe Cà Mau",
+    "public_transport": "station"
+  }
+},
+{
+  "type": "node",
+  "id": 5418380438,
+  "lat": 9.1954171,
+  "lon": 105.1735337,
+  "tags": {
+    "amenity": "post_office"
+  }
+},
+{
+  "type": "node",
+  "id": 6427445762,
+  "lat": 8.5974592,
+  "lon": 104.7637497,
+  "tags": {
+    "healthcare": "alternative",
+    "name": "Quầy thuốc Tây Ngọc Diễm"
+  }
+},
+{
+  "type": "node",
+  "id": 6970735105,
+  "lat": 8.7622409,
+  "lon": 105.1882255,
+  "tags": {
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "Trạm Y tế xã Tam Giang Tây"
+  }
+},
+{
+  "type": "node",
+  "id": 7826478117,
+  "lat": 9.5934366,
+  "lon": 105.3575136,
+  "tags": {
+    "amenity": "ferry_terminal",
+    "ferry": "yes",
+    "public_transport": "station"
+  }
+},
+{
+  "type": "node",
+  "id": 7949786263,
+  "lat": 8.7560534,
+  "lon": 104.9988406,
+  "tags": {
+    "amenity": "ferry_terminal",
+    "ferry": "yes",
+    "public_transport": "station"
+  }
+},
+{
+  "type": "node",
+  "id": 8232877916,
+  "lat": 9.0715691,
+  "lon": 105.3246825,
+  "tags": {
+    "amenity": "ferry_terminal",
+    "ferry": "yes",
+    "name": "Phà Đập Hai Hạt (Hoàng Phục)",
+    "public_transport": "stop_position"
+  }
+},
+{
+  "type": "node",
+  "id": 9734257462,
+  "lat": 8.7654615,
+  "lon": 104.9952305,
+  "tags": {
+    "amenity": "police",
+    "name": "Công an Huyện Nam Căn"
+  }
+},
+{
+  "type": "node",
+  "id": 9753863426,
+  "lat": 9.5924687,
+  "lon": 105.3580507,
+  "tags": {
+    "amenity": "ferry_terminal",
+    "ferry": "yes",
+    "public_transport": "station"
+  }
+},
+{
+  "type": "node",
+  "id": 10928122298,
+  "lat": 8.9985355,
+  "lon": 105.1985396,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy",
+    "name": "Quầy thuốc Huỳnh Trang"
+  }
+},
+{
+  "type": "node",
+  "id": 10928131012,
+  "lat": 8.9976012,
+  "lon": 105.1964936,
+  "tags": {
+    "amenity": "post_office",
+    "name": "Viettel Post"
+  }
+},
+{
+  "type": "node",
+  "id": 12766805519,
+  "lat": 9.2648124,
+  "lon": 105.0191615,
+  "tags": {
+    "amenity": "ferry_terminal",
+    "cargo": "passengers"
+  }
+},
+{
+  "type": "node",
+  "id": 12766866598,
+  "lat": 9.4064422,
+  "lon": 105.0614888,
+  "tags": {
+    "amenity": "ferry_terminal",
+    "cargo": "passengers;vehicle"
+  }
+},
+{
+  "type": "node",
+  "id": 12766866599,
+  "lat": 9.4068375,
+  "lon": 105.0621221,
+  "tags": {
+    "amenity": "ferry_terminal",
+    "cargo": "passengers;vehicle"
+  }
+},
+{
+  "type": "node",
+  "id": 12803093763,
+  "lat": 9.6106077,
+  "lon": 105.0956655,
+  "tags": {
+    "amenity": "ferry_terminal",
+    "cargo": "passengers"
+  }
+},
+{
+  "type": "node",
+  "id": 13959149601,
+  "lat": 9.0356932,
+  "lon": 105.0783725,
+  "tags": {
+    "addr:street": "Đường tỉnh 988B",
+    "name:en": "Tan Hung Commitee",
+    "name:vi": "Ủy Ban Nhân Dân Xã Tân Hưng",
+    "office": "government",
+    "phone": "02903770456"
+  }
+},
+{
+  "type": "node",
+  "id": 14308475711,
+  "lat": 9.1337342,
+  "lon": 105.2851147,
+  "tags": {
+    "amenity": "townhall",
+    "name": "Trung Tâm HCC xã Định Thành"
+  }
+},
+{
+  "type": "node",
+  "id": 14308551903,
+  "lat": 9.1382922,
+  "lon": 105.2852503,
+  "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "Trạm Y Tế xã Định Thành"
+  }
+},
+{
+  "type": "node",
+  "id": 14308596629,
+  "lat": 9.1299109,
+  "lon": 105.2819722,
+  "tags": {
+    "name": "Đảng Ủy xã Định Thành",
+    "office": "government"
+  }
+},
+{
+  "type": "node",
+  "id": 14308606194,
+  "lat": 9.1314512,
+  "lon": 105.2849404,
+  "tags": {
+    "name": "Công An xã Định Thành",
+    "office": "government"
+  }
+},
+{
+  "type": "node",
+  "id": 14308645913,
+  "lat": 9.1382053,
+  "lon": 105.2842018,
+  "tags": {
+    "amenity": "townhall",
+    "name": "Trung Tâm Công Ích xã Định Thành"
+  }
+},
+{
+  "type": "node",
+  "id": 14308805891,
+  "lat": 9.1318032,
+  "lon": 105.2842808,
+  "tags": {
+    "healthcare": "yes",
+    "name": "Phòng Khám An Phước"
+  }
+},
+{
+  "type": "node",
+  "id": 14311354655,
+  "lat": 9.1275217,
+  "lon": 105.2855180,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy",
+    "name": "Quầy Thuốc Ngọc Thúy"
+  }
+},
+{
+  "type": "node",
+  "id": 14311362962,
+  "lat": 9.1329156,
+  "lon": 105.2843124,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy",
+    "name": "Quầy Thuốc Tây Trung Hiếu"
+  }
+},
+{
+  "type": "node",
+  "id": 14311373697,
+  "lat": 9.1319061,
+  "lon": 105.2844028,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy",
+    "name": "Quầy Thuốc Tây Hoàng Siêng"
+  }
+},
+{
+  "type": "node",
+  "id": 14311375167,
+  "lat": 9.1079411,
+  "lon": 105.2801505,
+  "tags": {
+    "amenity": "townhall",
+    "name": "Trụ Sở ấp Kinh Xáng"
+  }
+},
+{
+  "type": "node",
+  "id": 14311418192,
+  "lat": 9.1349798,
+  "lon": 105.2842027,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy",
+    "name": "Nhà Thuốc Sơn Hà"
+  }
+},
+{
+  "type": "node",
+  "id": 14311439906,
+  "lat": 9.1373658,
+  "lon": 105.2839761,
+  "tags": {
+    "amenity": "pharmacy",
+    "healthcare": "pharmacy",
+    "name": "Quầy Thuốc Minh Tú"
+  }
+},
+{
+  "type": "node",
+  "id": 14311439911,
+  "lat": 9.1393785,
+  "lon": 105.2835865,
+  "tags": {
+    "amenity": "doctors",
+    "healthcare": "doctor",
+    "name": "Bác sĩ Phạm Hoàng Đa"
+  }
+},
+{
+  "type": "node",
+  "id": 14459551278,
+  "lat": 8.8711695,
+  "lon": 105.0512832,
+  "tags": {
+    "amenity": "ferry_terminal",
+    "ferry": "yes",
+    "name": "Phà Cây Dương (đoạn Cái Keo)",
+    "public_transport": "stop_position"
+  }
+},
+{
+  "type": "node",
+  "id": 14459924425,
+  "lat": 9.6370829,
+  "lon": 104.9397087,
+  "tags": {
+    "amenity": "ferry_terminal",
+    "ferry": "yes",
+    "name": "Phà Chủ Vàng",
+    "public_transport": "stop_position"
+  }
+},
+{
+  "type": "node",
+  "id": 14459924427,
+  "lat": 9.6377180,
+  "lon": 104.9403978,
+  "tags": {
+    "amenity": "ferry_terminal",
+    "ferry": "yes",
+    "name": "Phà Chủ Vàng",
+    "public_transport": "stop_position"
+  }
+},
+{
+  "type": "way",
+  "id": 225518614,
+  "center": {
+    "lat": 9.2937168,
+    "lon": 105.7284972
+  },
+  "tags": {
+    "amenity": "townhall",
+    "building": "yes",
+    "name": "Sở Tài Nguyên M&T Bạc Liêu"
+  }
+},
+{
+  "type": "way",
+  "id": 225518615,
+  "center": {
+    "lat": 9.2933096,
+    "lon": 105.7276502
+  },
+  "tags": {
+    "amenity": "townhall",
+    "building": "yes",
+    "name": "Sở xây dựng"
+  }
+},
+{
+  "type": "way",
+  "id": 225518616,
+  "center": {
+    "lat": 9.2931478,
+    "lon": 105.7272957
+  },
+  "tags": {
+    "amenity": "townhall",
+    "building": "yes",
+    "name": "Sở Công Thương"
+  }
+},
+{
+  "type": "way",
+  "id": 225518617,
+  "center": {
+    "lat": 9.2930256,
+    "lon": 105.7269328
+  },
+  "tags": {
+    "amenity": "townhall",
+    "building": "yes",
+    "name": "Sở giao thông vận tải"
+  }
+},
+{
+  "type": "way",
+  "id": 225518618,
+  "center": {
+    "lat": 9.2928735,
+    "lon": 105.7265985
+  },
+  "tags": {
+    "amenity": "townhall",
+    "building": "yes",
+    "name": "Sở Y tế"
+  }
+},
+{
+  "type": "way",
+  "id": 225518619,
+  "center": {
+    "lat": 9.2927088,
+    "lon": 105.7261133
+  },
+  "tags": {
+    "amenity": "townhall",
+    "building": "yes",
+    "name": "Sở giáo dục và đào tạo"
+  }
+},
+{
+  "type": "way",
+  "id": 225518620,
+  "center": {
+    "lat": 9.2956096,
+    "lon": 105.7264612
+  },
+  "tags": {
+    "amenity": "townhall",
+    "name": "Cty Điện lực"
+  }
+},
+{
+  "type": "way",
+  "id": 225518621,
+  "center": {
+    "lat": 9.2953711,
+    "lon": 105.7261290
+  },
+  "tags": {
+    "amenity": "townhall",
+    "name": "Cục thuế"
+  }
+},
+{
+  "type": "way",
+  "id": 225518622,
+  "center": {
+    "lat": 9.2950851,
+    "lon": 105.7255148
+  },
+  "tags": {
+    "amenity": "townhall",
+    "name": "BHXH Bạc Liêu"
+  }
+},
+{
+  "type": "way",
+  "id": 225518625,
+  "center": {
+    "lat": 9.2919395,
+    "lon": 105.7234343
+  },
+  "tags": {
+    "amenity": "townhall",
+    "building": "yes",
+    "name": "Đảng ủy khối"
+  }
+},
+{
+  "type": "way",
+  "id": 225519362,
+  "center": {
+    "lat": 9.2925124,
+    "lon": 105.7279922
+  },
+  "tags": {
+    "addr:housenumber": "9",
+    "addr:street": "Nguyễn Tất Thành",
+    "landuse": "commercial",
+    "name": "Sở Tài chính tỉnh Bạc Liêu",
+    "office": "government"
+  }
+},
+{
+  "type": "way",
+  "id": 225519363,
+  "center": {
+    "lat": 9.2921216,
+    "lon": 105.7281532
+  },
+  "tags": {
+    "landuse": "commercial",
+    "name": "Chi cục Văn thư - Lưu trữ tỉnh Bạc Liêu",
+    "office": "government"
+  }
+},
+{
+  "type": "way",
+  "id": 225519366,
+  "center": {
+    "lat": 9.2928343,
+    "lon": 105.7290890
+  },
+  "tags": {
+    "landuse": "commercial",
+    "name": "Sở Nông nghiệp và Phát triển nông thôn tỉnh Bạc Liêu",
+    "office": "government"
+  }
+},
+{
+  "type": "way",
+  "id": 225519367,
+  "center": {
+    "lat": 9.2932374,
+    "lon": 105.7299400
+  },
+  "tags": {
+    "government": "prosecutor",
+    "landuse": "commercial",
+    "name": "Viện Kiểm sát nhân dân tỉnh Bạc Liêu",
+    "office": "government"
+  }
+},
+{
+  "type": "way",
+  "id": 225519369,
+  "center": {
+    "lat": 9.2940765,
+    "lon": 105.7310156
+  },
+  "tags": {
+    "landuse": "commercial",
+    "name": "Sở Tư pháp tỉnh Bạc Liêu",
+    "office": "government"
+  }
+},
+{
+  "type": "way",
+  "id": 225519370,
+  "center": {
+    "lat": 9.2951200,
+    "lon": 105.7294792
+  },
+  "tags": {
+    "amenity": "police",
+    "name": "Công an tỉnh Bạc Liêu"
+  }
+},
+{
+  "type": "way",
+  "id": 225519377,
+  "center": {
+    "lat": 9.2952993,
+    "lon": 105.7234774
+  },
+  "tags": {
+    "amenity": "townhall",
+    "building": "yes",
+    "name": "Kho bạc nhà nước Bạc Liêu"
+  }
+},
+{
+  "type": "way",
+  "id": 225519378,
+  "center": {
+    "lat": 9.2951349,
+    "lon": 105.7230709
+  },
+  "tags": {
+    "amenity": "townhall",
+    "building": "yes",
+    "name": "Ngân hàng nhà nước Bạc Liêu"
+  }
+},
+{
+  "type": "way",
+  "id": 225519382,
+  "center": {
+    "lat": 9.2867295,
+    "lon": 105.7233381
+  },
+  "tags": {
+    "amenity": "post_office",
+    "building": "yes",
+    "name": "Bưu điện Bạc Liêu"
+  }
+},
+{
+  "type": "way",
+  "id": 225519383,
+  "center": {
+    "lat": 9.2868347,
+    "lon": 105.7236647
+  },
+  "tags": {
+    "amenity": "townhall",
+    "building": "yes",
+    "name": "Thành ủy"
+  }
+},
+{
+  "type": "way",
+  "id": 225519384,
+  "center": {
+    "lat": 9.2862541,
+    "lon": 105.7237467
+  },
+  "tags": {
+    "amenity": "townhall",
+    "building": "yes",
+    "name": "UBND Thành phố Bạc Liêu"
+  }
+},
+{
+  "type": "way",
+  "id": 225533917,
+  "center": {
+    "lat": 9.2833612,
+    "lon": 105.7196048
+  },
+  "tags": {
+    "addr:housenumber": "6",
+    "addr:street": "Nguyễn Huệ",
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "healthcare:speciality": "general",
+    "name": "Bệnh viện Đa khoa Bạc Liêu",
+    "operator": "Sở Y tế tỉnh Cà Mau"
+  }
+},
+{
+  "type": "way",
+  "id": 429060475,
+  "center": {
+    "lat": 9.2934306,
+    "lon": 105.7304128
+  },
+  "tags": {
+    "amenity": "courthouse",
+    "building": "yes",
+    "name": "Toà án nhân dân tỉnh Bạc Liêu"
+  }
+},
+{
+  "type": "way",
+  "id": 538170832,
+  "center": {
+    "lat": 8.9173237,
+    "lon": 104.9390272
+  },
+  "tags": {
+    "government": "government",
+    "name": "Ủy ban nhân dân xã Phú Thuận",
+    "office": "government"
+  }
+},
+{
+  "type": "way",
+  "id": 543222894,
+  "center": {
+    "lat": 9.0932658,
+    "lon": 104.8593257
+  },
+  "tags": {
+    "building": "yes",
+    "name": "UBND xã Khánh Hải",
+    "office": "government",
+    "opening_hours": "Mo-Fr 07:00-11:00, 13:00-17:00; Sa 07:00-11:00",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 543426870,
+  "center": {
+    "lat": 9.4192276,
+    "lon": 105.6912768
+  },
+  "tags": {
+    "amenity": "clinic",
+    "name": "trạm y tế thị trấn Hưng Lợi",
+    "opening_hours": "24/7"
+  }
+},
+{
+  "type": "way",
+  "id": 548924386,
+  "center": {
+    "lat": 9.0930785,
+    "lon": 104.8583368
+  },
+  "tags": {
+    "addr:district": "Trần Văn Thời",
+    "addr:province": "Cà Mau",
+    "addr:subdistrict": "Khánh Hải",
+    "amenity": "hospital",
+    "building": "yes",
+    "name": "Trạm y tế"
+  }
+},
+{
+  "type": "way",
+  "id": 630057360,
+  "center": {
+    "lat": 9.1769106,
+    "lon": 105.1778908
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "closest_town": "Ca Mau",
+    "ele": "2",
+    "iata": "CAH",
+    "icao": "VVCM",
+    "name": "Sân bay Cà Mau",
+    "name:en": "Ca Mau Airport",
+    "name:zh": "金瓯机场",
+    "operator": "Southern Airports Authority",
+    "source": "wikipedia",
+    "type": "public",
+    "wikidata": "Q900492",
+    "wikipedia": "en:Ca Mau Airport"
+  }
+},
+{
+  "type": "way",
+  "id": 667871343,
+  "center": {
+    "lat": 9.4615492,
+    "lon": 105.9429458
+  },
+  "tags": {
+    "amenity": "townhall",
+    "landuse": "commercial",
+    "name": "UBND xã Ngọc Đông"
+  }
+},
+{
+  "type": "way",
+  "id": 669955443,
+  "center": {
+    "lat": 8.6568581,
+    "lon": 105.0567667
+  },
+  "tags": {
+    "government": "administrative",
+    "landuse": "commercial",
+    "name": "UBND Xã Phan Ngọc Hiển",
+    "office": "government"
+  }
+},
+{
+  "type": "way",
+  "id": 669955488,
+  "center": {
+    "lat": 8.6030371,
+    "lon": 104.7542183
+  },
+  "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "Bệnh viện Đa khoa khu vực Đất Mũi"
+  }
+},
+{
+  "type": "way",
+  "id": 670869968,
+  "center": {
+    "lat": 8.6435413,
+    "lon": 105.0429037
+  },
+  "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "Bệnh viện Đa khoa Ngọc Hiển",
+    "operator": "Sở Y tế tỉnh Cà Mau"
+  }
+},
+{
+  "type": "way",
+  "id": 671242030,
+  "center": {
+    "lat": 9.5610701,
+    "lon": 105.5944128
+  },
+  "tags": {
+    "amenity": "townhall",
+    "landuse": "commercial",
+    "name": "UBND phường 1"
+  }
+},
+{
+  "type": "way",
+  "id": 671242048,
+  "center": {
+    "lat": 9.5636707,
+    "lon": 105.6038106
+  },
+  "tags": {
+    "landuse": "commercial",
+    "name": "Viện Kiểm sát Nhân dân Thị xã Ngã Năm",
+    "office": "government"
+  }
+},
+{
+  "type": "way",
+  "id": 671242052,
+  "center": {
+    "lat": 9.5645521,
+    "lon": 105.6035719
+  },
+  "tags": {
+    "government": "tax",
+    "landuse": "commercial",
+    "name": "Chi cục Thuế Thị xã Ngã Năm",
+    "office": "government"
+  }
+},
+{
+  "type": "way",
+  "id": 671242055,
+  "center": {
+    "lat": 9.5648354,
+    "lon": 105.6037516
+  },
+  "tags": {
+    "government": "treasury",
+    "landuse": "commercial",
+    "name": "Kho bạc Nhà nước Thị xã Ngã Năm",
+    "office": "government"
+  }
+},
+{
+  "type": "way",
+  "id": 671242058,
+  "center": {
+    "lat": 9.5640780,
+    "lon": 105.6032709
+  },
+  "tags": {
+    "amenity": "courthouse",
+    "landuse": "commercial",
+    "name": "Tòa án Nhân dân Thị xã Ngã Năm"
+  }
+},
+{
+  "type": "way",
+  "id": 671242060,
+  "center": {
+    "lat": 9.5640846,
+    "lon": 105.6032019
+  },
+  "tags": {
+    "amenity": "courthouse",
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 671242061,
+  "center": {
+    "lat": 9.5626445,
+    "lon": 105.6082590
+  },
+  "tags": {
+    "amenity": "police",
+    "landuse": "commercial",
+    "name": "Công an Thị xã Ngã Năm",
+    "office": "government"
+  }
+},
+{
+  "type": "way",
+  "id": 671242088,
+  "center": {
+    "lat": 9.5592781,
+    "lon": 105.6008219
+  },
+  "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "Bệnh viện Đa khoa Ngã Năm"
+  }
+},
+{
+  "type": "way",
+  "id": 671242126,
+  "center": {
+    "lat": 9.5657073,
+    "lon": 105.6046375
+  },
+  "tags": {
+    "amenity": "townhall",
+    "building": "yes",
+    "name": "UBND Thị xã Ngã Năm"
+  }
+},
+{
+  "type": "way",
+  "id": 671242135,
+  "center": {
+    "lat": 9.5656974,
+    "lon": 105.6046622
+  },
+  "tags": {
+    "amenity": "townhall",
+    "building": "yes",
+    "name": "UBND thị xã Ngã Năm"
+  }
+},
+{
+  "type": "way",
+  "id": 682095539,
+  "center": {
+    "lat": 9.3133842,
+    "lon": 105.9342092
+  },
+  "tags": {
+    "amenity": "townhall",
+    "landuse": "commercial",
+    "name": "UBND phường Vĩnh Phước",
+    "name:en": "People’s Committee of Vinh Phuoc Ward",
+    "name:zh": "永福坊人民委员会"
+  }
+},
+{
+  "type": "way",
+  "id": 744621676,
+  "center": {
+    "lat": 8.7621769,
+    "lon": 105.1882438
+  },
+  "tags": {
+    "amenity": "clinic",
+    "building": "yes",
+    "healthcare": "clinic"
+  }
+},
+{
+  "type": "way",
+  "id": 856188305,
+  "center": {
+    "lat": 8.6007460,
+    "lon": 104.7578696
+  },
+  "tags": {
+    "amenity": "townhall",
+    "building": "yes",
+    "name": "UBND Xã Đất Mũi",
+    "name:en": "People's Committee of Đất Mũi Commune"
+  }
+},
+{
+  "type": "way",
+  "id": 907032268,
+  "center": {
+    "lat": 9.4438151,
+    "lon": 105.8968883
+  },
+  "tags": {
+    "amenity": "clinic",
+    "name": "Trạm Y tế xã Hòa Tú 1"
+  }
+},
+{
+  "type": "way",
+  "id": 907032278,
+  "center": {
+    "lat": 9.4408933,
+    "lon": 105.8963384
+  },
+  "tags": {
+    "amenity": "townhall",
+    "building": "yes",
+    "name": "UBND xã Hòa Tú 1"
+  }
+},
+{
+  "type": "way",
+  "id": 995764013,
+  "center": {
+    "lat": 9.2799240,
+    "lon": 105.6202375
+  },
+  "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "Bệnh viện Đa khoa Hoà Bình",
+    "operator": "Sở Y tế tỉnh Cà Mau"
+  }
+},
+{
+  "type": "way",
+  "id": 995764014,
+  "center": {
+    "lat": 9.3582084,
+    "lon": 105.7078048
+  },
+  "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "healthcare:speciality": "general",
+    "name": "Bệnh viện Đa khoa Vĩnh Lợi",
+    "operator": "Sở Y tế tỉnh Cà Mau"
+  }
+},
+{
+  "type": "way",
+  "id": 995764015,
+  "center": {
+    "lat": 9.2403554,
+    "lon": 105.4461994
+  },
+  "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "Bệnh viện Đa khoa Giá Rai",
+    "operator": "Sở Y tế tỉnh Cà Mau"
+  }
+},
+{
+  "type": "way",
+  "id": 995764016,
+  "center": {
+    "lat": 9.5613156,
+    "lon": 105.4490459
+  },
+  "tags": {
+    "addr:housenumber": "1",
+    "addr:street": "Trần Hưng Đạo",
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "Bệnh viện Đa khoa Hồng Dân",
+    "operator": "Sở Y tế tỉnh Cà Mau"
+  }
+},
+{
+  "type": "way",
+  "id": 995764017,
+  "center": {
+    "lat": 9.4316388,
+    "lon": 105.4611835
+  },
+  "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "Bệnh viện Đa khoa Phước Long",
+    "operator": "Sở Y tế tỉnh Cà Mau"
+  }
+},
+{
+  "type": "way",
+  "id": 995764018,
+  "center": {
+    "lat": 9.0322692,
+    "lon": 105.4227052
+  },
+  "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "Bệnh viện Đa khoa Đông Hải",
+    "operator": "Sở Y tế tỉnh Cà Mau"
+  }
+},
+{
+  "type": "way",
+  "id": 995764019,
+  "center": {
+    "lat": 9.2740406,
+    "lon": 105.7320865
+  },
+  "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "Bệnh viện Đa khoa khu vực Bạc Liêu",
+    "operator": "Sở Y tế tỉnh Cà Mau"
+  }
+},
+{
+  "type": "way",
+  "id": 1024350669,
+  "center": {
+    "lat": 9.1888697,
+    "lon": 105.1717596
+  },
+  "tags": {
+    "addr:housenumber": "320",
+    "addr:street": "Trần Hưng Đạo",
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "Bệnh viện MEDIC Cà Mau",
+    "name:en": "Ca Mau MEDIC Hospital",
+    "operator": "Trung tâm Y khoa MEDIC Hòa Hảo"
+  }
+},
+{
+  "type": "way",
+  "id": 1024373675,
+  "center": {
+    "lat": 9.1889934,
+    "lon": 105.1385197
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Hội trường Thành ủy TP",
+    "office": "government"
+  }
+},
+{
+  "type": "way",
+  "id": 1024373688,
+  "center": {
+    "lat": 9.1745878,
+    "lon": 105.1550940
+  },
+  "tags": {
+    "addr:housenumber": "85",
+    "addr:street": "Lý Thường Kiệt",
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "healthcare:speciality": "paediatrics;gynaecology",
+    "name": "Bệnh viện Sản - Nhi Cà Mau",
+    "name:en": "Ca Mau Obstetrics and Pediatrics Hospital",
+    "operator": "Sở Y tế tỉnh Cà Mau"
+  }
+},
+{
+  "type": "way",
+  "id": 1035962991,
+  "center": {
+    "lat": 9.2934983,
+    "lon": 105.7311408
+  },
+  "tags": {
+    "amenity": "townhall",
+    "landuse": "commercial",
+    "name": "Đảng uỷ - HĐND - UBND phường 1"
+  }
+},
+{
+  "type": "way",
+  "id": 1035962995,
+  "center": {
+    "lat": 9.2936581,
+    "lon": 105.7310147
+  },
+  "tags": {
+    "amenity": "police",
+    "building": "yes",
+    "name": "Công an phường 1"
+  }
+},
+{
+  "type": "way",
+  "id": 1058233120,
+  "center": {
+    "lat": 9.1711096,
+    "lon": 105.1607960
+  },
+  "tags": {
+    "addr:housenumber": "16",
+    "addr:street": "Hải Thượng Lãn Ông",
+    "amenity": "hospital",
+    "emergency": "yes",
+    "healthcare": "hospital",
+    "healthcare:speciality": "general",
+    "name": "Bệnh viện Đa khoa Cà Mau",
+    "name:en": "Ca Mau General Hospital",
+    "name:vi": "Bệnh viện Đa khoa Cà Mau",
+    "name:vi-Hani": "病院多科哥毛",
+    "operator": "Sở Y tế tỉnh Cà Mau"
+  }
+},
+{
+  "type": "way",
+  "id": 1058233121,
+  "center": {
+    "lat": 9.1717485,
+    "lon": 105.1627270
+  },
+  "tags": {
+    "addr:housenumber": "100",
+    "addr:street": "Hải Thượng Lãn Ông",
+    "amenity": "hospital",
+    "emergency": "yes",
+    "healthcare": "hospital",
+    "healthcare:speciality": "pulmonology",
+    "name": "Bệnh viện Lao và Bệnh phổi Cà Mau",
+    "name:en": "Ca Mau Tuberculosis and Lung Hospital",
+    "operator": "Sở Y tế tỉnh Cà Mau"
+  }
+},
+{
+  "type": "way",
+  "id": 1058235442,
+  "center": {
+    "lat": 9.1760846,
+    "lon": 105.1521039
+  },
+  "tags": {
+    "addr:housenumber": "2",
+    "addr:street": "Hùng Vương",
+    "building": "yes",
+    "government": "administrative",
+    "name": "Ủy ban nhân dân tỉnh Cà Mau",
+    "office": "government"
+  }
+},
+{
+  "type": "way",
+  "id": 1058235452,
+  "center": {
+    "lat": 9.1917159,
+    "lon": 105.1271421
+  },
+  "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "healthcare:speciality": "traditional_chinese_medicine;physiatry",
+    "name": "Bệnh viện Y Dược cổ truyền - Phục hồi chức năng tỉnh Cà Mau",
+    "operator": "Sở Y tế tỉnh Cà Mau"
+  }
+},
+{
+  "type": "way",
+  "id": 1058236269,
+  "center": {
+    "lat": 9.0766860,
+    "lon": 104.9691988
+  },
+  "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "healthcare:speciality": "general",
+    "name": "Bệnh viện Đa khoa Trần Văn Thời",
+    "operator": "Sở Y tế tỉnh Cà Mau"
+  }
+},
+{
+  "type": "way",
+  "id": 1058236270,
+  "center": {
+    "lat": 8.7690116,
+    "lon": 104.9966835
+  },
+  "tags": {
+    "addr:housenumber": "304",
+    "addr:street": "Nguyễn Tất Thành",
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "healthcare:speciality": "general",
+    "name": "Bệnh viện Đa khoa Năm Căn",
+    "operator": "Sở Y tế tỉnh Cà Mau",
+    "website": "https://bvdknamcan.vn"
+  }
+},
+{
+  "type": "way",
+  "id": 1058236271,
+  "center": {
+    "lat": 8.9459210,
+    "lon": 105.0130212
+  },
+  "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "healthcare:speciality": "general",
+    "name": "Bệnh viện Đa khoa Cái Nước",
+    "operator": "Sở Y tế tỉnh Cà Mau",
+    "website": "http://cainuochospital.com"
+  }
+},
+{
+  "type": "way",
+  "id": 1058236272,
+  "center": {
+    "lat": 8.9929143,
+    "lon": 105.2007781
+  },
+  "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "Bệnh viện Đa khoa Đầm Dơi",
+    "operator": "Sở Y tế tỉnh Cà Mau"
+  }
+},
+{
+  "type": "way",
+  "id": 1058236273,
+  "center": {
+    "lat": 9.3558927,
+    "lon": 105.0994439
+  },
+  "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "Bệnh viện Đa khoa Thới Bình",
+    "operator": "Sở Y tế tỉnh Cà Mau"
+  }
+},
+{
+  "type": "way",
+  "id": 1058236275,
+  "center": {
+    "lat": 8.8536821,
+    "lon": 104.8199684
+  },
+  "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "Bệnh viện Đa khoa Phú Tân",
+    "operator": "Sở Y tế tỉnh Cà Mau"
+  }
+},
+{
+  "type": "way",
+  "id": 1058236276,
+  "center": {
+    "lat": 9.4104661,
+    "lon": 104.9657130
+  },
+  "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "Bệnh viện Đa khoa U Minh",
+    "operator": "Sở Y tế tỉnh Cà Mau"
+  }
+},
+{
+  "type": "way",
+  "id": 1061658127,
+  "center": {
+    "lat": 9.2877588,
+    "lon": 105.7249917
+  },
+  "tags": {
+    "amenity": "courthouse",
+    "building": "yes",
+    "name": "Toà án nhân dân thành phố Bạc Liêu"
+  }
+},
+{
+  "type": "way",
+  "id": 1061658128,
+  "center": {
+    "lat": 9.2875686,
+    "lon": 105.7248162
+  },
+  "tags": {
+    "amenity": "townhall",
+    "building": "yes",
+    "name": "Đảng uỷ - HĐND - UBND phường 3"
+  }
+},
+{
+  "type": "way",
+  "id": 1102740716,
+  "center": {
+    "lat": 9.0257745,
+    "lon": 105.2103840
+  },
+  "tags": {
+    "amenity": "post_office",
+    "building": "yes",
+    "name": "Bưu điện Văn hóa xã Tạ An Khương Nam"
+  }
+},
+{
+  "type": "way",
+  "id": 1102740717,
+  "center": {
+    "lat": 9.0259519,
+    "lon": 105.2112783
+  },
+  "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "Trạm y tế xã Tạ An Khương Nam"
+  }
+},
+{
+  "type": "way",
+  "id": 1102740719,
+  "center": {
+    "lat": 9.0259459,
+    "lon": 105.2106183
+  },
+  "tags": {
+    "landuse": "commercial",
+    "name": "UBND xã Tạ An Khương Nam",
+    "office": "government"
+  }
+},
+{
+  "type": "way",
+  "id": 1124218845,
+  "center": {
+    "lat": 9.4283296,
+    "lon": 105.7410550
+  },
+  "tags": {
+    "amenity": "townhall",
+    "building": "yes",
+    "name": "UBND huyện Thạnh Trị"
+  }
+},
+{
+  "type": "way",
+  "id": 1160399096,
+  "center": {
+    "lat": 9.2963873,
+    "lon": 105.6978656
+  },
+  "tags": {
+    "addr:housenumber": "393",
+    "addr:street": "Đường 23 Tháng 8",
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "Bệnh viện Quân dân y Bạc Liêu",
+    "operator": "Bộ Chỉ huy Quân sự tỉnh Cà Mau"
+  }
+},
+{
+  "type": "way",
+  "id": 1160399104,
+  "center": {
+    "lat": 9.1778519,
+    "lon": 105.1603558
+  },
+  "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "Bệnh viện Quân dân y Cà Mau",
+    "operator": "Bộ Chỉ huy Quân sự tỉnh Cà Mau"
+  }
+},
+{
+  "type": "way",
+  "id": 1176242360,
+  "center": {
+    "lat": 9.0238786,
+    "lon": 105.1848233
+  },
+  "tags": {
+    "amenity": "townhall",
+    "name": "UBND xã Tạ An Khương"
+  }
+},
+{
+  "type": "way",
+  "id": 1176900003,
+  "center": {
+    "lat": 8.9922793,
+    "lon": 105.1975671
+  },
+  "tags": {
+    "amenity": "townhall",
+    "barrier": "wall",
+    "name": "UBND huyện Đầm Dơi",
+    "townhall:type": "district"
+  }
+},
+{
+  "type": "way",
+  "id": 1176900006,
+  "center": {
+    "lat": 8.9898513,
+    "lon": 105.1966702
+  },
+  "tags": {
+    "barrier": "wall",
+    "name": "Phòng Giáo dục và Đào tạo huyện Đầm Dơi",
+    "office": "government"
+  }
+},
+{
+  "type": "way",
+  "id": 1176900007,
+  "center": {
+    "lat": 8.9895408,
+    "lon": 105.1962896
+  },
+  "tags": {
+    "barrier": "wall",
+    "name": "Trung tâm Bồi dưỡng Chính trị huyện Đầm Dơi",
+    "office": "government"
+  }
+},
+{
+  "type": "way",
+  "id": 1176900008,
+  "center": {
+    "lat": 8.9909947,
+    "lon": 105.1974304
+  },
+  "tags": {
+    "barrier": "wall",
+    "name": "Liên đoàn Lao động huyện Đầm Dơi",
+    "office": "government"
+  }
+},
+{
+  "type": "way",
+  "id": 1176900009,
+  "center": {
+    "lat": 8.9923121,
+    "lon": 105.1949798
+  },
+  "tags": {
+    "amenity": "police",
+    "name": "Công an huyện Đầm Dơi"
+  }
+},
+{
+  "type": "way",
+  "id": 1176900011,
+  "center": {
+    "lat": 8.9922595,
+    "lon": 105.1959633
+  },
+  "tags": {
+    "amenity": "courthouse",
+    "name": "Tòa án Nhân dân huyện Đầm Dơi"
+  }
+},
+{
+  "type": "way",
+  "id": 1226053800,
+  "center": {
+    "lat": 9.1733416,
+    "lon": 105.1545653
+  },
+  "tags": {
+    "man_made": "observatory",
+    "name": "Trạm Khí tượng Cà Mau",
+    "office": "government"
+  }
+},
+{
+  "type": "way",
+  "id": 1243929961,
+  "center": {
+    "lat": 9.6399241,
+    "lon": 105.9469505
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Văn phòng Quản lý đường bộ IV.6",
+    "office": "government"
+  }
+},
+{
+  "type": "way",
+  "id": 1279555956,
+  "center": {
+    "lat": 9.1728976,
+    "lon": 105.1601598
+  },
+  "tags": {
+    "addr:housenumber": "27",
+    "addr:street": "Hải Thượng Lãn Ông",
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "healthcare:speciality": "ophthalmology;dermatology",
+    "name": "Bệnh viện Mắt - Da liễu tỉnh Cà Mau",
+    "operator": "Sở Y tế tỉnh Cà Mau"
+  }
+},
+{
+  "type": "way",
+  "id": 1279650223,
+  "center": {
+    "lat": 9.1804683,
+    "lon": 105.1455860
+  },
+  "tags": {
+    "addr:housenumber": "36",
+    "addr:street": "Lý Thái Tôn",
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "healthcare:speciality": "general",
+    "name": "Bệnh viện Đa khoa khu vực Cà Mau",
+    "operator": "Sở Y tế tỉnh Cà Mau"
+  }
+},
+{
+  "type": "way",
+  "id": 1279650271,
+  "center": {
+    "lat": 9.2964780,
+    "lon": 105.7584646
+  },
+  "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "healthcare:speciality": "psychiatry",
+    "name": "Bệnh viện Chuyên khoa Tâm thần Cà Mau",
+    "operator": "Sở Y tế tỉnh Cà Mau"
+  }
+},
+{
+  "type": "way",
+  "id": 1279650272,
+  "center": {
+    "lat": 9.2967845,
+    "lon": 105.7590880
+  },
+  "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "healthcare:speciality": "pulmonology",
+    "name": "Bệnh viện Lao và Bệnh phổi Bạc Liêu",
+    "operator": "Sở Y tế tỉnh Cà Mau"
+  }
+},
+{
+  "type": "way",
+  "id": 1302407941,
+  "center": {
+    "lat": 9.2083572,
+    "lon": 105.1495953
+  },
+  "tags": {
+    "addr:housenumber": "118",
+    "addr:street": "Mậu Thân",
+    "amenity": "police",
+    "name": "Công an Thành phố Cà Mau"
+  }
+},
+{
+  "type": "way",
+  "id": 1494545538,
+  "center": {
+    "lat": 8.7554462,
+    "lon": 104.9813305
+  },
+  "tags": {
+    "aeroway": "aerodrome",
+    "landuse": "military",
+    "military": "airfield",
+    "name": "Sân bay Năm Căn"
+  }
+},
+{
+  "type": "way",
+  "id": 1530094808,
+  "center": {
+    "lat": 9.3120201,
+    "lon": 105.7149801
+  },
+  "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "Bệnh viện Đa khoa Thanh Vũ Medic Bạc Liêu"
+  }
+},
+{
+  "type": "way",
+  "id": 1530094809,
+  "center": {
+    "lat": 9.1744792,
+    "lon": 105.1512014
+  },
+  "tags": {
+    "addr:housenumber": "9",
+    "addr:street": "Lạc Long Quân",
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "Bệnh viện Đa khoa Hoàn Mỹ Minh Hải",
+    "operator": "Tập đoàn Y khoa Hoàn Mỹ"
+  }
+},
+{
+  "type": "way",
+  "id": 1530094810,
+  "center": {
+    "lat": 9.1814848,
+    "lon": 105.1531045
+  },
+  "tags": {
+    "addr:housenumber": "49",
+    "addr:street": "Bùi Thị Trường",
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "Bệnh viện Công an tỉnh Cà Mau",
+    "operator": "Công an tỉnh Cà Mau"
+  }
+},
+{
+  "type": "way",
+  "id": 1530743453,
+  "center": {
+    "lat": 9.5164111,
+    "lon": 105.2520094
+  },
+  "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "Trung tâm Y tế Vĩnh Thuận",
+    "operator": "Sở Y tế tỉnh An Giang"
+  }
+},
+{
+  "type": "way",
+  "id": 1530743471,
+  "center": {
+    "lat": 9.6094745,
+    "lon": 104.9476289
+  },
+  "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "Trung tâm Y tế An Minh",
+    "operator": "Sở Y tế tỉnh An Giang"
+  }
+},
+{
+  "type": "relation",
+  "id": 6384628,
+  "center": {
+    "lat": 9.2918515,
+    "lon": 105.7269146
+  },
+  "tags": {
+    "addr:housenumber": "5",
+    "addr:street": "Nguyễn Tất Thành",
+    "amenity": "townhall",
+    "building": "yes",
+    "name": "HĐND - UBND tỉnh Bạc Liêu",
+    "townhall:type": "province",
+    "type": "multipolygon"
+  }
+}
+
+  ]
+}

@@ -179,7 +179,12 @@ def tool_search_services(query: str = "", type: str = "", area: str = "", limit:
         hits.append((score, s["cap"] in ("tỉnh", "khu vực"), bool(s["sdt"]), s))
     hits.sort(key=lambda x: (-x[0], not x[1], not x[2]))
     keys = ("id", "ten", "loai", "xa_phuong", "dia_chi", "sdt", "sdt_khan_cap", "gio_lam_viec", "cap_cuu_24_7", "dich_vu", "ten_cu")
-    out = [{k: s[k] for k in keys if s.get(k)} for *_, s in hits[:limit]]
+    out = []
+    for *_, s in hits[:limit]:
+        item = {k: s[k] for k in keys if s.get(k)}
+        if s.get("toa_do"):  # link chỉ đường cho khách bấm mở bản đồ
+            item["ban_do"] = f"https://www.google.com/maps/search/?api=1&query={s['toa_do'][0]},{s['toa_do'][1]}"
+        out.append(item)
     return {"so_khan_cap": EMERGENCY, "tong_so_khop": len(hits), "ket_qua": out}
 
 

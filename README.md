@@ -59,6 +59,8 @@ rag_data_input/    dữ liệu nguồn
   curated/           nguồn biên tập tay: local_data_normalize.csv, reference_knowledge.csv, web_knowledge.csv,
                      báo cáo *.md, dữ kiện có nguồn *.jsonl
 scripts/build_knowledge.py   dựng data/*.jsonl từ rag_data_input/ (chỉ dùng thư viện chuẩn Python)
+scripts/merge_places.py      gộp file cơ sở du lịch mới vào curated/local_data_normalize.csv
+scripts/geocode_services.py  điền tọa độ cơ sở thiết yếu từ OpenStreetMap (đệm ở rag_data_input/osm_cache.json)
 public/            frontend tĩnh (index.html, ảnh)
 vercel.json        rewrite /api/chat, /api/feedback, /api/health sang Render
 render.yaml        Blueprint Render
