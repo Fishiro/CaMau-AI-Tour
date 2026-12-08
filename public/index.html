@@ -534,9 +534,8 @@
             const i18n = {
                 vi: {
                     headerTitle: "Cà Mau AI Tour", btnInfo: "Thông tin dự án", btnSponsor: "Nhà tài trợ", adTag: "Tài trợ",
-                    aiTitle: "Hướng dẫn viên ảo Cà Mau", aiStatus: "Online", aiStatusOffline: "Offline",
-                    statusTipOnline: "Uptime: máy chủ đã chạy liên tục {d}", statusTipOffline: "Mất kết nối {d}, trang đang tự thử lại",
-                    durUnits: ["phút", "giờ", "ngày"], durSep: " ", durLess: "dưới 1 phút",
+                    aiTitle: "Hướng dẫn viên ảo Cà Mau", statusOnline: "Đã trực tuyến {d}", statusOffline: "Đã ngoại tuyến {d}", statusRetry: ", trang đang tự kết nối lại",
+                    durUnits: ["phút", "giờ", "ngày"], durPlural: "", durLess: "dưới 1 phút", durOver: "hơn 30 ngày",
                     offlineNotice: "Mất kết nối máy chủ. Tạm dừng gửi, trang sẽ tự kết nối lại.",
                     langText: "Chuyển sang tiếng Anh", btnReset: "Trò chuyện mới", inputPlaceholder: "Ví dụ: Đi Đất Mũi 1 ngày nên ăn gì, ở đâu?",
                     ftTitle1: "Cà Mau AI Tour", ftLink1: "Trang chủ CMCC", ftLink2: "Tuyển sinh", adPlace: "Đặt Quảng Cáo",
@@ -566,9 +565,8 @@
                 },
                 en: {
                     headerTitle: "Ca Mau AI Tour", btnInfo: "About the project", btnSponsor: "Sponsors", adTag: "Sponsored",
-                    aiTitle: "Ca Mau virtual guide", aiStatus: "Online", aiStatusOffline: "Offline",
-                    statusTipOnline: "Uptime: server running for {d}", statusTipOffline: "Offline for {d}, retrying automatically",
-                    durUnits: ["m", "h", "d"], durSep: "", durLess: "under 1m",
+                    aiTitle: "Ca Mau virtual guide", statusOnline: "Online for {d}", statusOffline: "Offline for {d}", statusRetry: ", reconnecting automatically",
+                    durUnits: ["minute", "hour", "day"], durPlural: "s", durLess: "under a minute", durOver: "over 30 days",
                     offlineNotice: "Server offline. Sending is paused and will resume automatically.",
                     langText: "Switch to Vietnamese", btnReset: "New chat", inputPlaceholder: "e.g. A day trip to Dat Mui: what to eat, where to stay?",
                     ftTitle1: "Ca Mau AI Tour", ftLink1: "CMCC Homepage", ftLink2: "Admissions", adPlace: "Advertise here",
@@ -1491,20 +1489,22 @@
             const STATUS_OK_EVERY = 300000, STATUS_RETRY_MIN = 15000, STATUS_MIN_GAP = 60000;
             let statusState = "", stateSince = 0, lastChecked = 0, retryDelay = STATUS_RETRY_MIN, statusInFlight = null, statusTimer = null;
 
-            // "3 giờ 12 phút", "2 ngày 4 giờ", "dưới 1 phút": tối đa hai đơn vị lớn nhất
+            // Một đơn vị lớn nhất: "dưới 1 phút", "3 phút", "5 giờ", "12 ngày", "hơn 30 ngày"
             function fmtDuration(ms) {
-                const t = i18n[currentLang], u = t.durUnits, min = Math.max(0, Math.floor(ms / 60000));
-                const d = Math.floor(min / 1440), h = Math.floor(min % 1440 / 60), m = min % 60;
-                const parts = [[d, 2], [h, 1], [m, 0]].filter(([n]) => n).map(([n, i]) => n + t.durSep + u[i]);
-                return parts.length ? parts.slice(0, 2).join(" ") : t.durLess;
+                const t = i18n[currentLang], min = Math.max(0, Math.floor(ms / 60000));
+                if (min < 1) return t.durLess;
+                if (min > 30 * 1440) return t.durOver;
+                const [n, i] = min >= 1440 ? [Math.floor(min / 1440), 2] : min >= 60 ? [Math.floor(min / 60), 1] : [min, 0];
+                return n + " " + t.durUnits[i] + (n > 1 ? t.durPlural : "");
             }
             function renderStatus() {
                 if (!statusState) return;
-                const t = i18n[currentLang], online = statusState === "online", dur = fmtDuration(Date.now() - stateSince);
+                const t = i18n[currentLang], online = statusState === "online";
+                const text = (online ? t.statusOnline : t.statusOffline).replace("{d}", fmtDuration(Date.now() - stateSince));
                 statusPill.hidden = false;
                 statusPill.dataset.state = statusState;
-                statusPill.textContent = (online ? t.aiStatus : t.aiStatusOffline) + " · " + dur;
-                const tip = (online ? t.statusTipOnline : t.statusTipOffline).replace("{d}", dur);
+                statusPill.textContent = text;
+                const tip = online ? text : text + t.statusRetry;
                 statusPill.title = tip; statusPill.setAttribute("aria-label", tip);
                 // Đỏ = khoá ô chat, ẩn nút gửi
                 chatForm.classList.toggle("is-offline", !online);
