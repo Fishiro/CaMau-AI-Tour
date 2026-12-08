@@ -24,19 +24,11 @@
             @media (max-width: 639px) { .icon-btn { height: 36px; min-width: 36px; padding: 0 8px; } }
             .icon-btn-warm { color: #b45309; background-color: #fffbeb; }
             .icon-btn-warm:hover { background-color: #fef3c7; color: #92400e; }
-            /* Viên trạng thái máy chủ: màu theo data-state (checking | online | waking | offline) */
-            .status-pill { display: inline-flex; align-items: center; gap: 5px; height: 20px; padding: 0 8px 0 7px; border-radius: 9999px; font-size: 11px; font-weight: 600; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; border: 1px solid; transition: background-color .4s, color .4s, border-color .4s; cursor: default; }
-            .status-pill .status-led { width: 7px; height: 7px; border-radius: 9999px; background: currentColor; flex: none; }
-            .status-pill .status-sep { opacity: .45; }
-            .status-pill[data-state="online"] { color: #15803d; background-color: #f0fdf4; border-color: #bbf7d0; }
-            .status-pill[data-state="online"] .status-led { animation: led-pulse 2.4s ease-out infinite; }
-            .status-pill[data-state="waking"] { color: #b45309; background-color: #fffbeb; border-color: #fde68a; }
-            .status-pill[data-state="waking"] .status-led, .status-pill[data-state="checking"] .status-led { animation: led-blink 1.2s ease-in-out infinite; }
-            .status-pill[data-state="offline"] { color: #b91c1c; background-color: #fef2f2; border-color: #fecaca; }
-            .status-pill[data-state="checking"] { color: #64748b; background-color: #f8fafc; border-color: #e2e8f0; }
-            @keyframes led-pulse { 0% { box-shadow: 0 0 0 0 rgba(22,163,74,.5); } 70%, 100% { box-shadow: 0 0 0 5px rgba(22,163,74,0); } }
-            @keyframes led-blink { 50% { opacity: .3; } }
-            @media (prefers-reduced-motion: reduce) { .status-pill .status-led { animation: none !important; } }
+            /* Viên trạng thái máy chủ: xanh = online, đỏ = offline */
+            .status-pill { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 9999px; font-size: 11px; font-weight: 600; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; cursor: default; }
+            .status-pill[hidden] { display: none; }
+            .status-pill[data-state="online"] { color: #fff; background-color: #16a34a; }
+            .status-pill[data-state="offline"] { color: #fff; background-color: #dc2626; }
             /* Mất kết nối: khoá ô chat, ẩn nút gửi, hiện thông báo căn giữa */
             #offline-notice { display: none; }
             #chat-form.is-offline #offline-notice { display: flex; }
@@ -272,11 +264,11 @@
                             <img src="resource/icon/crab_icon.png" alt="" width="44" height="44" class="w-9 h-9 md:w-11 md:h-11 rounded-full bg-white border border-[#1f4d36]/20 shadow-sm object-contain p-0.5" />
                         </div>
                         <div class="min-w-0">
-                            <div class="flex items-center gap-2">
-                                <h1 class="font-space font-bold text-slate-900 text-[15px] md:text-xl leading-tight whitespace-nowrap" data-i18n="headerTitle">Cà Mau AI Tour</h1>
-                                <span id="status-pill" class="status-pill" data-state="checking" role="status" aria-live="polite"><span class="status-led" aria-hidden="true"></span><span id="status-label" class="hidden sm:inline">…</span><span id="status-sep" class="status-sep hidden" aria-hidden="true">·</span><span id="status-time"></span></span>
+                            <h1 class="font-space font-bold text-slate-900 text-[15px] md:text-xl leading-tight whitespace-nowrap" data-i18n="headerTitle">Cà Mau AI Tour</h1>
+                            <div class="flex items-center gap-2 mt-0.5">
+                                <span id="status-pill" class="status-pill" role="status" aria-live="polite" hidden></span>
+                                <p class="hidden sm:block text-xs text-slate-500 whitespace-nowrap"><span data-i18n="aiTitle">Hướng dẫn viên ảo Cà Mau</span></p>
                             </div>
-                            <p class="hidden sm:block text-xs text-slate-500 whitespace-nowrap"><span data-i18n="aiTitle">Hướng dẫn viên ảo Cà Mau</span></p>
                         </div>
                     </div>
                     <nav class="flex items-center gap-0.5 md:gap-1.5 flex-none">
@@ -325,7 +317,7 @@
                             <button type="submit" class="btn-primary hover-subtle absolute right-1.5 top-1.5 bottom-1.5 w-10 flex items-center justify-center rounded-lg" aria-label="Gửi" data-i18n-aria="ariaSend">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transform rotate-90" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" /></svg>
                             </button>
-                            <p id="offline-notice" class="absolute inset-0 items-center justify-center gap-2 px-4 text-center text-[13px] md:text-sm font-medium text-red-700 pointer-events-none" role="alert"><svg class="w-4 h-4 flex-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h.01"/><path d="M8.5 16.43a5 5 0 0 1 7 0"/><path d="M2 8.82a15 15 0 0 1 4.17-2.65"/><path d="M10.66 5c4.01-.36 8.14.9 11.34 3.76"/><path d="M16.85 11.25a10 10 0 0 1 2.22 1.68"/><path d="M5 13a10 10 0 0 1 5.24-2.76"/><path d="m2 2 20 20"/></svg><span data-i18n="offlineNotice">Mất kết nối máy chủ, tạm dừng gửi. Đang tự kết nối lại…</span></p>
+                            <p id="offline-notice" class="absolute inset-0 items-center justify-center px-4 text-center text-[13px] md:text-sm font-medium text-red-700 pointer-events-none" role="alert"><span data-i18n="offlineNotice">Mất kết nối máy chủ. Tạm dừng gửi, trang sẽ tự kết nối lại.</span></p>
                         </form>
                         <p class="rc-note max-w-4xl mx-auto mt-2 text-center text-[11px] leading-snug text-slate-400" data-i18n="aiNote"></p>
                         <p class="rc-note max-w-4xl mx-auto mt-1 text-center text-[11px] leading-snug text-slate-400" data-i18n="rcNote"></p>
@@ -542,10 +534,10 @@
             const i18n = {
                 vi: {
                     headerTitle: "Cà Mau AI Tour", btnInfo: "Thông tin dự án", btnSponsor: "Nhà tài trợ", adTag: "Tài trợ",
-                    aiTitle: "Hướng dẫn viên ảo Cà Mau", aiStatus: "Online", aiStatusOffline: "Offline", aiStatusWaking: "Đang khởi động", aiStatusChecking: "Đang kiểm tra",
-                    statusTipOnline: "Máy chủ đã chạy {d}", statusTipOffline: "Mất kết nối từ {d} trước", statusTipWaking: "Máy chủ đang thức dậy, thử lại sau ít giây", statusTipChecked: "kiểm tra lúc {t}",
-                    durUnits: ["giây", "phút", "giờ", "ngày"], durSep: " ", durLess: "<1 phút",
-                    offlineNotice: "Mất kết nối máy chủ, tạm dừng gửi. Đang tự kết nối lại…",
+                    aiTitle: "Hướng dẫn viên ảo Cà Mau", aiStatus: "Online", aiStatusOffline: "Offline",
+                    statusTipOnline: "Uptime: máy chủ đã chạy liên tục {d}", statusTipOffline: "Mất kết nối {d}, trang đang tự thử lại",
+                    durUnits: ["phút", "giờ", "ngày"], durSep: " ", durLess: "dưới 1 phút",
+                    offlineNotice: "Mất kết nối máy chủ. Tạm dừng gửi, trang sẽ tự kết nối lại.",
                     langText: "Chuyển sang tiếng Anh", btnReset: "Trò chuyện mới", inputPlaceholder: "Ví dụ: Đi Đất Mũi 1 ngày nên ăn gì, ở đâu?",
                     ftTitle1: "Cà Mau AI Tour", ftLink1: "Trang chủ CMCC", ftLink2: "Tuyển sinh", adPlace: "Đặt Quảng Cáo",
                     ftLink3: "Liên hệ dự án", ftLink4: "Điều khoản & miễn trừ", lgTitle: "Điều khoản & miễn trừ trách nhiệm", lgLink: "Xem điều khoản & miễn trừ trách nhiệm", lgBody: legalHTML("vi"),
@@ -574,10 +566,10 @@
                 },
                 en: {
                     headerTitle: "Ca Mau AI Tour", btnInfo: "About the project", btnSponsor: "Sponsors", adTag: "Sponsored",
-                    aiTitle: "Ca Mau virtual guide", aiStatus: "Online", aiStatusOffline: "Offline", aiStatusWaking: "Waking up", aiStatusChecking: "Checking",
-                    statusTipOnline: "Server up for {d}", statusTipOffline: "Disconnected for {d}", statusTipWaking: "Server is waking up, retrying shortly", statusTipChecked: "checked at {t}",
-                    durUnits: ["s", "m", "h", "d"], durSep: "", durLess: "<1m",
-                    offlineNotice: "Server offline, sending paused. Reconnecting automatically…",
+                    aiTitle: "Ca Mau virtual guide", aiStatus: "Online", aiStatusOffline: "Offline",
+                    statusTipOnline: "Uptime: server running for {d}", statusTipOffline: "Offline for {d}, retrying automatically",
+                    durUnits: ["m", "h", "d"], durSep: "", durLess: "under 1m",
+                    offlineNotice: "Server offline. Sending is paused and will resume automatically.",
                     langText: "Switch to Vietnamese", btnReset: "New chat", inputPlaceholder: "e.g. A day trip to Dat Mui: what to eat, where to stay?",
                     ftTitle1: "Ca Mau AI Tour", ftLink1: "CMCC Homepage", ftLink2: "Admissions", adPlace: "Advertise here",
                     ftLink3: "Contact Us", ftLink4: "Terms & disclaimer", lgTitle: "Terms & disclaimer", lgLink: "Read the terms & disclaimer", lgBody: legalHTML("en"),
@@ -1495,45 +1487,32 @@
             // === KIỂM TRA TRẠNG THÁI SERVER ===
             // Tiết kiệm: HEAD không body, chỉ kiểm tra khi tab đang hiển thị, một request tại một thời điểm,
             // online thì 5 phút/lần, lỗi thì lùi dần 15s→5 phút; phản hồi từ /api/chat cũng tính là một lần kiểm tra.
-            const statusPill = document.getElementById("status-pill"), statusLabel = document.getElementById("status-label");
-            const statusSep = document.getElementById("status-sep"), statusTime = document.getElementById("status-time");
+            const statusPill = document.getElementById("status-pill");
             const STATUS_OK_EVERY = 300000, STATUS_RETRY_MIN = 15000, STATUS_MIN_GAP = 60000;
-            let statusState = "checking", stateSince = 0, lastChecked = 0, retryDelay = STATUS_RETRY_MIN, statusInFlight = null, statusTimer = null;
+            let statusState = "", stateSince = 0, lastChecked = 0, retryDelay = STATUS_RETRY_MIN, statusInFlight = null, statusTimer = null;
 
-            function fmtDuration(ms, full) {
-                const t = i18n[currentLang], u = t.durUnits, sec = Math.max(0, Math.floor(ms / 1000));
-                const d = Math.floor(sec / 86400), h = Math.floor(sec % 86400 / 3600), m = Math.floor(sec % 3600 / 60);
-                const part = (n, i) => n + t.durSep + u[i];
-                if (!full) return d ? part(d, 3) : h ? part(h, 2) : m ? part(m, 1) : t.durLess;
-                const parts = [d && part(d, 3), h && part(h, 2), m && part(m, 1)].filter(Boolean);
-                return parts.length ? parts.slice(0, 2).join(" ") : part(sec, 0);
+            // "3 giờ 12 phút", "2 ngày 4 giờ", "dưới 1 phút": tối đa hai đơn vị lớn nhất
+            function fmtDuration(ms) {
+                const t = i18n[currentLang], u = t.durUnits, min = Math.max(0, Math.floor(ms / 60000));
+                const d = Math.floor(min / 1440), h = Math.floor(min % 1440 / 60), m = min % 60;
+                const parts = [[d, 2], [h, 1], [m, 0]].filter(([n]) => n).map(([n, i]) => n + t.durSep + u[i]);
+                return parts.length ? parts.slice(0, 2).join(" ") : t.durLess;
             }
             function renderStatus() {
-                const t = i18n[currentLang], hasTime = statusState === "online" || statusState === "offline";
-                const label = { online: t.aiStatus, offline: t.aiStatusOffline, waking: t.aiStatusWaking, checking: t.aiStatusChecking }[statusState];
-                const elapsed = Date.now() - stateSince;
+                if (!statusState) return;
+                const t = i18n[currentLang], online = statusState === "online", dur = fmtDuration(Date.now() - stateSince);
+                statusPill.hidden = false;
                 statusPill.dataset.state = statusState;
-                statusLabel.textContent = label;
-                statusTime.textContent = hasTime ? fmtDuration(elapsed) : "";
-                // màn hẹp: chỉ chấm màu + thời gian; màn rộng: "Online · 3 giờ"
-                statusSep.classList.toggle("hidden", !hasTime); statusSep.classList.toggle("sm:inline", hasTime);
-                statusLabel.classList.toggle("hidden", hasTime); statusLabel.classList.toggle("sm:inline", hasTime);
-                let tip = statusState === "online" ? t.statusTipOnline.replace("{d}", fmtDuration(elapsed, true))
-                    : statusState === "offline" ? t.statusTipOffline.replace("{d}", fmtDuration(elapsed, true))
-                    : statusState === "waking" ? t.statusTipWaking : label;
-                if (lastChecked) tip += " · " + t.statusTipChecked.replace("{t}", new Date(lastChecked).toLocaleTimeString(currentLang === "vi" ? "vi-VN" : "en-GB", { hour: "2-digit", minute: "2-digit" }));
+                statusPill.textContent = (online ? t.aiStatus : t.aiStatusOffline) + " · " + dur;
+                const tip = (online ? t.statusTipOnline : t.statusTipOffline).replace("{d}", dur);
                 statusPill.title = tip; statusPill.setAttribute("aria-label", tip);
-                // Đỏ = khoá ô chat; vàng (đang khởi động) vẫn cho gửi vì request sẽ chờ server thức dậy
-                const offline = statusState === "offline";
-                chatForm.classList.toggle("is-offline", offline);
-                userInput.disabled = offline;
+                // Đỏ = khoá ô chat, ẩn nút gửi
+                chatForm.classList.toggle("is-offline", !online);
+                userInput.disabled = !online;
             }
             function setStatus(state, since) {
-                if (state !== statusState) {
-                    // waking → offline giữ mốc lần đầu mất kết nối
-                    if (!(state === "offline" && statusState === "waking")) stateSince = since || Date.now();
-                    statusState = state;
-                } else if (state === "online" && since) stateSince = since; // cập nhật theo X-Uptime (server có thể vừa khởi động lại)
+                if (state !== statusState) { statusState = state; stateSince = since || Date.now(); }
+                else if (state === "online" && since) stateSince = since; // theo X-Uptime (server có thể vừa khởi động lại)
                 renderStatus();
             }
             function scheduleStatusCheck(delay) {
@@ -1543,30 +1522,30 @@
             function markServerReachable(uptimeHeader) {
                 lastChecked = Date.now(); retryDelay = STATUS_RETRY_MIN;
                 const up = parseInt(uptimeHeader, 10);
-                setStatus("online", Number.isFinite(up) ? Date.now() - up * 1000 : (statusState === "online" ? stateSince : Date.now()));
+                setStatus("online", Number.isFinite(up) ? Date.now() - up * 1000 : 0);
                 scheduleStatusCheck(STATUS_OK_EVERY);
             }
-            function markServerDown(timedOut) {
+            function markServerDown() {
                 lastChecked = Date.now();
-                setStatus(timedOut && statusState !== "offline" ? "waking" : "offline");
+                setStatus("offline");
                 scheduleStatusCheck(retryDelay); retryDelay = Math.min(retryDelay * 2, STATUS_OK_EVERY);
             }
             function checkServerStatus() {
                 if (statusInFlight) return statusInFlight;
-                if (!navigator.onLine) { markServerDown(false); return Promise.resolve(); }
+                if (!navigator.onLine) { markServerDown(); return Promise.resolve(); }
                 const controller = new AbortController(), timeoutId = setTimeout(() => controller.abort(), 8000);
                 statusInFlight = fetch(API_BASE + "/api/health", { method: "HEAD", cache: "no-store", signal: controller.signal })
-                    .then((res) => { if (res.ok) markServerReachable(res.headers.get("X-Uptime")); else markServerDown(false); })
-                    .catch((err) => markServerDown(err.name === "AbortError"))
+                    .then((res) => { if (res.ok) markServerReachable(res.headers.get("X-Uptime")); else markServerDown(); })
+                    .catch(markServerDown)
                     .finally(() => { clearTimeout(timeoutId); statusInFlight = null; });
                 return statusInFlight;
             }
             function checkIfStale() { if (Date.now() - lastChecked >= STATUS_MIN_GAP) checkServerStatus(); else scheduleStatusCheck(statusState === "online" ? STATUS_OK_EVERY : retryDelay); }
 
             checkServerStatus();
-            setInterval(() => { if (!document.hidden && stateSince) renderStatus(); }, 30000); // chỉ cập nhật chữ thời gian, không gọi mạng
+            setInterval(() => { if (!document.hidden) renderStatus(); }, 30000); // chỉ cập nhật chữ thời gian, không gọi mạng
             document.addEventListener("visibilitychange", () => { if (document.hidden) clearTimeout(statusTimer); else checkIfStale(); });
-            window.addEventListener("offline", () => markServerDown(false));
+            window.addEventListener("offline", markServerDown);
             window.addEventListener("online", checkServerStatus);
             langBtn.addEventListener("click", renderStatus);
         </script>
