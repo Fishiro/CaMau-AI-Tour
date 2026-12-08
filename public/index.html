@@ -69,14 +69,54 @@
             .markdown-body em { font-style: italic; }
             .markdown-body a { color: #1f4d36; text-decoration: underline; }
 
-            .typing-indicator span {
-                display: inline-block; width: 6px; height: 6px; background-color: currentColor;
-                border-radius: 50%; animation: bounce 1.5s infinite ease-in-out; opacity: 0.7;
+            /* Hoa tràm (SVG vẽ bằng mã): chỉ tịnh tiến, xoay, hiện mờ, nét vẽ dần và phóng đều nên tỉ lệ hình không bao giờ méo */
+            .deco { position: absolute; overflow: visible; pointer-events: none; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .38)); }
+            .deco .fil { fill: none; stroke-width: 1.25; stroke-linecap: round; }
+            .deco .tip, .deco .lf { transform-box: fill-box; }
+            .deco .stem { fill: none; stroke: #7b5a3a; stroke-width: 1.8; stroke-linecap: round; }
+            .deco .leaf { fill: #3f7d58; }
+            .deco .leaf.dk { fill: #2f6a49; }
+            .bloom .stem { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw .45s var(--d, 0s) ease-out forwards; }
+            .bloom .fil { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw .4s calc(var(--d, 0s) + .15s + var(--i) * 5ms) cubic-bezier(.2, .8, .3, 1) forwards; }
+            .bloom .tip { opacity: 0; transform-origin: center; animation: tip .3s calc(var(--d, 0s) + .4s + var(--i) * 5ms) ease-out forwards; }
+            .bloom .lf { transform: scale(0); transform-origin: 0 0; animation: unfurl .5s calc(var(--d, 0s) + var(--l, 0s)) cubic-bezier(.3, 1.3, .4, 1) forwards; }
+            @keyframes draw { to { stroke-dashoffset: 0; } }
+            @keyframes tip { from { opacity: 0; transform: scale(.2); } to { opacity: 1; transform: scale(1); } }
+            @keyframes unfurl { to { transform: scale(1); } }
+            /* Rung rinh: giữ đúng góc nghiêng tĩnh ngay từ đầu rồi lắc từ chính góc đó, bắt đầu sau khi hoa nở xong nên không giật */
+            .sway { transform: rotate(var(--rot, 0deg)); transform-origin: var(--ox, 0%) var(--oy, 100%); animation: sway 5s 1.7s ease-in-out infinite; }
+            @keyframes sway {
+                0%, 100% { transform: rotate(var(--rot, 0deg)); }
+                25% { transform: rotate(calc(var(--rot, 0deg) + 2.2deg)); }
+                75% { transform: rotate(calc(var(--rot, 0deg) - 2.2deg)); }
             }
-            .typing-indicator span:nth-child(1) { animation-delay: 0s; }
-            .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
-            .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
-            @keyframes bounce { 0%, 80%, 100% { transform: translateY(0); } 40% { transform: translateY(-5px); } }
+            .chat-bubble-ai { position: relative; }
+            .chat-bubble-ai > .deco.corner { left: -20px; top: -38px; width: 112px; }
+
+            /* AI đang nghĩ: cành hoa nở rồi khép liên tục, kế bên là câu miền Tây xoay vòng */
+            .think { display: flex; align-items: center; gap: 10px; transition: opacity .2s ease-out; }
+            .think .deco { position: static; flex: none; width: 58px; height: 31px; filter: none; }
+            .phs { display: grid; font-weight: 600; font-size: 14px; }
+            .ph { grid-area: 1 / 1; opacity: 0; transform: translateY(9px); transition: opacity .35s ease, transform .35s cubic-bezier(.22, .8, .25, 1); white-space: nowrap; }
+            .ph.on { opacity: 1; transform: none; }
+            .ph.off { opacity: 0; transform: translateY(-9px); }
+            .breathe .stem { stroke-dasharray: 1; stroke-dashoffset: 0; }
+            .breathe .fil { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.7s calc(var(--i) * 7ms) ease-in-out infinite alternate; }
+            .breathe .tip { opacity: 0; transform-origin: center; animation: tip 1.7s calc(var(--i) * 7ms) ease-in-out infinite alternate; }
+
+            /* Tin AI trượt vào từ trái; bong bóng "đang nghĩ" đổi kích thước thành câu trả lời (xem answerFromThinking) */
+            @keyframes msg-in-l { from { opacity: 0; transform: translate(-42px, 10px); } to { opacity: 1; transform: none; } }
+            .msg-in-l { animation: msg-in-l .5s cubic-bezier(.22, .8, .25, 1) both; }
+            .bubble-clip { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; }
+            .reveal { display: grid; grid-template-rows: 0fr; margin-top: -.25rem; transition: grid-template-rows .5s cubic-bezier(.22, .8, .25, 1) .08s, margin-top .5s cubic-bezier(.22, .8, .25, 1) .08s; }
+            .reveal.open { grid-template-rows: 1fr; margin-top: 0; }
+            .reveal-in { min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: .25rem; }
+            @media (prefers-reduced-motion: reduce) {
+                .msg-in-l, .sway, .breathe .fil, .breathe .tip { animation: none; }
+                .bloom .stem, .bloom .fil { animation: none; stroke-dashoffset: 0; }
+                .bloom .tip { animation: none; opacity: 1; }
+                .bloom .lf { animation: none; transform: scale(1); }
+            }
 
             .fade-transition { transition: opacity 0.4s ease; }
             .hover-subtle { transition: all 0.4s cubic-bezier(0.25, 0.1, 0.25, 1); }
@@ -115,12 +155,15 @@
             #ig-stage { position: fixed; left: -10000px; top: 0; }
             .ig { width: 840px; box-sizing: border-box; background: #eadfd3; color: #1f4d36; font-family: "Plus Jakarta Sans", sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
             .ig * { box-sizing: border-box; }
-            .ig-head { padding: 34px 40px 28px; background: #1f4d36 url("resource/decor/vo-tram-1024.webp") center / 720px; display: flex; align-items: center; gap: 20px; }
+            .ig-head { position: relative; padding: 34px 40px 52px; background: #1f4d36 url("resource/decor/vo-tram-1024.webp") center / 720px; display: flex; align-items: center; gap: 20px; }
+            /* Chuyển tiếp mượt giữa vân vỏ tràm và nền kem đặc: lớp kem mờ dần phủ mép dưới header / mép trên chân trang */
+            .ig-head::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 56px; background: linear-gradient(to bottom, rgba(234, 223, 211, 0), #eadfd3); pointer-events: none; }
+            .ig-foot::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 40px; background: linear-gradient(to top, rgba(234, 223, 211, 0), #eadfd3); pointer-events: none; }
             .ig-logo { flex: none; width: 64px; height: 64px; border-radius: 50%; background: #eadfd3; display: flex; align-items: center; justify-content: center; }
             .ig-logo img { width: 48px; height: 48px; object-fit: contain; }
             .ig-kicker { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #4f6455; display: flex; align-items: center; gap: 6px; }
             .ig-title { margin-top: 4px; font-family: "Be Vietnam Pro", "Plus Jakarta Sans", sans-serif; font-size: 30px; line-height: 1.2; font-weight: 700; color: #1f4d36; }
-            .ig-body { padding: 28px 40px 8px; }
+            .ig-body { padding: 4px 40px 8px; }
             .ig-day { margin-bottom: 26px; }
             .ig-day-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
             .ig-day-pill { flex: none; padding: 6px 14px; border-radius: 8px; background: #1f4d36; color: #f1e7d8; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
@@ -141,7 +184,7 @@
             .ig-notes { margin: 4px 40px 24px; padding: 16px 20px; border-radius: 14px; background: #1f4d36; color: #f1e7d8; }
             .ig-notes h4 { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #d4a64a; display: flex; align-items: center; gap: 6px; }
             .ig-notes ul { margin: 8px 0 0 18px; padding: 0; list-style: disc; font-size: 13.5px; line-height: 1.55; }
-            .ig-foot { padding: 14px 40px 18px; background: #1f4d36 url("resource/decor/vo-tram-1024.webp") center / 720px; font-size: 11px; line-height: 1.45; color: #4f6455; }
+            .ig-foot { position: relative; padding: 46px 40px 18px; background: #1f4d36 url("resource/decor/vo-tram-1024.webp") center / 720px; font-size: 11px; line-height: 1.45; color: #4f6455; }
             .ig-foot strong { display: block; margin-bottom: 2px; font-size: 12px; color: #1f4d36; }
 
             /* In: chỉ in infographic trong #print-area */
@@ -239,7 +282,7 @@
             <main class="flex-1 min-w-0 max-w-5xl py-3 md:py-5 flex flex-col overflow-hidden min-h-0">
                 <section class="chat-panel bg-white border border-slate-200 flex-1 rounded-xl shadow-sm overflow-hidden flex flex-col relative h-full min-h-0">
                     <div class="chat-body relative flex-1 overflow-hidden flex flex-col min-h-0 bg-slate-50/50">
-                        <div id="chat-box" class="relative z-10 flex-1 p-4 md:p-5 overflow-y-auto space-y-6 scroll-smooth"></div>
+                        <div id="chat-box" class="relative z-10 flex-1 p-4 md:p-5 overflow-y-auto space-y-8 scroll-smooth"></div>
                     </div>
 
                     <div class="chat-input p-3 bg-white border-t border-slate-100 z-20 flex-none">
@@ -439,6 +482,7 @@
                     chipFood: "Tìm món ngon", chipFoodPrompt: "Ở Cà Mau có món đặc sản nào ngon và nên ăn ở đâu?",
                     chipNature: "Rừng & thiên nhiên", chipNaturePrompt: "Gợi ý các điểm khám phá rừng ngập mặn, rừng tràm và thiên nhiên ở Cà Mau.",
                     chipStay: "Tìm chỗ ở", chipStayPrompt: "Gợi ý chỗ ở tại Cà Mau cho khách du lịch.",
+                    thinkLines: ["Đang bắt cua dưới rạch…", "Chờ tui xíu nghen…", "Đang chèo xuồng qua kênh…", "Để tui dòm thử coi…", "Đang hái mật ong U Minh…", "Nước lớn rồi, từ từ nghen…", "Đang thả lưới bắt tôm…"],
                     heroTitle: "Khám phá Cà Mau, nơi đất mũi", heroSub: "Rừng ngập mặn, sông nước và bãi bồi cuối trời Nam",
                     ariaClose: "Đóng", ariaSend: "Gửi", itSourceData: "Dữ liệu địa phương", itSourceAI: "Gợi ý AI", itArea: "Khu vực",
                     itDays: "ngày", itDay: "Ngày", itNotes: "Lưu ý", itCopy: "Sao chép", itCopied: "Đã sao chép", itSaveAs: "Lưu thành", itPrint: "In", itPdf: "Tệp PDF", itPng: "Ảnh PNG", itFail: "Không tạo được tệp, vui lòng thử lại.", itMap: "Chỉ đường",
@@ -466,6 +510,7 @@
                     chipFood: "Local food", chipFoodPrompt: "What are Ca Mau's must-try specialties and where can I eat them?",
                     chipNature: "Forests & nature", chipNaturePrompt: "Suggest places to explore mangrove forests, melaleuca forests and nature in Ca Mau.",
                     chipStay: "Places to stay", chipStayPrompt: "Suggest places to stay in Ca Mau for tourists.",
+                    thinkLines: ["Catching crabs in the creek…", "Hang on a sec…", "Paddling down the canal…", "Let me take a look…", "Gathering U Minh honey…", "Tide's coming in, easy does it…", "Casting nets for shrimp…"],
                     heroTitle: "Discover Ca Mau, the southern tip", heroSub: "Mangroves, rivers and mudflats at the end of Vietnam",
                     ariaClose: "Close", ariaSend: "Send", itSourceData: "Local data", itSourceAI: "AI suggestion", itArea: "Area",
                     itDays: "days", itDay: "Day", itNotes: "Notes", itCopy: "Copy", itCopied: "Copied", itSaveAs: "Save as", itPrint: "Print", itPdf: "PDF file", itPng: "PNG image", itFail: "Could not create the file, please try again.", itMap: "Directions",
@@ -1009,8 +1054,38 @@
                 } finally { stage.innerHTML = ""; }
             }
 
-            // Bổ sung userMsgText để lưu trữ feedback
-            function appendMessage(sender, text, userMsgText = null, itinerary = null) {
+            // ---------- Hoa tràm: cụm nhị kem vàng quanh trục cong + lá thuôn, vẽ bằng SVG ----------
+            function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+            const FLOWER_COLS = ["#f2d878", "#ecd06a", "#f7e6a0", "#e3bf4f"];
+            const f1 = (n) => n.toFixed(1);
+            function flowerLeaf(x, y, ang, len, w, cls, l) {
+                return `<g transform="translate(${x} ${y}) rotate(${ang})"><g class="lf" style="--l:${l}s"><path class="leaf ${cls}" d="M0 0 Q${f1(len * .5)} ${-w} ${len} 0 Q${f1(len * .5)} ${w} 0 0Z"/></g></g>`;
+            }
+            function spike(seed, n = 130, len = 21) {
+                const r = rng(seed), P0 = [8, 52], C = [42, 40], P1 = [88, 14];
+                const bez = (t) => [(1 - t) ** 2 * P0[0] + 2 * (1 - t) * t * C[0] + t * t * P1[0], (1 - t) ** 2 * P0[1] + 2 * (1 - t) * t * C[1] + t * t * P1[1]];
+                const tan = (t) => Math.atan2(2 * (1 - t) * (C[1] - P0[1]) + 2 * t * (P1[1] - C[1]), 2 * (1 - t) * (C[0] - P0[0]) + 2 * t * (P1[0] - C[0]));
+                const items = [];
+                for (let k = 0; k < n; k++) {
+                    const t = .05 + .95 * r(), [px, py] = bez(t), a = tan(t) + (r() * 2 - 1) * 1.15;
+                    const L = len * (.6 + .4 * r()) * (t > .88 ? Math.max(.45, 1 - (t - .88) * 5) : 1);
+                    const ex = px + Math.cos(a) * L, ey = py + Math.sin(a) * L;
+                    const cx = (px + ex) / 2 + (r() - .5) * 3, cy = (py + ey) / 2 + 1.6;
+                    items.push({ i: Math.round(t * n), col: FLOWER_COLS[Math.floor(r() * FLOWER_COLS.length)], tip: r() < .62, path: `M${f1(px)} ${f1(py)}Q${f1(cx)} ${f1(cy)} ${f1(ex)} ${f1(ey)}`, ex, ey });
+                }
+                items.sort(() => r() - .5);
+                return `<path class="stem" pathLength="1" d="M8 52 Q42 40 88 14"/>`
+                    + flowerLeaf(8, 52, 152, 30, 4.2, "", .05) + flowerLeaf(8, 52, -168, 26, 3.6, "dk", .12) + flowerLeaf(26, 46, 118, 22, 3.2, "dk", .2)
+                    + items.map((o) => `<path class="fil" pathLength="1" style="--i:${o.i};stroke:${o.col}" d="${o.path}"/>`).join("")
+                    + items.filter((o) => o.tip).map((o) => `<circle class="tip" style="--i:${o.i}" cx="${f1(o.ex)}" cy="${f1(o.ey)}" r="1.7" fill="#b8821f"/>`).join("");
+            }
+            const spikeSVG = (cls, seed, extra = "") => `<svg class="deco ${cls}" viewBox="-30 -4 140 66" aria-hidden="true" ${extra}>${spike(seed)}</svg>`;
+            const cornerFlower = () => spikeSVG("bloom sway corner", 1 + Math.floor(Math.random() * 60), 'style="--d:.15s;--rot:-6deg;--ox:12%;--oy:90%"');
+            const MSG_EASE = "cubic-bezier(.22, .8, .25, 1)";
+            const scrollChatToEnd = () => chatBox.scrollTo({ top: chatBox.scrollHeight, behavior: "instant" });
+
+            // Dựng một tin nhắn (chưa gắn vào trang). Không còn avatar tròn.
+            function buildMessage(sender, text, userMsgText = null, itinerary = null) {
                 const isUser = sender === "user";
                 const formattedText = isUser ? escapeHTML(text) : DOMPurify.sanitize(marked.parse(text || ""));
                 const msgId = isUser ? null : generateId();
@@ -1021,15 +1096,12 @@
                 if (itinerary) itineraries[msgId] = itinerary;
 
                 const messageDiv = document.createElement("div");
-                messageDiv.className = `flex gap-4 ${isUser ? "flex-row-reverse" : ""} animate-[fadeIn_0.3s_ease-out]`;
-                
+                messageDiv.className = `flex gap-4 ${isUser ? "flex-row-reverse" : ""}`;
+
                 let innerHTML = `
-                <div class="w-10 h-10 flex-shrink-0 ${itinerary ? "hidden sm:flex" : "flex"} items-center justify-center rounded-full ${isUser ? "bg-slate-200 text-slate-700" : "bg-white border border-[#1f4d36]/20 shadow-sm"}" aria-hidden="true">
-                    ${isUser ? `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>` : `<img src="resource/icon/crab_icon.png" alt="" class="w-full h-full object-contain p-1" />`}
-                </div>
                 <div class="flex flex-col gap-1 ${itinerary ? "flex-1 min-w-0 max-w-full md:max-w-[90%]" : "max-w-[85%]"}">
                     ${text ? `<div class="px-5 py-3.5 rounded-2xl text-base leading-relaxed ${isUser ? "chat-bubble-user rounded-tr-sm" : "chat-bubble-ai rounded-tl-sm markdown-body"}">
-                        ${formattedText}
+                        ${formattedText}${isUser ? "" : cornerFlower()}
                     </div>` : ""}
                     ${itinerary ? renderItineraryCard(itinerary, msgId) : ""}`;
 
@@ -1049,18 +1121,117 @@
 
                 innerHTML += `</div>`;
                 messageDiv.innerHTML = innerHTML;
-                chatBox.appendChild(messageDiv); chatBox.scrollTop = chatBox.scrollHeight;
+                return messageDiv;
             }
 
-            function showTypingIndicator() {
-                const indicatorDiv = document.createElement("div"); indicatorDiv.id = "typing-indicator"; indicatorDiv.className = "flex gap-4 animate-[fadeIn_0.3s_ease-out]";
-                indicatorDiv.innerHTML = `
-                <div class="w-10 h-10 flex-shrink-0 flex items-center justify-center rounded-full bg-white border border-[#1f4d36]/20 shadow-sm" aria-hidden="true"><img src="resource/icon/crab_icon.png" alt="" class="w-full h-full object-contain p-1" /></div>
-                <div class="chat-bubble-ai px-5 py-4 rounded-2xl rounded-tl-sm flex items-center gap-1.5 typing-indicator"><span></span><span></span><span></span></div>`;
-                chatBox.appendChild(indicatorDiv); chatBox.scrollTop = chatBox.scrollHeight;
+            // Tin của khách: chữ bay thẳng từ ô nhập lên vị trí bong bóng (bản sao cố định chỉ tịnh tiến, giữ nguyên hình)
+            function flyUserBubble(node) {
+                const bubble = node.querySelector(".chat-bubble-user");
+                if (!bubble || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+                const to = bubble.getBoundingClientRect(), inp = userInput.getBoundingClientRect();
+                const clone = bubble.cloneNode(true);
+                Object.assign(clone.style, { position: "fixed", left: to.left + "px", top: to.top + "px", width: to.width + "px", height: to.height + "px", margin: "0", zIndex: "120", pointerEvents: "none" });
+                const dx = (inp.left + 16) - (to.left + 20), dy = inp.top + (inp.height - to.height) / 2 - to.top;
+                bubble.style.visibility = "hidden";
+                document.body.appendChild(clone);
+                const done = () => { bubble.style.visibility = ""; clone.remove(); };
+                clone.animate([
+                    { transform: `translate(${dx}px, ${dy}px)`, opacity: 0 },
+                    { opacity: 1, offset: .14 },
+                    { transform: "none", opacity: 1 }
+                ], { duration: 560, easing: MSG_EASE }).finished.then(done, done);
             }
 
-            function hideTypingIndicator() { const indicator = document.getElementById("typing-indicator"); if (indicator) indicator.remove(); }
+            function appendMessage(sender, text, userMsgText = null, itinerary = null) {
+                const node = buildMessage(sender, text, userMsgText, itinerary);
+                if (sender !== "user") node.classList.add("msg-in-l");
+                chatBox.appendChild(node); scrollChatToEnd();
+                if (sender === "user") flyUserBubble(node);
+                return node;
+            }
+
+            // AI đang nghĩ: bong bóng có cành hoa nở rồi khép + câu miền Tây xoay vòng
+            function showThinking() {
+                const lines = i18n[currentLang].thinkLines;
+                let idx = Math.floor(Math.random() * lines.length);
+                const phs = lines.map((s, i) => `<span class="ph${i === idx ? " on" : ""}">${escapeHTML(s)}</span>`).join("");
+                const div = document.createElement("div");
+                div.id = "typing-indicator"; div.className = "flex gap-4 msg-in-l";
+                div.setAttribute("role", "status");
+                div.innerHTML = `<div class="flex flex-col gap-1 max-w-[85%]"><div class="chat-bubble-ai markdown-body px-5 py-3.5 rounded-2xl rounded-tl-sm text-base leading-relaxed"><div class="think">${spikeSVG("breathe", 5)}<div class="phs">${phs}</div></div></div></div>`;
+                div._cycle = setInterval(() => {
+                    if (!div.isConnected) return clearInterval(div._cycle);
+                    const all = div.querySelectorAll(".ph"), cur = all[idx];
+                    if (!cur) return;
+                    cur.classList.replace("on", "off");
+                    idx = (idx + 1) % all.length;
+                    all[idx].classList.remove("off"); all[idx].classList.add("on");
+                    setTimeout(() => cur.classList.remove("off"), 400);
+                }, 1150);
+                chatBox.appendChild(div); scrollChatToEnd();
+                return div;
+            }
+
+            // Cùng MỘT bong bóng: đổi kích thước hộp từ "đang nghĩ" sang câu trả lời, chữ đẩy lên từng khối, hoa nở ở góc
+            async function answerFromThinking(T, text, userMsgText = null, itinerary = null) {
+                clearInterval(T._cycle);
+                const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+                if (!T.isConnected || reduce) { T.remove(); appendMessage("ai", text, userMsgText, itinerary); return; }
+                const F = buildMessage("ai", text, userMsgText, itinerary);
+                const Fcol = F.firstElementChild, Fbubble = Fcol.querySelector(".chat-bubble-ai");
+                if (!Fbubble) { T.replaceWith(F); scrollChatToEnd(); return; }
+                const Tcol = T.firstElementChild, Tbubble = Tcol.querySelector(".chat-bubble-ai");
+
+                // đo kích thước cuối: dựng bản cuối ẩn ngay sau bong bóng đang nghĩ rồi bỏ
+                F.style.visibility = "hidden"; T.after(F);
+                const w1 = Fbubble.offsetWidth, h1 = Fbubble.offsetHeight;
+                F.remove(); F.style.visibility = "";
+                const cl = Fbubble.cloneNode(true); cl.querySelector(".deco")?.remove();
+                const answerHTML = cl.innerHTML;
+                const extras = [...Fcol.children].filter((c) => c !== Fbubble);
+
+                const w0 = Tbubble.offsetWidth, h0 = Tbubble.offsetHeight;
+                const think = Tbubble.querySelector(".think"), cs = getComputedStyle(Tbubble);
+                const padL = parseFloat(cs.paddingLeft), padT = parseFloat(cs.paddingTop);
+                Tbubble.style.width = w0 + "px"; Tbubble.style.height = h0 + "px";
+                const clip = document.createElement("div"); clip.className = "bubble-clip";
+                const answer = document.createElement("div");
+                answer.innerHTML = answerHTML;
+                answer.style.cssText = `position:absolute;left:${padL}px;top:${padT}px;width:${w1 - padL * 2}px`;
+                think.style.cssText = `position:absolute;left:${padL}px;top:${padT}px`;
+                clip.append(think, answer); Tbubble.append(clip);
+                requestAnimationFrame(() => (think.style.opacity = 0));
+                const deco = document.createElement("div"); deco.innerHTML = cornerFlower();
+                Tbubble.append(deco.firstElementChild);
+                [...answer.children].forEach((c, i) => c.animate(
+                    [{ opacity: 0, transform: "translateY(11px)" }, { opacity: 1, transform: "none" }],
+                    { duration: 420, delay: 160 + Math.min(i, 8) * 90, easing: MSG_EASE, fill: "backwards" }));
+
+                Tcol.className = Fcol.className;
+                let wrap = null;
+                if (extras.length) {
+                    wrap = document.createElement("div"); wrap.className = "reveal";
+                    const inner = document.createElement("div"); inner.className = "reveal-in";
+                    extras.forEach((e) => inner.append(e)); wrap.append(inner); Tcol.append(wrap);
+                    requestAnimationFrame(() => requestAnimationFrame(() => wrap.classList.add("open")));
+                }
+                T.removeAttribute("id"); T.removeAttribute("role"); T.classList.remove("msg-in-l");
+
+                let following = true;
+                (function follow() { if (!following) return; scrollChatToEnd(); requestAnimationFrame(follow); })();
+                const a = Tbubble.animate([{ width: w0 + "px", height: h0 + "px" }, { width: w1 + "px", height: h1 + "px" }], { duration: 560, easing: MSG_EASE, fill: "forwards" });
+                try { await a.finished; await new Promise((r) => setTimeout(r, 60)); } catch (e) { /* bị huỷ khi xoá chat */ }
+                following = false;
+
+                // trả về trạng thái tự nhiên: bỏ lớp "đang nghĩ", đưa câu trả lời và phần đi kèm về dòng chảy bình thường
+                const flower = Tbubble.querySelector(":scope > .deco");
+                clip.remove();
+                while (answer.firstChild) Tbubble.insertBefore(answer.firstChild, flower);
+                Tbubble.style.width = ""; Tbubble.style.height = "";
+                a.cancel();
+                if (wrap) { [...wrap.firstElementChild.children].forEach((k) => Tcol.insertBefore(k, wrap)); wrap.remove(); }
+                scrollChatToEnd();
+            }
 
             // ==========================================
             // BẢO MẬT: reCAPTCHA v3 (vô hình). Site key lấy từ backend (/api/config); trống = đang tắt.
@@ -1111,7 +1282,7 @@
                 sendButton.disabled = true; sendButton.classList.add("opacity-50", "cursor-not-allowed");
 
                 lastUserMessage = message; // Lưu lại câu hỏi
-                appendMessage("user", message); userInput.value = ""; showTypingIndicator();
+                appendMessage("user", message); userInput.value = ""; const thinking = showThinking();
 
                 try {
                     const apiUrl = API_BASE + "/api/chat";
@@ -1122,15 +1293,16 @@
                         headers: { "Content-Type": "application/json" },
                         body: JSON.stringify({ message: message, language: currentLang, history: chatTurns, recaptcha_token: recaptchaToken })
                     });
-                    const data = await response.json(); hideTypingIndicator();
+                    const data = await response.json();
                     if (response.ok) {
-                        appendMessage("ai", data.response, lastUserMessage, data.itinerary || null); // Gửi kèm lastUserMessage
+                        const shown = answerFromThinking(thinking, data.response, lastUserMessage, data.itinerary || null); // Gửi kèm lastUserMessage
                         pushTurn("user", message);
                         pushTurn("assistant", data.itinerary ? `${data.response}\n${itineraryToText(data.itinerary)}` : data.response);
-                    }  
-                    else { appendMessage("ai", apiErrorMessage(response.status, data)); }
+                        await shown;
+                    }
+                    else { await answerFromThinking(thinking, apiErrorMessage(response.status, data)); }
                 } catch (error) {
-                    hideTypingIndicator(); appendMessage("ai", i18n[currentLang].errorConn);
+                    await answerFromThinking(thinking, i18n[currentLang].errorConn);
                 } finally {
                     setTimeout(() => { isSending = false; sendButton.disabled = false; sendButton.classList.remove("opacity-50", "cursor-not-allowed"); }, 2000);
                 }
