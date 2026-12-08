@@ -105,14 +105,53 @@
             .itin-timeline::before { content: ""; position: absolute; left: calc(0.75rem + 1.125rem - 1px); top: 0.5rem; bottom: 0.5rem; width: 2px; background: rgba(31, 77, 54, .22); }
             @media (min-width: 640px) { .itin-timeline::before { left: calc(1rem + 1.125rem - 1px); } }
 
-            /* In/Lưu PDF: chỉ in bản sao của card trong #print-area */
+            /* Menu "Lưu thành": nổi trên cùng, không bị card cắt (card có overflow-hidden) */
+            #save-menu { position: fixed; z-index: 200; min-width: 160px; padding: 6px; border-radius: 12px; background: #eadfd3; box-shadow: 0 14px 34px -10px rgba(0, 0, 0, .55); }
+            #save-menu[hidden] { display: none; }
+            #save-menu button { display: flex; width: 100%; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 8px; font-size: 13px; font-weight: 700; color: #1f4d36; text-align: left; transition: background-color .15s, color .15s; }
+            #save-menu button:hover, #save-menu button:focus-visible { background: #1f4d36; color: #f1e7d8; }
+
+            /* Infographic lịch trình (dùng cho In / PDF / PNG): cùng bảng màu 60-30-10 của trang, cỡ cố định để ảnh xuất ra ổn định */
+            #ig-stage { position: fixed; left: -10000px; top: 0; }
+            .ig { width: 840px; box-sizing: border-box; background: #eadfd3; color: #1f4d36; font-family: "Plus Jakarta Sans", sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .ig * { box-sizing: border-box; }
+            .ig-head { padding: 34px 40px 28px; background: #1f4d36 url("resource/decor/vo-tram-1024.webp") center / 720px; display: flex; align-items: center; gap: 20px; }
+            .ig-logo { flex: none; width: 64px; height: 64px; border-radius: 50%; background: #eadfd3; display: flex; align-items: center; justify-content: center; }
+            .ig-logo img { width: 48px; height: 48px; object-fit: contain; }
+            .ig-kicker { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #4f6455; display: flex; align-items: center; gap: 6px; }
+            .ig-title { margin-top: 4px; font-family: "Be Vietnam Pro", "Plus Jakarta Sans", sans-serif; font-size: 30px; line-height: 1.2; font-weight: 700; color: #1f4d36; }
+            .ig-body { padding: 28px 40px 8px; }
+            .ig-day { margin-bottom: 26px; }
+            .ig-day-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+            .ig-day-pill { flex: none; padding: 6px 14px; border-radius: 8px; background: #1f4d36; color: #f1e7d8; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+            .ig-day-topic { font-family: "Be Vietnam Pro", "Plus Jakarta Sans", sans-serif; font-size: 18px; font-weight: 700; line-height: 1.3; }
+            .ig-acts { position: relative; padding-left: 0; }
+            .ig-acts::before { content: ""; position: absolute; left: 21px; top: 22px; bottom: 22px; width: 3px; background: #1f4d36; opacity: .25; border-radius: 2px; }
+            .ig-act { position: relative; display: flex; gap: 16px; margin-bottom: 12px; break-inside: avoid; }
+            .ig-dot { position: relative; flex: none; width: 44px; height: 44px; border-radius: 50%; background: #1f4d36; color: #f1e7d8; display: flex; align-items: center; justify-content: center; }
+            .ig-dot svg { width: 22px; height: 22px; }
+            .ig-card { flex: 1; min-width: 0; padding: 12px 16px; border-radius: 14px; background: #f3ebe0; box-shadow: 0 2px 8px -3px rgba(31, 77, 54, .25); }
+            .ig-meta { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #4f6455; }
+            .ig-meta b { color: #1f4d36; }
+            .ig-name { margin-top: 2px; font-size: 16px; font-weight: 700; line-height: 1.35; }
+            .ig-desc { margin-top: 4px; font-size: 13.5px; line-height: 1.5; color: #3d5546; }
+            .ig-info { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12.5px; font-weight: 600; color: #4f6455; }
+            .ig-info span { display: inline-flex; align-items: center; gap: 4px; }
+            .ig-info svg { width: 14px; height: 14px; }
+            .ig-notes { margin: 4px 40px 24px; padding: 16px 20px; border-radius: 14px; background: #1f4d36; color: #f1e7d8; }
+            .ig-notes h4 { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #d4a64a; display: flex; align-items: center; gap: 6px; }
+            .ig-notes ul { margin: 8px 0 0 18px; padding: 0; list-style: disc; font-size: 13.5px; line-height: 1.55; }
+            .ig-foot { padding: 14px 40px 18px; background: #1f4d36 url("resource/decor/vo-tram-1024.webp") center / 720px; font-size: 11px; line-height: 1.45; color: #4f6455; }
+            .ig-foot strong { display: block; margin-bottom: 2px; font-size: 12px; color: #1f4d36; }
+
+            /* In: chỉ in infographic trong #print-area */
             #print-area { display: none; }
             @media print {
                 body > *:not(#print-area) { display: none !important; }
                 body { background: #fff; overflow: visible !important; }
-                #print-area { display: block; padding: 0.5cm; }
-                #print-area .itin-actions { display: none !important; }
-                #print-area .itin-act { break-inside: avoid; }
+                #print-area { display: block; }
+                #print-area .ig { margin: 0 auto; width: 100%; }
+                #print-area .ig-act, #print-area .ig-day-head { break-inside: avoid; }
             }
         </style>
     </head>
@@ -360,6 +399,10 @@
         </div>
 
         <div id="print-area"></div>
+        <div id="ig-stage" aria-hidden="true"></div>
+        <div id="save-menu" role="menu" hidden></div>
+        <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js" integrity="sha384-UbfRVKN3/elS1r7JcK2FhmPP+KlJ4CvYwbyYD7tH+uTkbT9bNJr9eJeQ0FoFbAgz" crossorigin="anonymous" defer></script>
+        <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js" integrity="sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk" crossorigin="anonymous" defer></script>
         <script src="themes.js" defer></script>
 
         <script>
@@ -398,7 +441,7 @@
                     chipStay: "Tìm chỗ ở", chipStayPrompt: "Gợi ý chỗ ở tại Cà Mau cho khách du lịch.",
                     heroTitle: "Khám phá Cà Mau, nơi đất mũi", heroSub: "Rừng ngập mặn, sông nước và bãi bồi cuối trời Nam",
                     ariaClose: "Đóng", ariaSend: "Gửi", itSourceData: "Dữ liệu địa phương", itSourceAI: "Gợi ý AI", itArea: "Khu vực",
-                    itDays: "ngày", itDay: "Ngày", itNotes: "Lưu ý", itCopy: "Sao chép", itCopied: "Đã sao chép", itPrint: "In / Lưu PDF", itMap: "Chỉ đường",
+                    itDays: "ngày", itDay: "Ngày", itNotes: "Lưu ý", itCopy: "Sao chép", itCopied: "Đã sao chép", itSaveAs: "Lưu thành", itPrint: "In", itPdf: "Tệp PDF", itPng: "Ảnh PNG", itFail: "Không tạo được tệp, vui lòng thử lại.", itMap: "Chỉ đường",
                     itDisclaimer: "Dữ liệu địa phương: tên, địa chỉ, SĐT lấy từ cơ sở dữ liệu của dự án. Gợi ý AI: chưa có trong dữ liệu, nên kiểm tra lại. Vui lòng liên hệ cơ sở để xác nhận giá và giờ mở cửa.",
                     itBuoi: { sang: "Sáng", trua: "Trưa", chieu: "Chiều", toi: "Tối" },
                     itLoai: { tham_quan: "Tham quan", an_uong: "Ăn uống", luu_tru: "Lưu trú", di_chuyen: "Di chuyển" },
@@ -425,7 +468,7 @@
                     chipStay: "Places to stay", chipStayPrompt: "Suggest places to stay in Ca Mau for tourists.",
                     heroTitle: "Discover Ca Mau, the southern tip", heroSub: "Mangroves, rivers and mudflats at the end of Vietnam",
                     ariaClose: "Close", ariaSend: "Send", itSourceData: "Local data", itSourceAI: "AI suggestion", itArea: "Area",
-                    itDays: "days", itDay: "Day", itNotes: "Notes", itCopy: "Copy", itCopied: "Copied", itPrint: "Print / Save PDF", itMap: "Directions",
+                    itDays: "days", itDay: "Day", itNotes: "Notes", itCopy: "Copy", itCopied: "Copied", itSaveAs: "Save as", itPrint: "Print", itPdf: "PDF file", itPng: "PNG image", itFail: "Could not create the file, please try again.", itMap: "Directions",
                     itDisclaimer: "Local data: name, address and phone come from the project's database. AI suggestion: not in our data, please double-check. Contact each venue to confirm prices and opening hours.",
                     itBuoi: { sang: "Morning", trua: "Noon", chieu: "Afternoon", toi: "Evening" },
                     itLoai: { tham_quan: "Sightseeing", an_uong: "Food", luu_tru: "Stay", di_chuyen: "Transfer" },
@@ -855,7 +898,7 @@
                         </div>
                         <div class="itin-actions flex gap-2">
                             <button type="button" onclick="copyItinerary('${itinId}', this)" class="text-xs font-bold bg-white/15 hover:bg-white/25 rounded-lg px-3 py-1.5 transition-colors">${escapeHTML(t.itCopy)}</button>
-                            <button type="button" onclick="printItinerary('${itinId}')" class="text-xs font-bold bg-white text-[#1f4d36] hover:bg-[#1f4d36]/10 rounded-lg px-3 py-1.5 transition-colors">${escapeHTML(t.itPrint)}</button>
+                            <button type="button" onclick="toggleSaveMenu('${itinId}', this)" aria-haspopup="menu" class="inline-flex items-center gap-1 text-xs font-bold bg-[#eadfd3] text-[#1f4d36] hover:bg-[#f6efe4] rounded-lg px-3 py-1.5 transition-colors">${escapeHTML(t.itSaveAs)}${icon("chevron", "w-3.5 h-3.5")}</button>
                         </div>
                     </div>
                     ${days}
@@ -872,15 +915,98 @@
                 } catch (e) { console.error("Không sao chép được:", e); }
             }
 
-            function printItinerary(itinId) {
-                const card = document.querySelector(`.itin-card[data-itin-id="${itinId}"]`);
-                if (!card) return;
-                const area = document.getElementById("print-area");
-                area.innerHTML = "";
-                const clone = card.cloneNode(true);
-                clone.querySelectorAll("details").forEach((d) => (d.open = true));
-                area.appendChild(clone);
-                window.print();
+            // Infographic lịch trình: DOM cỡ cố định (840px) cùng bảng màu trang, dùng chung cho In / PDF / PNG
+            function buildInfographic(it) {
+                const t = i18n[currentLang];
+                const areas = [...new Set(it.ngay.flatMap((d) => d.hoat_dong.map((a) => a.khu_vuc)).filter(Boolean))].slice(0, 4);
+                const days = it.ngay.map((d) => `
+                    <div class="ig-day">
+                        <div class="ig-day-head"><span class="ig-day-pill">${escapeHTML(t.itDay)} ${d.ngay}</span><span class="ig-day-topic">${escapeHTML(d.chu_de || "")}</span></div>
+                        <div class="ig-acts">${d.hoat_dong.map((a) => `
+                            <div class="ig-act">
+                                <div class="ig-dot">${icon(ITIN_ICON[a.loai] || "pin", "")}</div>
+                                <div class="ig-card">
+                                    <div class="ig-meta">${a.buoi ? `<b>${escapeHTML(t.itBuoi[a.buoi])}</b> · ` : ""}${escapeHTML(t.itLoai[a.loai] || "")}</div>
+                                    <div class="ig-name">${escapeHTML(a.ten)}</div>
+                                    ${a.mo_ta ? `<div class="ig-desc">${escapeHTML(a.mo_ta)}</div>` : ""}
+                                    ${a.dia_chi || a.sdt ? `<div class="ig-info">${a.dia_chi ? `<span>${icon("pin", "")}${escapeHTML(a.dia_chi)}</span>` : ""}${a.sdt ? `<span>${icon("phone", "")}${escapeHTML(a.sdt)}</span>` : ""}</div>` : ""}
+                                </div>
+                            </div>`).join("")}
+                        </div>
+                    </div>`).join("");
+                const notes = it.ghi_chu.length ? `<div class="ig-notes"><h4>${icon("bulb", "w-3.5 h-3.5")}${escapeHTML(t.itNotes)}</h4><ul>${it.ghi_chu.map((n) => `<li>${escapeHTML(n)}</li>`).join("")}</ul></div>` : "";
+                const el = document.createElement("div");
+                el.className = "ig";
+                el.innerHTML = `
+                    <div class="ig-head">
+                        <div class="ig-logo"><img src="resource/icon/crab_icon.png" alt="" /></div>
+                        <div>
+                            <div class="ig-kicker">${it.so_ngay} ${escapeHTML(t.itDays)}${areas.length ? ` · ${escapeHTML(t.itArea)}: ${escapeHTML(areas.join(", "))}` : ""}</div>
+                            <div class="ig-title">${escapeHTML(it.tieu_de || "")}</div>
+                        </div>
+                    </div>
+                    <div class="ig-body">${days}</div>
+                    ${notes}
+                    <div class="ig-foot"><strong>${escapeHTML(t.ftTitle1)}</strong>${escapeHTML(t.itDisclaimer)}</div>`;
+                return el;
+            }
+
+            const saveMenu = document.getElementById("save-menu");
+            function closeSaveMenu() { saveMenu.hidden = true; }
+            function toggleSaveMenu(itinId, btn) {
+                if (!saveMenu.hidden && saveMenu.dataset.itinId === itinId) return closeSaveMenu();
+                const t = i18n[currentLang];
+                saveMenu.dataset.itinId = itinId;
+                saveMenu.innerHTML = [["print", t.itPrint], ["pdf", t.itPdf], ["png", t.itPng]]
+                    .map(([k, label]) => `<button type="button" role="menuitem" onclick="saveItinerary('${k}')">${escapeHTML(label)}</button>`).join("");
+                saveMenu.hidden = false;
+                const r = btn.getBoundingClientRect(), w = saveMenu.offsetWidth;
+                saveMenu.style.top = Math.min(r.bottom + 6, window.innerHeight - saveMenu.offsetHeight - 8) + "px";
+                saveMenu.style.left = Math.max(8, Math.min(r.right - w, window.innerWidth - w - 8)) + "px";
+                saveMenu.querySelector("button").focus();
+            }
+            document.addEventListener("click", (e) => { if (!saveMenu.hidden && !saveMenu.contains(e.target) && !e.target.closest("[aria-haspopup='menu']")) closeSaveMenu(); });
+            document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeSaveMenu(); });
+            window.addEventListener("resize", closeSaveMenu);
+            document.addEventListener("scroll", closeSaveMenu, true);
+
+            async function saveItinerary(kind) {
+                const itinId = saveMenu.dataset.itinId, it = itineraries[itinId], t = i18n[currentLang];
+                closeSaveMenu();
+                if (!it) return;
+                const ig = buildInfographic(it);
+                if (kind === "print") {
+                    const area = document.getElementById("print-area");
+                    area.innerHTML = "";
+                    area.appendChild(ig);
+                    // chờ ảnh (logo, vân vỏ tràm) tải xong rồi mới in
+                    await Promise.all([...ig.querySelectorAll("img")].map((im) => (im.decode ? im.decode().catch(() => {}) : null)));
+                    window.print();
+                    return;
+                }
+                const stage = document.getElementById("ig-stage");
+                stage.innerHTML = "";
+                stage.appendChild(ig);
+                try {
+                    if (document.fonts && document.fonts.ready) await document.fonts.ready;
+                    const dataUrl = await htmlToImage.toPng(ig, { pixelRatio: 2, cacheBust: true, backgroundColor: "#eadfd3" });
+                    const base = (it.tieu_de || "").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D")
+                        .replace(/[^a-zA-Z0-9]+/g, "-").replace(/^-|-$/g, "").toLowerCase().slice(0, 50) || "itinerary";
+                    if (kind === "png") {
+                        const a = document.createElement("a");
+                        a.href = dataUrl; a.download = base + ".png";
+                        document.body.appendChild(a); a.click(); a.remove();
+                    } else {
+                        // PDF một trang dài đúng tỷ lệ infographic (không cắt ngang thẻ)
+                        const w = ig.offsetWidth, h = ig.offsetHeight;
+                        const pdf = new window.jspdf.jsPDF({ orientation: h > w ? "p" : "l", unit: "px", format: [w, h], hotfixes: ["px_scaling"] });
+                        pdf.addImage(dataUrl, "PNG", 0, 0, w, h);
+                        pdf.save(base + ".pdf");
+                    }
+                } catch (e) {
+                    console.error("Không tạo được tệp:", e);
+                    alert(t.itFail);
+                } finally { stage.innerHTML = ""; }
             }
 
             // Bổ sung userMsgText để lưu trữ feedback
