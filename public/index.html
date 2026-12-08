@@ -55,6 +55,8 @@
             .grecaptcha-badge { visibility: hidden !important; }
             .rc-note a { text-decoration: underline; text-underline-offset: 2px; transition: color .2s; }
             .rc-note a:hover { color: #1f4d36; }
+            .rc-note button { text-decoration: underline; text-underline-offset: 2px; transition: color .2s; }
+            .rc-note button:hover { color: #f3e3b5; }
 
             ::-webkit-scrollbar { width: 6px; }
             ::-webkit-scrollbar-track { background: transparent; }
@@ -134,8 +136,14 @@
 
             
             /* CSS Nút Feedback */
-            .feedback-btn { color: #94a3b8; transition: all 0.2s; }
-            .feedback-btn:hover { color: #0f172a; transform: scale(1.1); }
+            /* Nút thích / không thích: viên tròn kem đặc, chữ xanh; hover đảo thành xanh đặc chữ kem */
+            .fb-btn { width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; border-radius: 999px;
+                background: #eadfd3; color: #1f4d36; box-shadow: 0 2px 8px -3px rgba(0, 0, 0, .5);
+                transition: background-color .18s ease, color .18s ease, transform .18s ease, box-shadow .18s ease; }
+            .fb-btn svg { width: 16px; height: 16px; }
+            .fb-btn:hover { background: #1f4d36; color: #f1e7d8; transform: translateY(-2px); box-shadow: 0 6px 12px -5px rgba(0, 0, 0, .6); }
+            .fb-btn:active { transform: translateY(0); }
+            .fb-btn:focus-visible { outline: 3px solid #d4a64a; outline-offset: 2px; }
 
             /* Card lịch trình tour */
             .itin-day > summary { list-style: none; cursor: pointer; }
@@ -298,7 +306,8 @@
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transform rotate-90" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" /></svg>
                             </button>
                         </form>
-                        <p class="rc-note max-w-4xl mx-auto mt-2 text-center text-[11px] leading-snug text-slate-400" data-i18n="rcNote"></p>
+                        <p class="rc-note max-w-4xl mx-auto mt-2 text-center text-[11px] leading-snug text-slate-400" data-i18n="aiNote"></p>
+                        <p class="rc-note max-w-4xl mx-auto mt-1 text-center text-[11px] leading-snug text-slate-400" data-i18n="rcNote"></p>
                     </div>
                 </section>
             </main>
@@ -322,6 +331,8 @@
                         <a href="https://cmco.edu.vn/pages/dang-ky-xet-tuyen.html" target="_blank" rel="noopener" class="hover:text-slate-900 transition-colors" data-i18n="ftLink2">Tuyển sinh</a>
                         <span class="hidden md:inline text-slate-300">|</span>
                         <button onclick="openModal(); return false;" class="font-bold underline hover:text-[#1f4d36] transition-colors" data-i18n="ftLink3">Liên hệ dự án</button>
+                        <span class="hidden md:inline text-slate-300">|</span>
+                        <button type="button" onclick="openLegal()" class="hover:underline underline-offset-2 transition-colors" data-i18n="ftLink4">Điều khoản &amp; miễn trừ</button>
                     </div>
                     <button type="button" onclick="openCredits()" class="hover:underline underline-offset-2" aria-label="Bản quyền &amp; ghi công" data-i18n-aria="crTitle" data-i18n="ftCopyright">&copy; 2026 Nguyễn Dư Quí.</button>
                 </div>
@@ -371,9 +382,27 @@
                         <span class="text-slate-400" data-i18n="ftCopyright">&copy; 2026 Nguyễn Dư Quí.</span>
                     </div>
                     <button type="button" onclick="openCredits()" class="text-xs text-slate-400 hover:text-slate-600 underline underline-offset-2 mt-4" data-i18n="crTitle">Bản quyền &amp; ghi công</button>
+                    <div class="mt-5 bg-amber-50/60 border border-slate-100 rounded-xl p-4 text-xs text-slate-600 leading-relaxed">
+                        <p data-i18n="lgShort"></p>
+                        <button type="button" onclick="openLegal()" class="mt-2 font-bold text-[#1f4d36] underline underline-offset-2" data-i18n="lgLink">Xem điều khoản &amp; miễn trừ trách nhiệm</button>
+                    </div>
                     <p class="text-slate-500 text-sm mt-6 leading-relaxed text-justify" data-i18n="mdDesc">Dự án hoàn toàn phi lợi nhuận. Rất mong nhận được sự tài trợ để duy trì API và máy chủ phục vụ du lịch tỉnh nhà.</p>
                     <button id="close-modal-btn" class="btn-primary hover-subtle w-full mt-8 px-4 py-3 rounded-xl font-bold flex-none" data-i18n="mdClose">Đóng thông báo</button>
                 </div>
+            </div>
+        </div>
+
+        <!-- POPUP ĐIỀU KHOẢN & MIỄN TRỪ TRÁCH NHIỆM -->
+        <div id="legal-modal" class="fixed inset-0 z-[195] flex items-center justify-center hidden opacity-0 transition-opacity duration-300 p-4" role="dialog" aria-modal="true" aria-labelledby="legal-title">
+            <div class="absolute inset-0 bg-slate-900/50 backdrop-blur-sm cursor-pointer" onclick="closeLegal()"></div>
+            <div id="legal-content" class="relative z-10 bg-white rounded-2xl shadow-xl max-w-xl w-full max-h-[88vh] flex flex-col transform scale-95 transition-all duration-300">
+                <div class="flex items-center justify-between gap-3 px-6 pt-5 pb-3 border-b border-slate-100">
+                    <h3 id="legal-title" class="text-lg font-bold text-slate-900 font-space" data-i18n="lgTitle">Điều khoản &amp; miễn trừ trách nhiệm</h3>
+                    <button type="button" onclick="closeLegal()" class="icon-btn" aria-label="Đóng" data-i18n-aria="ariaClose">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+                <div id="legal-body" class="px-6 py-4 overflow-y-auto text-sm text-slate-600 space-y-4 leading-relaxed" data-i18n="lgBody"></div>
             </div>
         </div>
 
@@ -463,13 +492,40 @@
             function closeWelcomeAd() { welcomeAdModal.classList.add("opacity-0", "pointer-events-none"); welcomeAdModal.setAttribute("aria-hidden", "true"); welcomeAdModal.inert = true; welcomeAdContent.classList.remove("md:scale-100"); welcomeAdContent.classList.add("translate-y-full", "md:scale-95"); restoreFocus(); }
 
 
+            // Điều khoản & miễn trừ trách nhiệm (song ngữ). Văn bản tham khảo, nên có luật sư rà soát trước khi chính thức áp dụng.
+            const LEGAL = {
+                vi: [
+                    ["1. Bản chất dự án", "Cà Mau AI Tour là dự án phi lợi nhuận, phục vụ học tập, nghiên cứu và giới thiệu du lịch tỉnh Cà Mau, do Nguyễn Dư Quí phát triển. Dịch vụ được cung cấp “nguyên trạng” và “như hiện có”, không kèm bảo đảm nào về tính liên tục, không có lỗi hay phù hợp cho một mục đích cụ thể. Tác giả có thể thay đổi, tạm ngừng hoặc chấm dứt dịch vụ bất cứ lúc nào mà không cần báo trước."],
+                    ["2. Nội dung do trí tuệ nhân tạo tạo ra", "Câu trả lời và lịch trình được tạo tự động bằng AI (Google Gemini) dựa trên dữ liệu tổng hợp từ nguồn công khai. Nội dung có thể chưa đầy đủ, sai sót hoặc đã lỗi thời, chỉ mang tính tham khảo và không phải là tư vấn du lịch, pháp lý, y tế, tài chính hay an toàn. Trước khi quyết định, bạn cần tự kiểm chứng giá, giờ mở cửa, địa chỉ, số điện thoại, thời tiết, giao thông và đặt chỗ trực tiếp với cơ sở hoặc cơ quan có thẩm quyền."],
+                    ["3. Giới hạn trách nhiệm", "Trong phạm vi pháp luật cho phép, tác giả và những người tham gia dự án không chịu trách nhiệm về bất kỳ tổn thất, thiệt hại, chi phí hay rủi ro nào (trực tiếp hoặc gián tiếp, về tài sản, sức khoẻ hay uy tín) phát sinh từ việc sử dụng hoặc tin cậy vào nội dung, lịch trình, liên kết trên trang, hoặc từ việc dịch vụ gián đoạn, mất dữ liệu. Bạn tự chịu trách nhiệm về quyết định và chuyến đi của mình. Quy định này không loại trừ những trách nhiệm mà pháp luật không cho phép loại trừ."],
+                    ["4. Bên thứ ba, nhà tài trợ và liên kết", "Thông tin về cơ sở kinh doanh, nhà tài trợ, quảng cáo và liên kết ngoài do các bên đó cung cấp hoặc được tổng hợp từ nguồn công khai; việc hiển thị không phải là sự giới thiệu, chứng thực hay bảo đảm về chất lượng, giá cả. Mọi giao dịch giữa bạn và bên thứ ba là quan hệ riêng giữa các bên; dự án không phải là bên tham gia và không chịu trách nhiệm. Dự án không đại diện cho quan điểm chính thức của bất kỳ cơ quan nhà nước, nhà trường hay đơn vị tài trợ nào, trừ khi có nêu rõ."],
+                    ["5. Dữ liệu cá nhân và quyền riêng tư", "Câu hỏi bạn nhập được gửi tới máy chủ của dự án và dịch vụ Google Gemini để tạo câu trả lời; Google reCAPTCHA được dùng để chống lạm dụng. Dự án có thể ghi nhận dữ liệu kỹ thuật tối thiểu (như địa chỉ IP, thời điểm truy cập) để bảo mật và đánh giá chất lượng, cùng phản hồi bạn chủ động gửi. Vui lòng không nhập thông tin nhạy cảm hoặc định danh (số căn cước, tài khoản ngân hàng, mật khẩu, thông tin sức khoẻ). Khi tiếp tục sử dụng, bạn đồng ý với việc xử lý dữ liệu nêu trên theo quy định pháp luật Việt Nam về bảo vệ dữ liệu cá nhân (Nghị định 13/2023/NĐ-CP). Để xem, sửa hoặc xoá dữ liệu, hãy liên hệ <a href=\"mailto:contact@itsduqui.io.vn\" class=\"text-[#1f4d36] underline underline-offset-2\">contact@itsduqui.io.vn</a>."],
+                    ["6. Sở hữu trí tuệ", "Mã nguồn, giao diện và nội dung do dự án tạo thuộc về tác giả. Logo, hình ảnh, tên thương hiệu của nhà trường, nhà tài trợ và bên thứ ba thuộc chủ sở hữu tương ứng, được sử dụng cho mục đích giới thiệu, phi lợi nhuận. Nếu bạn là chủ sở hữu và muốn chỉnh sửa hay gỡ nội dung, hãy liên hệ để được xử lý kịp thời."],
+                    ["7. Quy tắc sử dụng", "Bạn đồng ý không dùng dịch vụ để vi phạm pháp luật, xâm phạm quyền của người khác, phát tán nội dung độc hại, tấn công hay làm quá tải hệ thống, hoặc dùng công cụ tự động để thu thập dữ liệu hàng loạt. Tác giả có quyền giới hạn hoặc chặn truy cập khi phát hiện lạm dụng."],
+                    ["8. Thay đổi và luật áp dụng", "Điều khoản có thể được cập nhật; việc tiếp tục sử dụng sau khi cập nhật được hiểu là bạn chấp nhận. Điều khoản được điều chỉnh bởi pháp luật Việt Nam; tranh chấp ưu tiên giải quyết bằng thương lượng, nếu không được sẽ giải quyết tại Tòa án có thẩm quyền của Việt Nam. Cập nhật lần cuối: tháng 12/2026."],
+                ],
+                en: [
+                    ["1. Nature of the project", "Ca Mau AI Tour is a non-profit project for learning, research and promoting tourism in Ca Mau province, developed by Nguyen Du Qui. The service is provided “as is” and “as available”, with no warranty of continuity, freedom from errors or fitness for a particular purpose. The author may change, suspend or end the service at any time without notice."],
+                    ["2. AI-generated content", "Answers and itineraries are generated automatically by AI (Google Gemini) from data compiled from public sources. They may be incomplete, wrong or outdated, are for reference only, and are not travel, legal, medical, financial or safety advice. Before deciding, verify prices, opening hours, addresses, phone numbers, weather, traffic and bookings directly with the venue or the competent authority."],
+                    ["3. Limitation of liability", "To the extent permitted by law, the author and contributors are not liable for any loss, damage, cost or risk (direct or indirect, to property, health or reputation) arising from using or relying on the content, itineraries or links on this site, or from service interruption or data loss. You are responsible for your own decisions and trips. This does not exclude liability that cannot be excluded by law."],
+                    ["4. Third parties, sponsors and links", "Information about businesses, sponsors, advertisements and external links is supplied by those parties or compiled from public sources; display is not an endorsement or a guarantee of quality or price. Any transaction between you and a third party is solely between you; the project is not a party and is not responsible. The project does not represent the official position of any government body, school or sponsor unless stated."],
+                    ["5. Personal data and privacy", "The questions you type are sent to the project's server and to Google Gemini to produce answers; Google reCAPTCHA is used to prevent abuse. The project may record minimal technical data (such as IP address and access time) for security and quality review, plus feedback you choose to send. Please do not enter sensitive or identifying information (ID numbers, bank accounts, passwords, health data). By continuing to use the service you agree to this processing under Vietnamese personal data protection law (Decree 13/2023/ND-CP). To view, correct or delete data, contact <a href=\"mailto:contact@itsduqui.io.vn\" class=\"text-[#1f4d36] underline underline-offset-2\">contact@itsduqui.io.vn</a>."],
+                    ["6. Intellectual property", "Source code, interface and content created by the project belong to the author. Logos, images and brand names of the school, sponsors and third parties belong to their owners and are used for non-profit presentation. If you are an owner and want content corrected or removed, please contact us and we will act promptly."],
+                    ["7. Acceptable use", "You agree not to use the service to break the law, infringe others' rights, spread harmful content, attack or overload the system, or scrape data in bulk with automated tools. The author may limit or block access when abuse is found."],
+                    ["8. Changes and governing law", "These terms may be updated; continuing to use the service after an update means you accept it. They are governed by the laws of Vietnam; disputes shall first be settled by negotiation, failing which by the competent court in Vietnam. Last updated: December 2026."],
+                ],
+            };
+            const legalHTML = (lang) => LEGAL[lang].map(([h, t]) => `<section><h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">${h}</h4><p>${t}</p></section>`).join("");
+
             const i18n = {
                 vi: {
                     headerTitle: "Cà Mau AI Tour", btnInfo: "Thông tin dự án", btnSponsor: "Nhà tài trợ", adTag: "Tài trợ",
                     aiTitle: "Hướng dẫn viên ảo Cà Mau", aiStatus: "Đang online", aiStatusOffline: "Mất kết nối",
                     langText: "Chuyển sang tiếng Anh", btnReset: "Trò chuyện mới", inputPlaceholder: "Ví dụ: Đi Đất Mũi 1 ngày nên ăn gì, ở đâu?",
                     ftTitle1: "Cà Mau AI Tour", ftLink1: "Trang chủ CMCC", ftLink2: "Tuyển sinh", adPlace: "Đặt Quảng Cáo",
-                    ftLink3: "Liên hệ dự án", ftCopyright: "&copy; 2026 Nguyễn Dư Quí.", mdTitle: "Dự Án Phi Lợi Nhuận",
+                    ftLink3: "Liên hệ dự án", ftLink4: "Điều khoản & miễn trừ", lgTitle: "Điều khoản & miễn trừ trách nhiệm", lgLink: "Xem điều khoản & miễn trừ trách nhiệm", lgBody: legalHTML("vi"),
+                    lgShort: "Câu trả lời do AI tạo ra, có thể sai sót hoặc lỗi thời và chỉ mang tính tham khảo. Vui lòng xác nhận giá, giờ mở cửa, địa chỉ với cơ sở trước khi đi. Dự án không chịu trách nhiệm về thiệt hại phát sinh từ việc sử dụng thông tin trên trang.",
+                    aiNote: 'Câu trả lời do AI tạo, chỉ để tham khảo, vui lòng xác nhận lại giá và giờ mở cửa với cơ sở. <button type="button" onclick="openLegal()">Điều khoản &amp; miễn trừ</button>', ftCopyright: "&copy; 2026 Nguyễn Dư Quí.", mdTitle: "Dự Án Phi Lợi Nhuận",
                     crTitle: "Bản quyền & ghi công", crImages: "Hình ảnh", crFonts: "Phông chữ", crLibs: "Thư viện & dịch vụ", crData: "Dữ liệu",
                     mdSubtitle: "Cà Mau AI Tour", mdDev: "Nhà phát triển:", mdDevName: "Nguyễn Dư Quí",
                     mdID: "Mã SV:", mdDesc: "Dự án hoàn toàn phi lợi nhuận. Rất mong nhận được sự tài trợ để duy trì API và máy chủ phục vụ du lịch tỉnh nhà.",
@@ -496,7 +552,9 @@
                     aiTitle: "Ca Mau virtual guide", aiStatus: "Online", aiStatusOffline: "Offline",
                     langText: "Switch to Vietnamese", btnReset: "New chat", inputPlaceholder: "e.g. A day trip to Dat Mui: what to eat, where to stay?",
                     ftTitle1: "Ca Mau AI Tour", ftLink1: "CMCC Homepage", ftLink2: "Admissions", adPlace: "Advertise here",
-                    ftLink3: "Contact Us", ftCopyright: "&copy; 2026 Nguyen Du Qui.", mdTitle: "Non-profit Project",
+                    ftLink3: "Contact Us", ftLink4: "Terms & disclaimer", lgTitle: "Terms & disclaimer", lgLink: "Read the terms & disclaimer", lgBody: legalHTML("en"),
+                    lgShort: "Answers are generated by AI, may be wrong or outdated, and are for reference only. Please confirm prices, opening hours and addresses with the venue before you go. The project is not liable for any loss arising from use of the information on this site.",
+                    aiNote: 'AI-generated answers are for reference only; please confirm prices and opening hours with the venue. <button type="button" onclick="openLegal()">Terms &amp; disclaimer</button>', ftCopyright: "&copy; 2026 Nguyen Du Qui.", mdTitle: "Non-profit Project",
                     crTitle: "Copyright & credits", crImages: "Images", crFonts: "Fonts", crLibs: "Libraries & services", crData: "Data",
                     mdSubtitle: "Ca Mau AI Tour", mdDev: "Developer:", mdDevName: "Nguyễn Dư Quí",
                     mdID: "Student ID:", mdDesc: "This is a 100% non-profit project. We welcome sponsorships to maintain the API and servers serving local tourism.",
@@ -565,6 +623,17 @@
             function closeCredits() {
                 creditsModal.classList.add("opacity-0"); creditsContent.classList.remove("scale-100"); creditsContent.classList.add("scale-95");
                 setTimeout(() => creditsModal.classList.add("hidden"), 300);
+                restoreFocus();
+            }
+            const legalModal = document.getElementById("legal-modal"); const legalContent = document.getElementById("legal-content");
+            function openLegal() {
+                rememberFocus(); focusFirst(legalModal);
+                legalModal.classList.remove("hidden");
+                setTimeout(() => { legalModal.classList.remove("opacity-0"); legalContent.classList.remove("scale-95"); legalContent.classList.add("scale-100"); }, 10);
+            }
+            function closeLegal() {
+                legalModal.classList.add("opacity-0"); legalContent.classList.remove("scale-100"); legalContent.classList.add("scale-95");
+                setTimeout(() => legalModal.classList.add("hidden"), 300);
                 restoreFocus();
             }
             if (infoBtn) infoBtn.addEventListener("click", openModal);
@@ -817,6 +886,7 @@
                 if (e.key !== "Escape") return;
                 if (!document.getElementById("feedback-modal").classList.contains("hidden")) return closeFeedbackModal();
                 if (!sponsorModal.classList.contains("hidden")) return closeSponsor();
+                if (!legalModal.classList.contains("hidden")) return closeLegal();
                 if (!creditsModal.classList.contains("hidden")) return closeCredits();
                 if (!infoModal.classList.contains("hidden")) return closeModal();
                 if (!welcomeAdModal.classList.contains("pointer-events-none")) return closeWelcomeAd();
@@ -1107,12 +1177,12 @@
                 // Render Nút Feedback cho AI
                 if (!isUser && userMsgText) {
                     innerHTML += `
-                    <div class="flex items-center gap-2 px-2 mt-1">
-                        <button onclick="openFeedbackModal('${msgId}', true)" class="feedback-btn p-1" title="Thích">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.514" /></svg>
+                    <div class="flex items-center gap-2 px-1 mt-1.5">
+                        <button type="button" onclick="openFeedbackModal('${msgId}', true)" class="fb-btn" title="${currentLang === "en" ? "Helpful" : "Hữu ích"}" aria-label="${currentLang === "en" ? "Helpful" : "Hữu ích"}">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>
                         </button>
-                        <button onclick="openFeedbackModal('${msgId}', false)" class="feedback-btn p-1" title="Không thích">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 14H5.236a2 2 0 01-1.789-2.894l3.5-7A2 2 0 018.736 3h4.018a2 2 0 01.485.06l3.76.94m-7 10v5a2 2 0 002 2h.096c.5 0 .905-.405.905-.904 0-.714.211-1.412.608-2.006L17 13V4m-7 10h2m5-10h2a2 2 0 012 2v6a2 2 0 01-2 2h-2.514" /></svg>
+                        <button type="button" onclick="openFeedbackModal('${msgId}', false)" class="fb-btn" title="${currentLang === "en" ? "Not helpful" : "Chưa hữu ích"}" aria-label="${currentLang === "en" ? "Not helpful" : "Chưa hữu ích"}">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 14V2"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/></svg>
                         </button>
                         <span id="fb-msg-${msgId}" class="text-[11px] text-[#1f4d36] font-medium ml-2 hidden animate-[fadeIn_0.3s_ease-out]">${i18n[currentLang].fbThanks}</span>
                     </div>`;
@@ -1126,26 +1196,33 @@
             // Tin của khách: chữ bay thẳng từ ô nhập lên vị trí bong bóng (bản sao cố định chỉ tịnh tiến, giữ nguyên hình)
             function flyUserBubble(node) {
                 const bubble = node.querySelector(".chat-bubble-user");
-                if (!bubble || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-                const to = bubble.getBoundingClientRect(), inp = userInput.getBoundingClientRect();
+                if (!bubble || matchMedia("(prefers-reduced-motion: reduce)").matches) return Promise.resolve();
+                const first = bubble.getBoundingClientRect(), inp = userInput.getBoundingClientRect();
                 const clone = bubble.cloneNode(true);
-                Object.assign(clone.style, { position: "fixed", left: to.left + "px", top: to.top + "px", width: to.width + "px", height: to.height + "px", margin: "0", zIndex: "120", pointerEvents: "none" });
-                const dx = (inp.left + 16) - (to.left + 20), dy = inp.top + (inp.height - to.height) / 2 - to.top;
+                Object.assign(clone.style, { position: "fixed", left: "0", top: "0", width: first.width + "px", height: first.height + "px", margin: "0", zIndex: "120", pointerEvents: "none", willChange: "transform, opacity", opacity: "0" });
+                // điểm xuất phát: chữ ở ô nhập (lề trái ô nhập 16px, lề chữ bong bóng 20px), giữa theo chiều cao ô nhập
+                const sx = inp.left + 16 - 20, sy = inp.top + (inp.height - first.height) / 2;
                 bubble.style.visibility = "hidden";
                 document.body.appendChild(clone);
-                const done = () => { bubble.style.visibility = ""; clone.remove(); };
-                clone.animate([
-                    { transform: `translate(${dx}px, ${dy}px)`, opacity: 0 },
-                    { opacity: 1, offset: .14 },
-                    { transform: "none", opacity: 1 }
-                ], { duration: 560, easing: MSG_EASE }).finished.then(done, done);
+                const DUR = 620, t0 = performance.now();
+                return new Promise((resolve) => {
+                    // điểm đến được đo lại MỖI khung hình (khung chat có thể cuộn/đổi cỡ) nên bong bóng luôn hạ cánh đúng chỗ
+                    (function frame(now) {
+                        const p = Math.min(1, (now - t0) / DUR), e = 1 - Math.pow(1 - p, 3.2);
+                        const r = bubble.getBoundingClientRect();
+                        clone.style.transform = `translate(${sx + (r.left - sx) * e}px, ${sy + (r.top - sy) * e}px)`;
+                        clone.style.opacity = Math.min(1, p / .16);
+                        if (p < 1) return requestAnimationFrame(frame);
+                        bubble.style.visibility = ""; clone.remove(); resolve();
+                    })(t0);
+                });
             }
 
             function appendMessage(sender, text, userMsgText = null, itinerary = null) {
                 const node = buildMessage(sender, text, userMsgText, itinerary);
                 if (sender !== "user") node.classList.add("msg-in-l");
                 chatBox.appendChild(node); scrollChatToEnd();
-                if (sender === "user") flyUserBubble(node);
+                node._flight = sender === "user" ? flyUserBubble(node) : Promise.resolve();
                 return node;
             }
 
@@ -1283,7 +1360,8 @@
                 sendButton.disabled = true; sendButton.classList.add("opacity-50", "cursor-not-allowed");
 
                 lastUserMessage = message; // Lưu lại câu hỏi
-                appendMessage("user", message); userInput.value = ""; const thinking = showThinking();
+                const sent = appendMessage("user", message); userInput.value = "";
+                const thinkingP = sent._flight.then(showThinking); // bong bóng "đang nghĩ" chỉ hiện sau khi chữ đã bay tới nơi
 
                 try {
                     const apiUrl = API_BASE + "/api/chat";
@@ -1296,14 +1374,14 @@
                     });
                     const data = await response.json();
                     if (response.ok) {
-                        const shown = answerFromThinking(thinking, data.response, lastUserMessage, data.itinerary || null); // Gửi kèm lastUserMessage
+                        const shown = answerFromThinking(await thinkingP, data.response, lastUserMessage, data.itinerary || null); // Gửi kèm lastUserMessage
                         pushTurn("user", message);
                         pushTurn("assistant", data.itinerary ? `${data.response}\n${itineraryToText(data.itinerary)}` : data.response);
                         await shown;
                     }
-                    else { await answerFromThinking(thinking, apiErrorMessage(response.status, data)); }
+                    else { await answerFromThinking(await thinkingP, apiErrorMessage(response.status, data)); }
                 } catch (error) {
-                    await answerFromThinking(thinking, i18n[currentLang].errorConn);
+                    await answerFromThinking(await thinkingP, i18n[currentLang].errorConn);
                 } finally {
                     setTimeout(() => { isSending = false; sendButton.disabled = false; sendButton.classList.remove("opacity-50", "cursor-not-allowed"); }, 2000);
                 }
