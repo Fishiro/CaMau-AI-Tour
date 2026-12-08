@@ -921,7 +921,8 @@
                 appendMessage("ai", i18n[currentLang].chatGreeting);
                 appendSponsorChatCard(); 
             }
-            langBtn.addEventListener("click", () => { currentLang = currentLang === "vi" ? "en" : "vi"; updateGlobalLanguage(); initChat(); });
+            // Đổi ngôn ngữ giữ nguyên cuộc trò chuyện đang có; chỉ dựng lại lời chào khi khách chưa hỏi gì
+            langBtn.addEventListener("click", () => { currentLang = currentLang === "vi" ? "en" : "vi"; updateGlobalLanguage(); if (!chatTurns.length) initChat(); });
             resetBtn.addEventListener("click", initChat);
 
             function escapeHTML(str) { return str.replace(/[&<>'"]/g, (tag) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" })[tag] || tag); }

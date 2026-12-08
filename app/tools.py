@@ -51,13 +51,29 @@ def render_chunk(r: dict) -> str:
 
 
 def _load_chunks() -> list[dict]:
-    # ref: tri thức chuẩn có nguồn (hỏi-đáp kiểm chứng, cổng chính thống, báo cáo, dữ kiện) được ưu tiên nhẹ khi tra cứu
-    return [{"text": render_chunk(r), "_n": norm(f"{r.get('title', '')} {r.get('section', '')} {r['text']}"), "ref": bool(r.get("ref"))}
+    # ref: tri thức chuẩn có nguồn (hỏi-đáp kiểm chứng, cổng chính thống, báo cáo, dữ kiện) được ưu tiên nhẹ khi tra cứu;
+    # fact: dữ kiện có ngày chốt, ưu tiên thêm để số liệu/danh mục mới thắng bài báo hoặc hỏi-đáp cũ; _t: từ trong tiêu đề/mục
+    return [{"text": render_chunk(r), "_n": norm(f"{r.get('title', '')} {r.get('section', '')} {r['text']}"), "ref": bool(r.get("ref")),
+             "fact": r.get("kind") == "fact", "_t": f" {norm(r.get('title', '') + ' ' + r.get('section', ''))} "}
             for r in _read_jsonl("knowledge.jsonl") if r.get("text")]
+
+
+def _load_services() -> list[dict]:
+    rows = _read_jsonl("services.jsonl")
+    for r in rows:
+        r["_name"] = norm(r["ten"])
+        r["_all"] = norm(" ".join([r["ten"], r["loai"], r["xa_phuong"], r["dia_chi"], r["dich_vu"], r.get("ten_cu", "")]))
+        r["_cat"] = norm(r["loai"])
+        r["_area"] = norm(r["xa_phuong"])
+    return rows
 
 
 PLACES = _load_places()
 CHUNKS = _load_chunks()
+SERVICES = _load_services()
+SERVICE_TYPES = sorted({s["loai"] for s in SERVICES})
+# Số khẩn cấp toàn quốc: luôn trả kèm kết quả search_services để bot không phải nhớ hay đoán
+EMERGENCY = {"cong_an": "113", "cuu_hoa_cuu_nan": "114", "cap_cuu_y_te": "115", "tim_kiem_cuu_nan": "112"}
 PLACES_BY_ID = {p["id"]: p for p in PLACES}
 CATEGORIES = sorted({p["loai_hinh_chuan"] for p in PLACES})
 AREAS = sorted({p["xa_phuong"] for p in PLACES})
@@ -124,26 +140,51 @@ def _idf_table() -> dict[str, float]:
 IDF = _idf_table()
 
 
-def tool_search_knowledge(query: str, limit: int = 4) -> dict:
-    limit = max(1, min(int(limit or 4), 8))
+def tool_search_knowledge(query: str, limit: int = 6) -> dict:
+    limit = max(1, min(int(limit or 6), 10))
     tokens = [t for t in norm(query).split() if len(t) > 1]
     if not tokens:
         return {"ket_qua": []}
     # Khớp nguyên từ, từ hiếm nặng ký hơn (IDF); cộng thêm khi khớp cụm 2 từ liền nhau ("dan so", "san bay")
+    # và khi cụm 2 từ nằm trong tiêu đề (đoạn viết đúng về chủ đề đó, không chỉ nhắc qua; xét cụm vì "san" khớp cả "di sản" lẫn "sân bay")
     weights = [IDF.get(t, 0.0) for t in tokens]
     total = sum(weights) or 1.0
     bigrams = [f" {a} {b} " for a, b in zip(tokens, tokens[1:])]
+    bigram_w = [wa + wb for wa, wb in zip(weights, weights[1:])]
     scored = []
     for c in CHUNKS:
         s = sum(w for t, w in zip(tokens, weights) if t in c["_w"])
         if s:
             s = s / total + 0.15 * sum(bg in c["_p"] for bg in bigrams) / max(len(bigrams), 1)
-            scored.append((s + (0.05 if c.get("ref") else 0), c["text"]))
+            s += 0.2 * sum(w for bg, w in zip(bigrams, bigram_w) if bg in c["_t"]) / total
+            scored.append((s + (0.05 if c.get("ref") else 0) + (0.05 if c.get("fact") else 0), c["text"]))
     scored.sort(key=lambda x: -x[0])
     return {"ket_qua": [t[:1200] for _, t in scored[:limit]]}
 
 
+def tool_search_services(query: str = "", type: str = "", area: str = "", limit: int = 6) -> dict:
+    limit = max(1, min(int(limit or 6), 15))
+    typ, ar = norm(type), norm(area)
+    tokens = [t for t in norm(query).split() if len(t) > 1]
+    hits = []
+    for s in SERVICES:
+        if typ and typ not in s["_cat"]:
+            continue
+        if ar and ar not in s["_area"] and ar not in norm(s["dia_chi"]):
+            continue
+        score = _score(tokens, s) if tokens else 1
+        if tokens and score == 0:
+            continue
+        # cùng điểm: ưu tiên tuyến tỉnh/khu vực (bệnh viện lớn) rồi cơ sở có số điện thoại
+        hits.append((score, s["cap"] in ("tỉnh", "khu vực"), bool(s["sdt"]), s))
+    hits.sort(key=lambda x: (-x[0], not x[1], not x[2]))
+    keys = ("id", "ten", "loai", "xa_phuong", "dia_chi", "sdt", "sdt_khan_cap", "gio_lam_viec", "cap_cuu_24_7", "dich_vu", "ten_cu")
+    out = [{k: s[k] for k in keys if s.get(k)} for *_, s in hits[:limit]]
+    return {"so_khan_cap": EMERGENCY, "tong_so_khop": len(hits), "ket_qua": out}
+
+
 TOOL_IMPL = {
+    "search_services": tool_search_services,
     "search_places": tool_search_places,
     "get_place": tool_get_place,
     "list_filters": tool_list_filters,
@@ -151,6 +192,21 @@ TOOL_IMPL = {
 }
 
 TOOL_DECLARATIONS = [
+    {
+        "name": "search_services",
+        "description": "Tìm cơ sở thiết yếu ở Cà Mau: bệnh viện, phòng khám, trạm y tế, công an xã/phường, UBND và trung tâm hành chính công, "
+        "PCCC, bến xe, cảng, sân bay, điểm thông tin du lịch. Dùng khi người dùng ốm đau, cần cấp cứu, mất đồ, gặp sự cố, cần làm thủ tục "
+        "hoặc hỏi đường đến các nơi này. Kết quả luôn kèm số khẩn cấp 113/114/115/112.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "query": {"type": "string", "description": "Từ khóa: tên cơ sở, chuyên khoa (sản nhi, mắt), địa danh. Có thể để trống nếu chỉ lọc."},
+                "type": {"type": "string", "description": "Loại: " + ", ".join(SERVICE_TYPES) + "."},
+                "area": {"type": "string", "description": "Xã/phường, ví dụ 'Năm Căn', 'Bạc Liêu', 'Tân Thành'."},
+                "limit": {"type": "integer", "description": "Số kết quả tối đa (mặc định 6, tối đa 15)."},
+            },
+        },
+    },
     {
         "name": "search_places",
         "description": "Tìm cơ sở/địa điểm ở Cà Mau (quán ăn, cà phê, lưu trú, điểm tham quan, chợ, khu sinh thái, vui chơi) "

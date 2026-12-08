@@ -62,3 +62,13 @@ def test_search_ranks_report_paragraphs():
     assert "110,85 km" in top[0]
     top = tool_search_knowledge("đề án chuyển xã thành phường", 1)["ket_qua"]
     assert "chưa có hiệu lực" in top[0]
+
+
+def test_search_services_hospital_and_emergency_numbers():
+    from app.tools import SERVICES, tool_search_services
+    assert len(SERVICES) > 300
+    res = tool_search_services("bệnh viện sản nhi")
+    assert res["so_khan_cap"]["cap_cuu_y_te"] == "115"
+    assert "Sản-Nhi" in res["ket_qua"][0]["ten"]
+    res = tool_search_services(type="Công an", area="Năm Căn")
+    assert res["ket_qua"] and all(r["loai"] == "Công an" for r in res["ket_qua"])

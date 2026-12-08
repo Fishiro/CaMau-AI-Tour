@@ -2,14 +2,15 @@
 
   data/knowledge.jsonl  mỗi dòng một đoạn tri thức (bài báo đã làm sạch và cắt đoạn, hỏi-đáp chuẩn, trang chính thống,
                         báo cáo Markdown, dữ kiện có nguồn)
-  data/places.jsonl     mỗi dòng một cơ sở/địa điểm
+  data/places.jsonl     mỗi dòng một cơ sở/địa điểm du lịch
+  data/services.jsonl   mỗi dòng một cơ sở thiết yếu (y tế, hành chính, công an, PCCC, bến xe/cảng)
 
 Chạy lại sau khi thêm/sửa nguồn:  python scripts/build_knowledge.py
 Nguồn:
   rag_data_input/*.csv, *.xlsx      bài báo thô (cột tên bài/tóm tắt/nội dung/ngày/URL, tên cột tiếng Việt có hoặc không dấu)
   rag_data_input/curated/*.md       báo cáo Markdown (mỗi đoạn/dòng bảng một mục, kèm tiêu đề mục)
   rag_data_input/curated/*.jsonl    dữ kiện có nguồn (id, title, text, as_of, fact_type, scope, sources[])
-  rag_data_input/curated/reference_knowledge.csv, web_knowledge.csv, local_data_normalize.csv
+  rag_data_input/curated/reference_knowledge.csv, web_knowledge.csv, local_data_normalize.csv, co_so_thiet_yeu_*.csv
 """
 import csv
 import datetime as dt
@@ -302,6 +303,40 @@ def places() -> list[dict]:
         return [{k: clean(v) for k, v in r.items()} for r in csv.DictReader(f)]
 
 
+# Vế câu chỉ nói về việc tra nguồn ("chưa xác minh cấp cứu 24/7", "nguồn không nêu..."): bỏ khỏi phần mô tả dịch vụ hiển thị
+SERVICE_META = re.compile(r"chưa xác minh|không xác nhận|nguồn (không|chưa)|không có địa chỉ|không phải điểm|theo (danh mục|quyết định|quy hoạch)", re.I)
+
+
+def services() -> list[dict]:
+    """Cơ sở thiết yếu (y tế, hành chính, công an, PCCC, giao thông) từ curated/co_so_thiet_yeu_*.csv → data/services.jsonl.
+    Bỏ cột ghi_chu (ghi chú nội bộ của người thu thập); địa chỉ ghép thêm xã/phường; tọa độ chỉ giữ khi nằm trong tỉnh."""
+    out, seen = [], set()
+    for path in sorted(CURATED.glob("co_so_thiet_yeu_*.csv")):
+        with open(path, encoding="utf-8-sig", newline="") as f:
+            for r in csv.DictReader(f):
+                r = {k: clean(v) for k, v in r.items()}
+                key = norm(f"{r['ten_co_so']} {r['xa_phuong']}")
+                if not r["ten_co_so"] or key in seen:
+                    continue
+                seen.add(key)
+                addr = r["dia_chi"]
+                if r["xa_phuong"] and norm(r["xa_phuong"].split(" ", 1)[-1]) not in norm(addr):
+                    addr = ", ".join(x for x in (addr, r["xa_phuong"]) if x)
+                parts = [p for p in re.split(r"(?<=[.;])\s+", r["dich_vu"]) if p and not SERVICE_META.search(p)]
+                try:
+                    lat, lng = float(r["vi_do"]), float(r["kinh_do"])
+                    coords = [lat, lng] if 8.5 <= lat <= 9.6 and 104.7 <= lng <= 105.9 else None
+                except ValueError:
+                    coords = None
+                out.append({"id": f"DV{len(out) + 1:04d}", "ten": r["ten_co_so"], "nhom": r["nhom"], "loai": r["loai_hinh_chuan"], "cap": r["cap"],
+                            "xa_phuong": r["xa_phuong"], "dia_chi": f"{addr}, Cà Mau" if addr else "", "sdt": r["sdt"],
+                            "sdt_khan_cap": r["sdt_khan_cap"], "gio_lam_viec": r["gio_lam_viec"],
+                            "cap_cuu_24_7": r["cap_cuu_24_7"] if r["cap_cuu_24_7"] in ("có", "không") else "",
+                            "dich_vu": re.sub(r";$", ".", " ".join(parts)), "ten_cu": r["ten_cu_dia_chi_cu"], "toa_do": coords,
+                            "nguon": [u.strip() for u in r["nguon_url"].split(";") if u.strip()][:2], "ngay_nguon": r["ngay_nguon"] or None})
+    return out
+
+
 # ------------------------------------------------------------------ ghi file
 
 
@@ -327,10 +362,12 @@ def main() -> None:
     write_jsonl(OUT / "knowledge.jsonl", know)
     pl = places()
     write_jsonl(OUT / "places.jsonl", pl)
+    sv = services()
+    write_jsonl(OUT / "services.jsonl", sv)
     kinds: dict[str, int] = {}
     for r in know:
         kinds[r["kind"]] = kinds.get(r["kind"], 0) + 1
-    print(f"knowledge.jsonl: {len(know)} mục {kinds}; places.jsonl: {len(pl)} cơ sở")
+    print(f"knowledge.jsonl: {len(know)} mục {kinds}; places.jsonl: {len(pl)} cơ sở; services.jsonl: {len(sv)} cơ sở thiết yếu")
     for k, items in log.items():
         print(f"\n{k} ({len(items)}):")
         for it in items:

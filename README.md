@@ -12,7 +12,8 @@ Trình duyệt ──► Vercel (public/index.html, vercel.json rewrite /api/*)
               Render: FastAPI (app/) ──► Gemini API (gemini-3.5-flash, xoay vòng nhiều key)
                     │                          │
                     └── công cụ truy vấn ◄─────┘  (model tự gọi function calling)
-                        data/places.jsonl     (453 cơ sở đã chuẩn hóa)
+                        data/places.jsonl     (462 cơ sở du lịch đã chuẩn hóa)
+                        data/services.jsonl   (340 cơ sở thiết yếu: y tế, hành chính, công an, PCCC, bến xe/cảng)
                         data/knowledge.jsonl  (1246 đoạn tri thức: bài báo đã làm sạch, hỏi-đáp chuẩn, cổng chính thống,
                                                báo cáo chuyên sâu, dữ kiện có nguồn; sinh bởi scripts/build_knowledge.py)
 ```
@@ -29,6 +30,7 @@ Trình duyệt ──► Vercel (public/index.html, vercel.json rewrite /api/*)
 | `get_place` | Lấy đầy đủ thông tin một cơ sở theo mã (vd `CM0002`) |
 | `list_filters` | Liệt kê loại hình và khu vực hợp lệ |
 | `search_knowledge` | Tra tri thức văn hóa, lễ hội, phong tục, ẩm thực, tin tức (RAG) |
+| `search_services` | Tìm bệnh viện, trạm y tế, công an, UBND/hành chính công, bến xe, cảng; luôn kèm số 113/114/115/112 |
 
 ### Xoay vòng API key
 
@@ -47,7 +49,8 @@ app/
   prompt.py        system prompt
   main.py          /api/chat, /api/feedback, /api/health
 data/
-  places.jsonl       mỗi dòng một cơ sở (id, loai_hinh_chuan, xa_phuong, ten_co_so, dia_chi, sdt, mo_ta...)
+  places.jsonl       mỗi dòng một cơ sở du lịch (id, loai_hinh_chuan, xa_phuong, ten_co_so, dia_chi, sdt, mo_ta, nguon_url...)
+  services.jsonl     mỗi dòng một cơ sở thiết yếu (id DVxxxx, ten, loai, xa_phuong, dia_chi, sdt, sdt_khan_cap, cap_cuu_24_7, toa_do...)
   knowledge.jsonl    mỗi dòng một đoạn tri thức (id, kind, origin, title, section, text, published, label, sources[], ref);
                      ref=true (hỏi-đáp, cổng chính thống, báo cáo, dữ kiện) được ưu tiên nhẹ khi tra cứu
                      — hai file này SINH TỰ ĐỘNG, không sửa tay
@@ -146,6 +149,9 @@ DNS chỉ giữ `@` và `www` (CNAME về Vercel). `CORS_ORIGINS` vẫn nên đ�
 
 1. Thêm/sửa nguồn trong `rag_data_input/`: bài báo CSV/XLSX ở thư mục gốc; cơ sở, hỏi-đáp chuẩn, báo cáo `.md`
    hoặc dữ kiện `.jsonl` (mỗi dòng `{"id", "title", "text", "as_of", "fact_type", "scope", "sources": [{"url"}]}`) trong `curated/`.
+   Cơ sở du lịch mới (CSV do ChatGPT thu thập): `python scripts/merge_places.py <file.csv>` để xem trước cơ sở mới, trùng, mâu thuẫn;
+   thêm `--apply` để ghi vào `curated/local_data_normalize.csv` (chỗ mâu thuẫn không bị ghi đè, sửa tay sau khi duyệt).
+   Cơ sở thiết yếu: đặt file vào `curated/co_so_thiet_yeu_<ngày>.csv` (cột như file mẫu hiện có).
 2. Chạy `python scripts/build_knowledge.py`: script in số mục và danh sách bài bị bỏ (lạc đề, lỗi bảng mã, bình luận
    Facebook) hoặc bị gộp vì trùng, để rà lại.
 3. Chạy `python -m pytest tests`, commit cả nguồn lẫn `data/*.jsonl`, push; Render tự deploy. Không cần dựng lại vector.
