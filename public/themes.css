@@ -109,13 +109,13 @@ html[data-theme] #chat-box .w-10.h-10.rounded-full { background: var(--amb-surfa
 /* Ảnh banner và ảnh thẻ chào bớt chói để cùng tông ánh sáng */
 html[data-theme] .rail-list > button img, html[data-theme] .hero-slide { filter: saturate(.92) brightness(.94); }
 
-/* =================== Thanh cuộn: mảnh, lùi khỏi mép và góc bo, màu vàng đồng trong suốt =================== */
+/* =================== Thanh cuộn: mảnh, lùi khỏi mép và góc bo, màu kem đặc =================== */
 /* Firefox dùng thuộc tính chuẩn; Chrome/Safari dùng ::-webkit-scrollbar (khai báo chuẩn sẽ làm Chrome bỏ qua kiểu webkit, mất phần lùi khỏi góc bo) */
 @supports not selector(::-webkit-scrollbar) {
-    html[data-theme] #chat-box { scrollbar-width: thin; scrollbar-color: rgba(214, 196, 140, .55) transparent; }
+    html[data-theme] #chat-box { scrollbar-width: thin; scrollbar-color: #eadfd3 transparent; }
 }
 html[data-theme] ::-webkit-scrollbar { width: 12px; }
 html[data-theme] ::-webkit-scrollbar-track { background: transparent; margin-block: 18px; }
-html[data-theme] ::-webkit-scrollbar-thumb { background: rgba(214, 196, 140, .5); border-radius: 999px;
+html[data-theme] ::-webkit-scrollbar-thumb { background: #eadfd3; border-radius: 999px;
     border: 4px solid transparent; background-clip: padding-box; }
-html[data-theme] ::-webkit-scrollbar-thumb:hover { background: rgba(232, 214, 160, .8); background-clip: padding-box; }
+html[data-theme] ::-webkit-scrollbar-thumb:hover { background: #f6efe4; background-clip: padding-box; }
