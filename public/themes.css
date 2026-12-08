@@ -40,7 +40,7 @@ html[data-theme] .chat-input { background: #f4eedd; border-top: 1px solid #e2d6b
 /* Khung chat trong suốt hoàn toàn, không nền, không bóng đổ (ảnh rừng đủ tối nên thấy rõ phía sau); bong bóng tin nhắn, nút gợi ý, ô nhập đều có nền riêng nên chữ vẫn rõ */
 html[data-theme="c"] .chat-body { background: transparent; }
 html[data-theme="c"] .chat-input { background: transparent; }
-html[data-theme] .chat-bubble-ai { background: #fffdf6; border-color: #e8dcc0; }
+html[data-theme] .chat-bubble-ai { background: #eadfd3; border-color: #e0d3c3; }
 html[data-theme] .chat-bubble-user { background: #1f4d36; }
 html[data-theme] .btn-primary { background: #1f4d36; border-color: #b8913f; }
 html[data-theme] .app-footer { background: #10281d; border-top: 1px solid rgba(212, 166, 74, .35); color: rgba(232, 226, 208, .7); }
@@ -48,9 +48,9 @@ html[data-theme] .app-footer .text-slate-900, html[data-theme] .app-footer a, ht
 html[data-theme] .rail-list > button { background: rgba(255, 255, 255, .04); border-color: rgba(212, 166, 74, .35); }
 /* Dải tiêu đề dưới mỗi banner tài trợ: nền vân vỏ tràm, chữ tối */
 html[data-theme] .rail-card-title { background: url("resource/decor/vo-tram-1024.webp") center/720px; border-top: 1px solid rgba(160, 120, 60, .3); }
-html[data-theme] .rail-list > button .rail-card-title .text-slate-800 { color: #3b2a14; }
+html[data-theme] .rail-list > button .rail-card-title .text-slate-800 { color: #1f4d36; }
 html[data-theme] #rail-right > button { border-color: rgba(212, 166, 74, .5); color: #f3cf7a; background: transparent; }
-html[data-theme] .quick-chip { background: #fffdf6; border-color: #e2d6b8; color: #1f4d36; }
+html[data-theme] .quick-chip { background: #eadfd3; border-color: #e0d3c3; color: #1f4d36; }
 html[data-theme] .rc-note { color: rgba(243, 227, 181, .9); text-shadow: 0 1px 3px rgba(0, 0, 0, .75); }
 html[data-theme] .rc-note a:hover { color: #f3e3b5; }
 html[data-theme] #sponsor-strip { background: rgba(16, 40, 29, .92); border-color: rgba(212, 166, 74, .3); }
@@ -60,20 +60,20 @@ html[data-theme] #sponsor-strip #strip-title { color: #f3e3b5; }
 html[data-theme="c"] .app-header { background: url("resource/decor/vo-tram-1024.webp") center/720px;
     border-bottom: 2px solid rgba(160, 120, 60, .45); box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
 html[data-theme="c"] .app-header h1 { color: #1f3b2c; }
-html[data-theme="c"] .app-header p { color: #5b4a33; }
-html[data-theme="c"] .app-header .icon-btn { color: #3b2f1f; }
-html[data-theme="c"] .app-header .icon-btn:hover { background: rgba(60, 40, 15, .08); }
+html[data-theme="c"] .app-header p { color: #4f6455; }
+html[data-theme="c"] .app-header .icon-btn { color: #1f4d36; }
+html[data-theme="c"] .app-header .icon-btn:hover { background: rgba(31, 77, 54, .1); }
 html[data-theme="c"] .app-header .icon-btn-warm { background: rgba(180, 120, 40, .16); color: #8a5a12; }
 html[data-theme="c"] .app-footer { background: url("resource/decor/vo-tram-1024.webp") center/720px;
-    border-top: 2px solid rgba(160, 120, 60, .45); color: #5b4a33; }
-html[data-theme="c"] .app-footer .text-slate-900, html[data-theme="c"] .app-footer a, html[data-theme="c"] .app-footer button { color: #2a2014; }
+    border-top: 2px solid rgba(160, 120, 60, .45); color: #4f6455; }
+html[data-theme="c"] .app-footer .text-slate-900, html[data-theme="c"] .app-footer a, html[data-theme="c"] .app-footer button { color: #1f4d36; }
 html[data-theme="c"] .chat-panel { background: transparent; border-radius: 20px; box-shadow: none; }
 html[data-theme="c"] #rail-right { margin: 20px 0; padding: 12px; border-radius: 18px;
     background: url("resource/decor/vo-tram-1024.webp") center/720px;
     box-shadow: 0 18px 40px -20px rgba(0, 0, 0, .7); }
-html[data-theme="c"] .rail-list > button { background: #fbf7ec; border-color: rgba(160, 120, 60, .45); }
-html[data-theme="c"] #rail-right > button { color: #6b4a1f; background: rgba(251, 247, 236, .55); }
-html[data-theme="c"] #rail-right > button:hover { background: rgba(251, 247, 236, .85); }
+html[data-theme="c"] .rail-list > button { background: #f1e7da; border-color: rgba(160, 120, 60, .45); }
+html[data-theme="c"] #rail-right > button { color: #f1e7d8; background: #1f4d36; border: 1px dashed rgba(212, 166, 74, .7) !important; }
+html[data-theme="c"] #rail-right > button:hover { background: #285f45; }
 
 /* =================== Không viền mảnh: các khối tách khỏi nền bằng bóng đổ và màu nền =================== */
 html[data-theme] .app-header, html[data-theme] .app-footer, html[data-theme] .chat-panel, html[data-theme] .chat-input,
@@ -88,15 +88,15 @@ html[data-theme] #user-input { box-shadow: 0 1px 6px rgba(40, 30, 10, .12); }
 html[data-theme] .itin-day + .itin-day { box-shadow: inset 0 1px 0 rgba(40, 30, 10, .06); }
 
 /* =================== Ánh sáng môi trường: mọi khối ám xanh rừng nhẹ, giảm độ sáng để hoà với ảnh nền =================== */
-:root { --amb-surface: #d9ddd4; --amb-surface-2: #cad2c7; --amb-ink: #17382a; --amb-muted: #4b6457; }
+:root { --amb-surface: #eadfd3; --amb-surface-2: #ddd0c1; --amb-ink: #1f4d36; --amb-muted: #4f6455; }
 html[data-theme] .chat-bubble-ai { background: var(--amb-surface); color: var(--amb-ink); }
-html[data-theme] .chat-bubble-ai.markdown-body strong { color: #17382a; }
-html[data-theme] .quick-chip { background: rgba(217, 221, 212, .92); color: #1f4d36; }
+html[data-theme] .chat-bubble-ai.markdown-body strong { color: #1f4d36; }
+html[data-theme] .quick-chip { background: rgba(234, 223, 211, .94); color: #1f4d36; }
 html[data-theme] #user-input { background: var(--amb-surface); color: var(--amb-ink); }
 html[data-theme] #user-input::placeholder { color: var(--amb-muted); }
 html[data-theme] .rail-list > button { background: var(--amb-surface); }
-html[data-theme] #rail-right > button { background: rgba(217, 221, 212, .7); color: #1f4d36; }
-html[data-theme] #rail-right > button:hover { background: rgba(217, 221, 212, .92); }
+html[data-theme] #rail-right > button { background: #1f4d36; color: #f1e7d8; }
+html[data-theme] #rail-right > button:hover { background: #285f45; }
 html[data-theme] #chat-box [data-sponsor] { background: var(--amb-surface); }
 html[data-theme] #chat-box [data-sponsor] .text-slate-900 { color: var(--amb-ink); }
 html[data-theme] #chat-box [data-sponsor] .text-slate-500 { color: var(--amb-muted); }
