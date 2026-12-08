@@ -112,13 +112,47 @@ def public_config():
     return {"recaptcha_site_key": config.RECAPTCHA_SITE_KEY if enabled else ""}
 
 
-async def run_chat(contents: list[dict[str, Any]]) -> tuple[dict, bool]:
+LANG_NAMES = {"en": "English"}
+
+MSG = {
+    "vi": {
+        "blocked": "Xin lỗi, tôi không thể trả lời câu hỏi này.",
+        "nodata": "Xin lỗi, tôi chưa có thông tin về vấn đề này trong cơ sở dữ liệu.",
+        "itin_fail": "Xin lỗi, lịch trình chưa tạo xong. Bạn thử hỏi lại hoặc rút ngắn số ngày nhé.",
+        "unfinished": "Xin lỗi, tôi chưa thể hoàn tất câu trả lời. Bạn thử hỏi lại nhé.",
+    },
+    "en": {
+        "blocked": "Sorry, I can't answer this question.",
+        "nodata": "Sorry, I don't have information about this in my database.",
+        "itin_fail": "Sorry, the itinerary wasn't completed. Please try again or ask for fewer days.",
+        "unfinished": "Sorry, I couldn't finish the answer. Please try again.",
+    },
+}
+
+
+def language_directive(language: str) -> str:
+    """Ép model trả lời (kể cả mọi chuỗi trong khối itinerary) bằng ngôn ngữ giao diện đang chọn."""
+    name = LANG_NAMES.get(language)
+    if not name:
+        return ""
+    return (
+        f"\n\nNGÔN NGỮ BẮT BUỘC: người dùng đang dùng giao diện {name}. Viết TOÀN BỘ câu trả lời bằng {name}, kể cả khối ```itinerary: "
+        f'dịch sang {name} các trường "tieu_de", "chu_de", "ghi_chu", "mo_ta" (không để sót tiếng Việt). '
+        'Chỉ giữ nguyên tiếng Việt ở tên riêng của cơ sở/địa danh ("ten", "dia_chi"), các khóa JSON và giá trị "buoi"/"loai". '
+        f"Dữ liệu công cụ bằng tiếng Việt thì tự dịch nội dung sang {name} khi trả lời; "
+        f"câu từ chối/không có thông tin ở quy tắc 3 cũng nói bằng {name}."
+    )
+
+
+async def run_chat(contents: list[dict[str, Any]], language: str = "vi") -> tuple[dict, bool]:
     """Chạy vòng hội thoại Gemini + công cụ. Trả (kết quả, có_thể_cache)."""
     tools_used: list[str] = []
+    msg = MSG.get(language, MSG["vi"])
+    system_text = SYSTEM_PROMPT + language_directive(language)
     async with httpx.AsyncClient() as client:
         for round_no in range(config.MAX_TOOL_ROUNDS + 1):
             body: dict[str, Any] = {
-                "systemInstruction": {"parts": [{"text": SYSTEM_PROMPT}]},
+                "systemInstruction": {"parts": [{"text": system_text}]},
                 "contents": contents,
                 "generationConfig": {"temperature": 0.3, "maxOutputTokens": 8192},  # lịch trình dài hơn câu trả lời thường
             }
@@ -129,7 +163,7 @@ async def run_chat(contents: list[dict[str, Any]]) -> tuple[dict, bool]:
             cands = data.get("candidates") or []
             if not cands or "content" not in cands[0]:
                 reason = (data.get("promptFeedback") or {}).get("blockReason") or (cands[0].get("finishReason") if cands else "EMPTY")
-                return {"response": "Xin lỗi, tôi không thể trả lời câu hỏi này.", "note": reason}, False
+                return {"response": msg["blocked"], "note": reason}, False
             content = cands[0]["content"]
             parts = content.get("parts", [])
             calls = [p["functionCall"] for p in parts if "functionCall" in p]
@@ -137,12 +171,12 @@ async def run_chat(contents: list[dict[str, Any]]) -> tuple[dict, bool]:
             if not calls:
                 text = "".join(p.get("text", "") for p in parts if not p.get("thought")).strip()
                 if not text:
-                    return {"response": "Xin lỗi, tôi chưa có thông tin về vấn đề này trong cơ sở dữ liệu.", "tools_used": tools_used}, False
+                    return {"response": msg["nodata"], "tools_used": tools_used}, False
                 text, itinerary = extract_itinerary(text)
                 if itinerary:
                     return {"response": text, "itinerary": itinerary, "tools_used": tools_used}, True
                 if "```itinerary" in text:  # khối bị cắt (MAX_TOKENS) hoặc JSON hỏng: không hiện JSON thô
-                    text = text.split("```itinerary")[0].strip() + "\n\nXin lỗi, lịch trình chưa tạo xong. Bạn thử hỏi lại hoặc rút ngắn số ngày nhé."
+                    text = text.split("```itinerary")[0].strip() + "\n\n" + msg["itin_fail"]
                     return {"response": text.strip(), "tools_used": tools_used}, False
                 return {"response": text, "tools_used": tools_used}, True
 
@@ -158,7 +192,7 @@ async def run_chat(contents: list[dict[str, Any]]) -> tuple[dict, bool]:
                     result = {"loi": f"{type(e).__name__}: {e}"}
                 responses.append({"functionResponse": {"name": name, "response": {"result": result}}})
             contents.append({"role": "user", "parts": responses})
-    return {"response": "Xin lỗi, tôi chưa thể hoàn tất câu trả lời. Bạn thử hỏi lại nhé.", "tools_used": tools_used}, False
+    return {"response": msg["unfinished"], "tools_used": tools_used}, False
 
 
 @app.post("/api/chat")
@@ -196,7 +230,7 @@ async def chat(request: ChatRequest, http: Request):
     except asyncio.TimeoutError:
         raise HTTPException(status_code=503, detail="Máy chủ đang bận, vui lòng thử lại sau ít giây.", headers={"Retry-After": "10"})
     try:
-        result, cacheable = await run_chat(contents)
+        result, cacheable = await run_chat(contents, request.language)
     except GeminiError as e:
         print(f"LỖI GEMINI: {e.status} {e}")
         if e.status in (429, 503):
