@@ -97,7 +97,7 @@
             .think { display: flex; align-items: center; gap: 10px; transition: opacity .2s ease-out; }
             .think .deco { position: static; flex: none; width: 58px; height: 31px; filter: none; }
             .phs { display: grid; font-weight: 600; font-size: 14px; }
-            .ph { grid-area: 1 / 1; opacity: 0; transform: translateY(9px); transition: opacity .35s ease, transform .35s cubic-bezier(.22, .8, .25, 1); white-space: nowrap; }
+            .ph { grid-area: 1 / 1; opacity: 0; transform: translateY(9px); transition: opacity .35s ease, transform .35s cubic-bezier(.22, .8, .25, 1); overflow-wrap: anywhere; }
             .ph.on { opacity: 1; transform: none; }
             .ph.off { opacity: 0; transform: translateY(-9px); }
             .breathe .stem { stroke-dasharray: 1; stroke-dashoffset: 0; }
@@ -446,6 +446,7 @@
         <div id="save-menu" role="menu" hidden></div>
         <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js" integrity="sha384-UbfRVKN3/elS1r7JcK2FhmPP+KlJ4CvYwbyYD7tH+uTkbT9bNJr9eJeQ0FoFbAgz" crossorigin="anonymous" defer></script>
         <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js" integrity="sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk" crossorigin="anonymous" defer></script>
+        <script src="think-lines.js"></script>
         <script src="themes.js" defer></script>
 
         <script>
@@ -482,7 +483,6 @@
                     chipFood: "Tìm món ngon", chipFoodPrompt: "Ở Cà Mau có món đặc sản nào ngon và nên ăn ở đâu?",
                     chipNature: "Rừng & thiên nhiên", chipNaturePrompt: "Gợi ý các điểm khám phá rừng ngập mặn, rừng tràm và thiên nhiên ở Cà Mau.",
                     chipStay: "Tìm chỗ ở", chipStayPrompt: "Gợi ý chỗ ở tại Cà Mau cho khách du lịch.",
-                    thinkLines: ["Đang bắt cua dưới rạch…", "Chờ tui xíu nghen…", "Đang chèo xuồng qua kênh…", "Để tui dòm thử coi…", "Đang hái mật ong U Minh…", "Nước lớn rồi, từ từ nghen…", "Đang thả lưới bắt tôm…"],
                     heroTitle: "Khám phá Cà Mau, nơi đất mũi", heroSub: "Rừng ngập mặn, sông nước và bãi bồi cuối trời Nam",
                     ariaClose: "Đóng", ariaSend: "Gửi", itSourceData: "Dữ liệu địa phương", itSourceAI: "Gợi ý AI", itArea: "Khu vực",
                     itDays: "ngày", itDay: "Ngày", itNotes: "Lưu ý", itCopy: "Sao chép", itCopied: "Đã sao chép", itSaveAs: "Lưu thành", itPrint: "In", itPdf: "Tệp PDF", itPng: "Ảnh PNG", itFail: "Không tạo được tệp, vui lòng thử lại.", itMap: "Chỉ đường",
@@ -510,7 +510,6 @@
                     chipFood: "Local food", chipFoodPrompt: "What are Ca Mau's must-try specialties and where can I eat them?",
                     chipNature: "Forests & nature", chipNaturePrompt: "Suggest places to explore mangrove forests, melaleuca forests and nature in Ca Mau.",
                     chipStay: "Places to stay", chipStayPrompt: "Suggest places to stay in Ca Mau for tourists.",
-                    thinkLines: ["Catching crabs in the creek…", "Hang on a sec…", "Paddling down the canal…", "Let me take a look…", "Gathering U Minh honey…", "Tide's coming in, easy does it…", "Casting nets for shrimp…"],
                     heroTitle: "Discover Ca Mau, the southern tip", heroSub: "Mangroves, rivers and mudflats at the end of Vietnam",
                     ariaClose: "Close", ariaSend: "Send", itSourceData: "Local data", itSourceAI: "AI suggestion", itArea: "Area",
                     itDays: "days", itDay: "Day", itNotes: "Notes", itCopy: "Copy", itCopied: "Copied", itSaveAs: "Save as", itPrint: "Print", itPdf: "PDF file", itPng: "PNG image", itFail: "Could not create the file, please try again.", itMap: "Directions",
@@ -1152,8 +1151,10 @@
 
             // AI đang nghĩ: bong bóng có cành hoa nở rồi khép + câu miền Tây xoay vòng
             function showThinking() {
-                const lines = i18n[currentLang].thinkLines;
-                let idx = Math.floor(Math.random() * lines.length);
+                // xáo ngẫu nhiên 50 câu bản sắc Cà Mau (think-lines.js), mỗi lượt chờ hiện lần lượt không lặp
+                const lines = [...(THINK_LINES[currentLang] || THINK_LINES.vi)];
+                for (let i = lines.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [lines[i], lines[j]] = [lines[j], lines[i]]; }
+                let idx = 0;
                 const phs = lines.map((s, i) => `<span class="ph${i === idx ? " on" : ""}">${escapeHTML(s)}</span>`).join("");
                 const div = document.createElement("div");
                 div.id = "typing-indicator"; div.className = "flex gap-4 msg-in-l";
