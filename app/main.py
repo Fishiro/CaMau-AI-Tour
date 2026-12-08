@@ -2,11 +2,12 @@
 import asyncio
 import json
 import os
+import time
 from datetime import datetime
 from typing import Any
 
 import httpx
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, HTTPException, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
@@ -25,6 +26,7 @@ app = FastAPI(
     openapi_url="/openapi.json" if docs_on else None,
 )
 
+STARTED_AT = time.monotonic()
 chat_slots = asyncio.Semaphore(config.MAX_CONCURRENT_CHATS)
 FEEDBACK_MAX_FILE_BYTES = 5 * 1024 * 1024
 
@@ -51,6 +53,7 @@ app.add_middleware(
     allow_credentials=False,
     allow_methods=["GET", "HEAD", "POST", "OPTIONS"],
     allow_headers=["Content-Type"],
+    expose_headers=["X-Uptime"],
     max_age=600,
 )
 
@@ -100,8 +103,11 @@ async def require_recaptcha(token: str | None, action: str, ip: str) -> None:
 
 
 # Health check chỉ trả tối thiểu (UptimeRobot dùng HEAD hoặc GET); không lộ model/số key.
+# X-Uptime (giây từ lúc tiến trình khởi động) để trang hiện "online bao lâu" bằng HEAD, không cần body.
 @app.api_route("/api/health", methods=["GET", "HEAD"])
-def health_check():
+def health_check(response: Response):
+    response.headers["X-Uptime"] = str(int(time.monotonic() - STARTED_AT))
+    response.headers["Cache-Control"] = "no-store"
     return {"status": "ok"}
 
 

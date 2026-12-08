@@ -42,6 +42,7 @@ def test_health_get_and_head_minimal():
     r = client.get("/api/health")
     assert r.status_code == 200 and r.json() == {"status": "ok"}
     assert client.head("/api/health").status_code == 200
+    assert r.headers["x-uptime"].isdigit() and r.headers["cache-control"] == "no-store"
 
 
 def test_docs_disabled_and_security_headers():
