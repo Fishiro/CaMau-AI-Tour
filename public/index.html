@@ -118,7 +118,7 @@
             .breathe .tip { opacity: 0; transform-origin: center; animation: tip 1.7s calc(var(--i) * 7ms) ease-in-out infinite alternate; }
 
             /* Tin AI trượt vào từ trái; bong bóng "đang nghĩ" đổi kích thước thành câu trả lời (xem answerFromThinking) */
-            @keyframes msg-in-l { from { opacity: 0; transform: translate(-42px, 10px); } to { opacity: 1; transform: none; } }
+            @keyframes msg-in-l { from { opacity: 0; transform: translateX(-42px); } to { opacity: 1; transform: none; } }
             .msg-in-l { animation: msg-in-l .5s cubic-bezier(.22, .8, .25, 1) both; }
             .bubble-clip { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; }
             .reveal { display: grid; grid-template-rows: 0fr; margin-top: -.25rem; transition: grid-template-rows .5s cubic-bezier(.22, .8, .25, 1) .08s, margin-top .5s cubic-bezier(.22, .8, .25, 1) .08s; }
@@ -1301,7 +1301,7 @@
                 const deco = document.createElement("div"); deco.innerHTML = cornerFlower();
                 Tbubble.append(deco.firstElementChild);
                 [...answer.children].forEach((c, i) => c.animate(
-                    [{ opacity: 0, transform: "translateY(11px)" }, { opacity: 1, transform: "none" }],
+                    [{ opacity: 0, transform: "translateX(-16px)" }, { opacity: 1, transform: "none" }],
                     { duration: 420, delay: 160 + Math.min(i, 8) * 90, easing: MSG_EASE, fill: "backwards" }));
 
                 Tcol.className = Fcol.className;
